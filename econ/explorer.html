@@ -1779,7 +1779,12 @@ function recalculate() {
 }
 
 function updateStakeholderChart(claimant, deterrence, courtCost, barFees, netWelfare) {
-  const ctx = document.getElementById('stakeholderChart').getContext('2d');
+  const canvas = document.getElementById('stakeholderChart');
+  if (typeof Chart === 'undefined') {
+    canvas.hidden = true;
+    return;
+  }
+  const ctx = canvas.getContext('2d');
   const dataValues = [
     Math.round(claimant),
     Math.round(deterrence),
