@@ -9,7 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-main: #0b1120;
@@ -29,12 +29,22 @@
   body {
     background-color: var(--bg-main);
     color: #f1f5f9;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+    letter-spacing: 0;
     line-height: 1.55;
   }
+  h1, h2, h3 {
+    font-family: 'Source Serif 4', Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    letter-spacing: -0.008em !important;
+  }
   .ocr-font {
-    font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    letter-spacing: -0.01em;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0;
   }
   .math-symbol {
     font-family: "Times New Roman", Times, Georgia, serif;
@@ -146,29 +156,47 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="bg-slate-950/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Prominent Tabs right next to kaso.law/econ -->
+    <div class="border-b border-slate-800/80 bg-slate-950">
+      <div class="max-w-[1600px] mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-300">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/" class="text-white font-bold hover:text-sky-300">KasO Law</a>
+          <span class="text-slate-600">·</span>
+          <a href="/research/" class="hover:text-sky-300">Research Archive (138 PDFs)</a>
+          <a href="/econ/" class="hover:text-sky-300">Law &amp; Economics</a>
+          <a href="/econ/surface.html" class="hover:text-sky-300">Decision Surface</a>
+          <a href="/econ/play.html" class="hover:text-sky-300">Coase Engine</a>
+          <a href="/brief" class="hover:text-sky-300">FIRAC Lab</a>
+          <a href="/prompts" class="hover:text-sky-300">Protocols</a>
+          <a href="/classroom" class="hover:text-sky-300">Curriculum</a>
+          <a href="/about" class="hover:text-sky-300">Thesis &amp; Method</a>
+        </div>
+        <span class="ocr-font text-[11px] text-emerald-400">NO PDF, NO CITE</span>
+      </div>
+    </div>
+    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <a href="./" class="font-black text-xl sm:text-2xl tracking-tight text-white flex items-center">
-          kaso<span class="text-sky-400">.</span>law<span class="text-slate-400 font-semibold">/econ</span>
-        </a>
+        <span class="font-bold text-lg sm:text-xl text-white flex items-center gap-2" style="font-family:'Source Serif 4',Georgia,serif">
+          Multi-Stage Bargaining &amp; Social Welfare Tree
+        </span>
 
-        <nav aria-label="Primary Sections" class="flex items-center gap-1.5 sm:gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-          <button type="button" data-tab="simulator" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold bg-sky-500 text-slate-950 shadow transition">
-            ⚖️ Decision Simulator
+        <nav aria-label="Explorer Views" class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800">
+          <button type="button" data-tab="simulator" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold bg-sky-500 text-slate-950 shadow transition">
+            Decision Tree Simulator
           </button>
-          <button type="button" data-tab="research" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
-            📚 Law &amp; Econ Research
+          <button type="button" data-tab="research" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+            Archived PDF Authorities
           </button>
-          <button type="button" data-tab="qr" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
-            📱 QR Share
+          <button type="button" data-tab="qr" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+            QR Share
           </button>
         </nav>
       </div>
 
-      <!-- Quick Reset on Right -->
       <div class="flex items-center gap-2">
-        <button id="resetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
+        <a href="./play.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-sm font-semibold transition">
+          ← Coase Engine Cockpit
+        </a>
+        <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
           ↺ Reset All
         </button>
       </div>
@@ -498,13 +526,13 @@
           <span class="text-xs uppercase tracking-wider font-extrabold text-sky-400">Curated Reference Library · Primary Theories First</span>
           <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Law &amp; Economics Research Compendium</h1>
           <p class="text-sm text-slate-300 mt-1 max-w-3xl">
-            Explore foundational economic doctrines, game-theoretic litigation models, and landmark U.S. Supreme Court decisions—with direct links to <strong>Wikipedia</strong>, <strong>Justia</strong>, and <strong>Oyez</strong>.
+            Every economic theorem, game-theoretic bargaining model, procedural rule, and judicial decision below links directly to an archived primary-source PDF in our repository (“No PDF, No Cite”).
           </p>
         </div>
 
         <div class="w-full lg:w-96">
           <label for="researchSearch" class="sr-only">Search theories or cases</label>
-          <input id="researchSearch" type="search" placeholder="Search Coase, Priest-Klein, Gideon, Oyez..." class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none">
+          <input id="researchSearch" type="search" placeholder="Search Coase, Priest-Klein, Galanter, Rule 11, Lingle..." class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none">
         </div>
       </div>
 
@@ -513,8 +541,8 @@
         <button type="button" data-cat="all" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition">All Resources</button>
         <button type="button" data-cat="theory" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">1. Primary Economic Theories</button>
         <button type="button" data-cat="litigation" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">2. Litigation &amp; Bargaining Models</button>
-        <button type="button" data-cat="cases" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">3. Landmark Cases (Oyez &amp; Justia)</button>
-        <button type="button" data-cat="portals" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">4. Legal Portals &amp; Kansas Rules</button>
+        <button type="button" data-cat="cases" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">3. Archived Judicial Opinions &amp; Rules</button>
+        <button type="button" data-cat="portals" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">4. Archived Court Rules &amp; Repository</button>
       </div>
     </div>
 
@@ -549,7 +577,7 @@
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 ocr-font text-sm">03</span>
-          <span>Landmark Supreme Court Cases (Oyez &amp; Justia Links)</span>
+          <span>Archived Judicial Opinions &amp; Pleading Standards (PDFs)</span>
         </h2>
         <span class="text-xs text-slate-400 hidden sm:inline">Due process balancing, counsel rights &amp; litigation costs</span>
       </div>
@@ -562,7 +590,7 @@
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 ocr-font text-sm">04</span>
-          <span>Primary Legal Portals &amp; Access-to-Justice Rules</span>
+          <span>Archived Procedural Rules, Standing Orders &amp; Full Corpus</span>
         </h2>
       </div>
 
@@ -820,254 +848,198 @@ const SCENARIOS = [
 const RESEARCH_DATA = {
   primaryTheories: [
     {
-      title: 'The Coase Theorem & Transaction Costs',
-      scholar: 'Ronald H. Coase (1960)',
-      formula: 'If TC = 0 → Efficient Allocation Independent of Initial Rights',
-      summary: 'When transaction costs are zero, parties bargain to an efficient outcome regardless of who holds the legal right. In real courts, filing fees, lawyer rates, and delay (TC > 0) block bargaining and strand valid claims.',
+      title: 'The Problem of Social Cost & Transaction-Cost Thresholds',
+      scholar: 'Ronald H. Coase, 3 J.L. & Econ. 1 (1960)',
+      formula: 'If TC = 0 ⇒ Efficient Bargaining; If TC > V ⇒ Stranded Rights',
+      summary: 'Coase demonstrated that legal entitlements are reallocated efficiently through bargaining only when transaction costs are negligible. In real civil dockets, retainers, filing fees, and procedural friction block efficient resolution.',
       links: [
-        { label: 'Wikipedia: Coase Theorem', url: 'https://en.wikipedia.org/wiki/Coase_theorem', type: 'wiki' },
-        { label: 'Wikipedia: Transaction Cost', url: 'https://en.wikipedia.org/wiki/Transaction_cost', type: 'wiki' },
-        { label: 'Justia: Boomer v. Atlantic Cement', url: 'https://law.justia.com/cases/new-york/court-of-appeals/1970/26-n-y-2d-219-0.html', type: 'justia' }
+        { label: 'Archived PDF: Coase (1960)', url: '../research/scholarship/Coase%20(1960).pdf', type: 'justia' },
+        { label: 'Archived PDF: Osterbuhr (2026)', url: './papers/beyond-access-to-justice.pdf', type: 'oyez' }
       ]
     },
     {
-      title: 'Expected Value of Litigation & American Rule',
-      scholar: 'Cooter & Ulen · Law & Economics',
-      formula: 'EV_P = (p · V) − C_P',
-      summary: 'A rational claimant files suit only when expected judgment (win probability × stakes) exceeds total litigation cost. Under the American Rule, each side pays its own fees, creating a "Missing Middle" for small-dollar harms.',
+      title: 'Social vs. Private Incentive to Bring Suit',
+      scholar: 'Steven Shavell, NBER Working Paper No. 741 (1981/1982)',
+      formula: 'Private Entry: p·V > C_P  ≠  Social Optimum',
+      summary: 'Private litigants weigh personal expected recovery against private litigation cost, ignoring both opposing defense outlays and external deterrence value—producing systematic under-enforcement of high-cost, modest-value claims.',
       links: [
-        { label: 'Wikipedia: Law and Economics', url: 'https://en.wikipedia.org/wiki/Law_and_economics', type: 'wiki' },
-        { label: 'Wikipedia: American Rule', url: 'https://en.wikipedia.org/wiki/American_rule_(attorney%27s_fees)', type: 'wiki' },
-        { label: 'Oyez: Alyeska Pipeline v. Wilderness', url: 'https://www.oyez.org/cases/1974/73-1777', type: 'oyez' },
-        { label: 'Justia: Alyeska Pipeline', url: 'https://supreme.justia.com/cases/federal/us/421/240/', type: 'justia' }
-      ]
-    },
-    {
-      title: 'The Hand Formula (Optimal Precaution)',
-      scholar: 'Judge Learned Hand (1947)',
-      formula: 'B < P · L  ⇒  Negligence Liability',
-      summary: 'Liability attaches when the burden of taking precautions (B) is less than the probability of harm (P) multiplied by the gravity of loss (L). Legal rules incentivize efficient safety only if enforcement costs do not deter suits.',
-      links: [
-        { label: 'Wikipedia: Calculus of Negligence', url: 'https://en.wikipedia.org/wiki/Calculus_of_negligence', type: 'wiki' },
-        { label: 'Justia: U.S. v. Carroll Towing Co.', url: 'https://law.justia.com/cases/federal/appellate-courts/F2/159/169/1565896/', type: 'justia' },
-        { label: 'Wikipedia: Negligence', url: 'https://en.wikipedia.org/wiki/Negligence', type: 'wiki' }
-      ]
-    },
-    {
-      title: 'Kaldor–Hicks & Pareto Efficiency',
-      scholar: 'Nicholas Kaldor · John Hicks · Vilfredo Pareto',
-      formula: 'ΔWelfare = Σ Gains − Σ Losses > 0',
-      summary: 'Pareto efficiency requires making someone better off without harming anyone else. Kaldor–Hicks efficiency approves legal reforms where total social gains exceed total losses (the foundation of cost-benefit legal policy).',
-      links: [
-        { label: 'Wikipedia: Kaldor–Hicks Efficiency', url: 'https://en.wikipedia.org/wiki/Kaldor%E2%80%93Hicks_efficiency', type: 'wiki' },
-        { label: 'Wikipedia: Pareto Efficiency', url: 'https://en.wikipedia.org/wiki/Pareto_efficiency', type: 'wiki' },
-        { label: 'Wikipedia: Welfare Economics', url: 'https://en.wikipedia.org/wiki/Welfare_economics', type: 'wiki' }
+        { label: 'Archived PDF: Shavell (NBER w0741)', url: '../research/scholarship/w0741.pdf', type: 'justia' },
+        { label: 'Archived PDF: Equations Supplement', url: './papers/the-equations.pdf', type: 'wiki' }
       ]
     },
     {
       title: 'Repeat Players vs. One-Shotters',
-      scholar: 'Marc Galanter (1974)',
-      formula: 'Asymmetric Stakes + Economies of Scale',
-      summary: 'Institutional litigants ("Repeat Players" like landlords, insurers, and debt buyers) amortize legal costs across thousands of cases and play for favorable rules, whereas individuals ("One-Shotters") face high fixed entry costs.',
+      scholar: 'Marc Galanter, 9 Law & Soc’y Rev. 95 (1974)',
+      formula: 'Fixed Setup Cost / N Cases → Asymmetric Leverage',
+      summary: 'Institutional litigants ("Repeat Players") amortize legal templates, expertise, and AI infrastructure across thousands of filings and litigate for favorable precedent, while individual "One-Shotters" face prohibitive fixed entry costs.',
       links: [
-        { label: 'Wikipedia: Marc Galanter', url: 'https://en.wikipedia.org/wiki/Marc_Galanter', type: 'wiki' },
-        { label: 'Wikipedia: Access to Justice', url: 'https://en.wikipedia.org/wiki/Access_to_justice', type: 'wiki' },
-        { label: 'Oyez: Wal-Mart v. Dukes', url: 'https://www.oyez.org/cases/2010/10-277', type: 'oyez' }
+        { label: 'Archived PDF: Galanter (1974)', url: '../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Asymmetric Information & Adverse Selection',
-      scholar: 'Akerlof · Spence · Stiglitz',
-      formula: 'p_P ≠ p_D  (Private Information)',
-      summary: 'When one litigant holds private evidence or superior legal knowledge, bargaining breaks down or uninformed parties accept unfavorable settlements. AI tools compress information asymmetry in document review.',
+      title: 'How the Market for Lawyers Distorts Access',
+      scholar: 'Gillian K. Hadfield, 98 Mich. L. Rev. 953 (2000)',
+      formula: 'Commercial Crowding-Out of Household Legal Claims',
+      summary: 'Corporate demand bids up the unified hourly market for licensed legal labor, pricing ordinary individuals out of adversarial courts even when substantive legal entitlements are clear.',
       links: [
-        { label: 'Wikipedia: Information Asymmetry', url: 'https://en.wikipedia.org/wiki/Information_asymmetry', type: 'wiki' },
-        { label: 'Wikipedia: Moral Hazard', url: 'https://en.wikipedia.org/wiki/Moral_hazard', type: 'wiki' },
-        { label: 'Wikipedia: Signaling Theory', url: 'https://en.wikipedia.org/wiki/Signalling_(economics)', type: 'wiki' }
+        { label: 'Archived PDF: Hadfield (2000)', url: '../research/scholarship/ARTICLE_%20THE%20PRICE%20OF%20LAW_%20HOW%20THE%20MARKET%20FOR%20LAWYERS%20DISTORTS%20THE%20JUSTICE%20SYSTEM_98%20Mich.%20L.%20Rev.%209.Pdf', type: 'justia' },
+        { label: 'Archived PDF: LSC Justice Gap (2022)', url: '../research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf', type: 'oyez' }
+      ]
+    },
+    {
+      title: 'Nuisance-Value Extraction & Early Defense Costs',
+      scholar: 'David Rosenberg & Steven Shavell, 5 Int’l Rev. L. & Econ. 3 (1985)',
+      formula: 'Asymmetric Early Filing vs. Response Cost',
+      summary: 'When filing a complaint is cheap relative to mounting an initial formal defense, strategic claimants or institutional collectors can extract settlements unrelated to underlying merit.',
+      links: [
+        { label: 'Archived PDF: Rosenberg & Shavell (1985)', url: '../research/scholarship/5_Inter_Rev_Law_Econ_3.pdf', type: 'justia' }
+      ]
+    },
+    {
+      title: 'Empirical Reality of State Civil Dockets',
+      scholar: 'Hannaford-Agor, Graves & Miller · NCSC (2015)',
+      formula: '76% of Civil Cases Involve ≥1 Self-Represented Party',
+      summary: 'Multi-state court records refute the textbook assumption of bilateral counsel: most state civil cases involve small monetary judgments and at least one unrepresented litigant.',
+      links: [
+        { label: 'Archived PDF: NCSC Landscape (2015)', url: '../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf', type: 'justia' }
       ]
     }
   ],
   litigationModels: [
     {
-      title: 'Coasean Settlement Zone (ZOPA)',
-      scholar: 'Cooter & Ulen · Ch. 10',
-      formula: 'T_D = p_D·V + C_D  ≥  T_P = p_P·V − C_P',
-      summary: 'Settlement occurs whenever Defense’s maximum willingness to pay (T_D) exceeds Plaintiff’s minimum settlement demand (T_P). Higher trial costs widen the settlement zone; mutual optimism shrinks it.',
+      title: 'The Selection of Disputes for Litigation (50% Limit)',
+      scholar: 'George L. Priest & Benjamin Klein, RAND R-3032 (1984)',
+      formula: 'Settlement Zone: p_P·V − C_P ≤ p_D·V + C_D',
+      summary: 'Clear-cut disputes settle before trial; only close boundary disputes where divergent party expectations exceed joint litigation costs proceed to judgment.',
       links: [
-        { label: 'Wikipedia: Zone of Possible Agreement', url: 'https://en.wikipedia.org/wiki/Zone_of_possible_agreement', type: 'wiki' },
-        { label: 'Wikipedia: Settlement (Litigation)', url: 'https://en.wikipedia.org/wiki/Settlement_(litigation)', type: 'wiki' },
-        { label: 'Justia: Federal Rule 16 (Pretrial)', url: 'https://www.law.cornell.edu/rules/frcp/rule_16', type: 'justia' }
+        { label: 'Archived PDF: Priest & Klein (1984)', url: '../research/scholarship/R3032.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Priest–Klein 50% Selection Hypothesis',
-      scholar: 'George Priest & Benjamin Klein (1984)',
-      formula: 'lim (Litigated Win Rate) → 50%',
-      summary: 'Clear-cut cases settle early because both sides predict the outcome. Only close disputes near the legal standard proceed to trial—explaining why trial win rates cluster near 50% regardless of substantive rules.',
+      title: 'Randomized Trial of Unbundled Legal Assistance',
+      scholar: 'Greiner, Pattanayak & Hennessy, 122 Yale L.J. 904 (2013)',
+      formula: 'Limited Coaching vs. Full Representation RCT',
+      summary: 'Randomized evaluation in Massachusetts housing eviction court measuring where instructional self-help falls short of full representation when opposing landlords retain counsel.',
       links: [
-        { label: 'Wikipedia: Priest–Klein Hypothesis', url: 'https://en.wikipedia.org/wiki/Priest%E2%80%93Klein_hypothesis', type: 'wiki' },
-        { label: 'Wikipedia: Selection Bias', url: 'https://en.wikipedia.org/wiki/Selection_bias', type: 'wiki' }
+        { label: 'Archived PDF: Greiner et al. (2013)', url: '../research/scholarship/ARTICLE_%20The%20Limits%20of%20Unbundled%20Legal%20Assistance_%20A%20Randomized%20Study%20in%20a%20Massachusetts%20District%20Co.Pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Extensive-Form Games & Backward Induction',
-      scholar: 'von Neumann · Morgenstern · Selten',
-      formula: 'Subgame Perfect Nash Equilibrium (SPNE)',
-      summary: 'Litigation unfolds in sequential stages (filing → discovery → settlement → trial) with sunk costs at each node. Rational players solve from the final trial node backward to filter out non-credible threats.',
+      title: 'Federal Pro Se Automation & Docket Activity',
+      scholar: 'Shah & Levy (2026) · Cohen-Sasson (2026)',
+      formula: 'Non-Prisoner Pro Se Share: ~11% → 16.8%–16.94%',
+      summary: 'Large-scale empirical analyses of federal civil dockets documenting post-2022 self-represented filing growth, increased motion density, and persistent survival bottlenecks.',
       links: [
-        { label: 'Wikipedia: Extensive-Form Game', url: 'https://en.wikipedia.org/wiki/Extensive-form_game', type: 'wiki' },
-        { label: 'Wikipedia: Backward Induction', url: 'https://en.wikipedia.org/wiki/Backward_induction', type: 'wiki' },
-        { label: 'Wikipedia: Sunk Cost', url: 'https://en.wikipedia.org/wiki/Sunk_cost', type: 'wiki' }
+        { label: 'Archived PDF: Shah & Levy (2026)', url: '../research/scholarship/Pro_Se_Automation.pdf', type: 'justia' },
+        { label: 'Archived PDF: Cohen-Sasson (2026)', url: '../research/scholarship/2605.29493v1.pdf', type: 'oyez' }
       ]
     },
     {
-      title: 'Social Cost of Adjudication (c_admin + c_error)',
-      scholar: 'Richard Posner · Cooter & Ulen',
-      formula: 'Min SC = c_admin + c_error',
-      summary: 'Optimal procedure minimizes the sum of direct administrative court/lawyer costs (c_admin) and the social cost of erroneous judgments (c_error). Unverified AI can lower c_admin while raising c_error via hallucinations.',
+      title: 'Generative AI Prevalence in State Trial Complaints',
+      scholar: 'Arifov, Spangher, Ho et al., Stanford RegLab (2026)',
+      formula: '127,518 State Complaints · 71.6% 2026 Santa Clara Pro Se Est.',
+      summary: 'Distributional estimation across four state trial court systems finding widespread generative AI adoption among self-represented plaintiffs alongside negligible adoption by represented filers.',
       links: [
-        { label: 'Wikipedia: Richard Posner', url: 'https://en.wikipedia.org/wiki/Richard_Posner', type: 'wiki' },
-        { label: 'Wikipedia: Type I and Type II Errors', url: 'https://en.wikipedia.org/wiki/Type_I_and_type_II_errors', type: 'wiki' }
+        { label: 'Archived PDF: Arifov et al. (2026)', url: '../research/scholarship/GenAI_Courts.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Plea Bargaining & The Innocence Penalty',
-      scholar: 'Frank Easterbrook (1983)',
-      formula: 'Plea Offer ≤ p_trial · Sentence + Defense Cost',
-      summary: 'Over 95% of criminal convictions resolve by plea. When pretrial detention and defense costs are high, even innocent defendants face rational pressure to accept discounted pleas.',
+      title: 'Jagged Technological Frontier & Legal Productivity',
+      scholar: 'Dell’Acqua et al. (2023) · Choi, Monahan & Schwarcz (2024) · Schwarcz et al. (2026)',
+      formula: 'Compression of Skill Gaps Inside Frontier; Error Penalty Outside',
+      summary: 'Controlled experiments demonstrating substantial speed and quality gains on structured legal tasks—especially for lower-baseline writers—paired with steep error risk on unverified edge tasks.',
       links: [
-        { label: 'Wikipedia: Plea Bargain', url: 'https://en.wikipedia.org/wiki/Plea_bargain', type: 'wiki' },
-        { label: 'Oyez: Bordenkircher v. Hayes', url: 'https://www.oyez.org/cases/1977/76-1334', type: 'oyez' },
-        { label: 'Justia: Brady v. United States', url: 'https://supreme.justia.com/cases/federal/us/397/742/', type: 'justia' }
+        { label: 'Archived PDF: Schwarcz et al. (2026)', url: '../research/scholarship/AI-Powered%20Lawyering_%20AI%20Reasoning%20Models%20Retrieval%20Augmented%20Ge.pdf', type: 'justia' },
+        { label: 'Archived PDF: Choi et al. (2024)', url: '../research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf', type: 'oyez' },
+        { label: 'Archived PDF: Dell’Acqua et al. (2023)', url: '../research/scholarship/SSRN-id4573321.pdf', type: 'wiki' }
       ]
     },
     {
-      title: 'Contingency Fees & Litigation Finance',
-      scholar: 'Posner · Kritzer',
-      formula: 'Fee = r · V  (Risk Shifting)',
-      summary: 'Contingency fees allow liquidity-constrained plaintiffs to shift litigation risk to counsel, but lawyers still reject valid claims where expected fee (r · p · V) falls below attorney time cost.',
+      title: 'Citation Hallucinations & Verification Overhead',
+      scholar: 'Dahl et al., 16 J. Legal Analysis 64 (2024) · Magesh et al. (2025)',
+      formula: '17%–33% Hallucination Rate Even in Commercial Legal RAG',
+      summary: 'Empirical benchmarks proving that retrieval-augmented legal tools still fabricate or misstate authority at non-trivial rates, making source-PDF verification mandatory.',
       links: [
-        { label: 'Wikipedia: Contingent Fee', url: 'https://en.wikipedia.org/wiki/Contingent_fee', type: 'wiki' },
-        { label: 'Wikipedia: Legal Financing', url: 'https://en.wikipedia.org/wiki/Legal_financing', type: 'wiki' }
+        { label: 'Archived PDF: Dahl et al. (2024)', url: '../research/scholarship/Hallucinations_JLA.pdf', type: 'justia' },
+        { label: 'Archived PDF: Magesh et al. (2025)', url: '../research/scholarship/Legal_RAG_Hallucinations.pdf', type: 'oyez' }
       ]
     }
   ],
   landmarkCases: [
     {
-      title: 'Mathews v. Eldridge, 424 U.S. 319 (1976)',
-      tag: 'Constitutional Cost-Benefit Formula',
-      summary: 'Establishes the three-factor economic balancing test for procedural due process: private interest affected, risk of erroneous deprivation, and government fiscal/administrative burden.',
+      title: 'Erickson v. Pardus, 551 U.S. 89 (2007)',
+      tag: 'Supreme Court · Liberal Construction of Pro Se Pleadings',
+      summary: 'Reaffirms that a document filed pro se is "to be liberally construed" and held to less stringent standards than formal pleadings drafted by lawyers under Fed. R. Civ. P. 8(a)(2).',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1975/74-204', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/424/319/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mathews_v._Eldridge', type: 'wiki' }
+        { label: 'Archived Opinion PDF', url: '../research/cases/pro-se-pleading-standards/Erickson%20v.%20Pardus_551%20U.S.%2089.Pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Gideon v. Wainwright, 372 U.S. 335 (1963)',
-      tag: 'Sixth Amendment Right to Counsel',
-      summary: 'Holds that states must provide defense counsel to indigent criminal defendants in felony cases because fair adversarial outcomes cannot occur without trained representation.',
+      title: 'Hall v. Bellmon, 935 F.2d 1106 (10th Cir. 1991)',
+      tag: 'Tenth Circuit · Pro SeFactual Allegations vs. Legal Conclusions',
+      summary: 'Foundational Tenth Circuit standard governing pro se pleadings: courts excuse unfamiliarity with legal citation format when factual allegations state a recognized claim, without acting as the litigant’s advocate.',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1962/155', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/372/335/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Gideon_v._Wainwright', type: 'wiki' }
+        { label: 'Archived Opinion PDF', url: '../research/cases/pro-se-pleading-standards/Hall%20v.%20Bellmon_935%20F.2d%201106.Pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Turner v. Rogers, 564 U.S. 431 (2011)',
-      tag: 'Civil Contempt & Pro Se Safeguards',
-      summary: 'Declines an automatic right to appointed counsel in civil child-support contempt when the opposing parent is also unrepresented, emphasizing substitute procedural safeguards instead.',
+      title: 'Lingle v. Subaru of Wichita, No. 25-1187 (D. Kan. 2026)',
+      tag: 'D. Kan. · Rule 11 Duties on Pro Se AI Filings',
+      summary: 'Addresses fabricated or unverified AI-generated citations submitted by a self-represented litigant in the District of Kansas, underscoring non-delegable Rule 11 verification obligations.',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/2010/10-10', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/564/431/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Turner_v._Rogers', type: 'wiki' }
+        { label: 'Archived Slip Opinion PDF', url: '../research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'AT&T Mobility v. Concepcion, 563 U.S. 333 (2011)',
-      tag: 'Small-Dollar Claims & Class Actions',
-      summary: 'Upholds class-action waivers in consumer arbitration contracts—illustrating how eliminating aggregation makes small-dollar claims economically irrational to pursue individually.',
+      title: 'Lexos Media IP, LLC v. Overstock.com, Inc. (D. Kan. 2026)',
+      tag: 'D. Kan. · Counsel Sanctions for Unverified AI Citations',
+      summary: 'Demonstrates that licensed attorneys face severe judicial sanctions in D. Kan. when submitting unverified AI-hallucinated case law—confirming that verification discipline, not bar membership alone, prevents citation fraud.',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/2010/09-893', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/563/333/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/AT%26T_Mobility_LLC_v._Concepcion', type: 'wiki' }
+        { label: 'Archived D. Kan. Order PDF', url: '../research/cases/counsel-ai-sanctions/Lexos%20Media%20IP%2C%20LLC%20v.%20Overstock.com%2C%20Inc.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007)',
-      tag: 'Discovery Costs & Pleading Thresholds',
-      summary: 'Raises federal pleading standards to "plausibility" explicitly to protect defendants from massive asymmetric discovery costs in meritless or speculative suits.',
+      title: 'Reyna v. Apple Inc. (9th Cir. 2025/2026)',
+      tag: 'Appellate Dismissal · Pro Se Briefs & Record Verification',
+      summary: 'Illustrates appellate scrutiny of self-represented briefing and the procedural consequences of unsubstantiated or non-existent legal citations.',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/2006/05-1126', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/550/544/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Bell_Atlantic_Corp._v._Twombly', type: 'wiki' }
+        { label: 'Archived Opinion PDF', url: '../research/cases/pro-se-pleading-standards/Reyna%20v.%20Apple%20Inc.pdf', type: 'justia' }
       ]
     },
     {
-      title: 'Boddie v. Connecticut, 401 U.S. 371 (1971)',
-      tag: 'Filing Fees & Court Access Barriers',
-      summary: 'Strikes down mandatory court filing fees for indigent divorce petitioners where the state monopolizes the sole legal mechanism to dissolve a marriage.',
+      title: 'Morgan v. V2X, Inc., 2026 U.S. Dist. LEXIS 67939 (D. Colo. 2026)',
+      tag: 'AI Discovery, Confidentiality & Procedural Scrutiny',
+      summary: 'Addresses generative AI discovery disputes, data governance, and evidentiary reliability standards in modern federal civil litigation.',
       links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1970/27', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/401/371/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Boddie_v._Connecticut', type: 'wiki' }
-      ]
-    },
-    {
-      title: 'Haines v. Kerner, 404 U.S. 519 (1972)',
-      tag: 'Liberal Construction of Pro Se Pleadings',
-      summary: 'Directs federal courts to hold self-represented litigants’ complaints to less stringent drafting standards than formal pleadings drafted by lawyers.',
-      links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1971/70-5025', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/404/519/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Haines_v._Kerner', type: 'wiki' }
-      ]
-    },
-    {
-      title: 'Lassiter v. Dept. of Social Services, 452 U.S. 18 (1981)',
-      tag: 'Presumption Against Appointed Civil Counsel',
-      summary: 'Applies Mathews v. Eldridge to hold that due process does not automatically require appointed counsel in parental termination proceedings absent case-specific complexity.',
-      links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1980/79-6423', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/452/18/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Lassiter_v._Department_of_Social_Services', type: 'wiki' }
-      ]
-    },
-    {
-      title: 'Goldberg v. Kelly, 397 U.S. 254 (1970)',
-      tag: 'Pre-Termination Hearing Economics',
-      summary: 'Requires an evidentiary hearing before terminating subsistence welfare benefits because erroneous deprivation imposes catastrophic immediate harm on recipients.',
-      links: [
-        { label: 'Oyez Audio & Summary', url: 'https://www.oyez.org/cases/1969/62', type: 'oyez' },
-        { label: 'Justia Full Opinion', url: 'https://supreme.justia.com/cases/federal/us/397/254/', type: 'justia' },
-        { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Goldberg_v._Kelly', type: 'wiki' }
+        { label: 'Archived D. Colo. Order PDF', url: '../research/cases/ai-procedure-privacy-and-liability/Morgan%20v.%20V2X%2C%20Inc.pdf', type: 'justia' },
+        { label: 'Archived In re Marriott PDF', url: '../research/cases/ai-procedure-privacy-and-liability/In%20re%20Marriott%20Int%27l%2C%20Inc.pdf', type: 'oyez' }
       ]
     }
   ],
   portals: [
     {
-      title: 'Justia U.S. Law & Case Database',
-      desc: 'Free full-text U.S. Supreme Court, Federal Appellate, and State statutory codes and annotations.',
-      url: 'https://law.justia.com/',
-      badge: 'Justia Portal'
+      title: 'Full KasO Law Research Archive (138 PDFs)',
+      desc: 'Browse all 100 categorized court opinions, 19 empirical & economic papers, and 12 rules/standing orders by topic.',
+      url: '/research/',
+      badge: 'Primary Archive'
     },
     {
-      title: 'Oyez Supreme Court Multimedia',
-      desc: 'Oral argument audio, synchronized transcripts, justice voting alignments, and case summaries.',
-      url: 'https://www.oyez.org/',
-      badge: 'Oyez Portal'
-    },
-    {
-      title: 'Wikipedia: Law & Economics Index',
-      desc: 'Encyclopedic overview of Chicago School, Yale School, New Institutional Economics, and game theory.',
-      url: 'https://en.wikipedia.org/wiki/Category:Law_and_economics',
-      badge: 'Wikipedia Hub'
+      title: 'D. Kan. Standing Order 26-01 (Use of AI)',
+      desc: 'District of Kansas standing order governing generative AI disclosure, human verification, and Rule 11 certification.',
+      url: '../research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf',
+      badge: 'Archived Order PDF'
     },
     {
       title: 'Kansas Supreme Court Rule 115A',
-      desc: 'Authorizes limited-scope ("unbundled") legal representation, enabling hybrid AI + attorney workflows.',
-      url: 'https://www.kscourts.org/Rules-Orders/Rules/Rules-Relating-to-District-Courts',
-      badge: 'Kansas Rule 115A'
+      desc: 'Authorizes limited-scope ("unbundled") legal appearances and discrete pleading assistance in Kansas district courts.',
+      url: '../research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf',
+      badge: 'Archived Rule PDF'
+    },
+    {
+      title: 'Fed. R. Civ. P. 11 & K.S.A. § 60-211',
+      desc: 'Federal and Kansas statutory standards governing factual and legal verification of every court filing signed by counsel or a pro se party.',
+      url: '../research/rules-and-orders/K.S.A.%20_%2060-211.Pdf',
+      badge: 'Archived Statute PDF'
     }
   ]
 };

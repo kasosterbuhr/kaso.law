@@ -1,87 +1,39 @@
 ---
 layout: default
-title: Privacy Policy
-permalink: /privacy/
+title: Privacy Policy, Local Data Governance & Terms of Service
+permalink: /privacy
+description: Privacy architecture, local browser storage rules, A2P SMS compliance terms, and non-representation disclosures for KasO Law.
 ---
 
-# Privacy Policy and SMS Terms of Service
+<div class="essay-prose">
+  <span class="eyebrow">Governance, Data Protection &amp; Compliance</span>
+  <h1>Privacy Policy &amp; Terms of Service</h1>
+  <p style="font-family:var(--sans); font-size:0.9rem; color:var(--muted);">
+    <strong>Effective Date:</strong> April 11, 2026 · <strong>Updated:</strong> November 30, 2026
+  </p>
 
-**Effective Date:** July 11, 2026  
-**Website:** kaso.law
+  <p>
+    KasO Law (“AI pro se”, “we,” “us,” or “our”) publishes open-access legal scholarship, archived primary legal authorities, quantitative litigation models, and client-side legal research workflows at <code>kaso.law</code>. Because privacy and confidentiality failures carry real legal consequences <a class="cite-pill" href="/research/cases/ai-procedure-privacy-and-liability/In%20re%20Marriott%20Int%27l%2C%20Inc.pdf">In re Marriott 2020 · PDF</a> <a class="cite-pill" href="/research/cases/ai-procedure-privacy-and-liability/gov.uscourts.cod.245077.65.0_2.pdf">Morgan v. V2X 2026 · PDF</a>, our web architecture is designed to avoid collecting user case files or API credentials in the first place.
+  </p>
 
-Kaso Law ("we," "us," or "our") is committed to protecting the privacy and security of your personal information. This Privacy Policy describes how we collect, use, and safeguard your information when you communicate with us through our website, email, and SMS messaging channels.
+  <h2>1. Information We Collect &amp; Client-Side Storage</h2>
+  <ul>
+    <li><strong>Local Browser Storage Only:</strong> When you use the <a href="/account">Client-Side API Key Vault</a> or <a href="/brief">FIRAC Lab</a>, your session label and API keys are stored strictly locally in your own web browser via cookies. We do not transmit, harvest, or store your API keys or uploaded PDFs on any KasO Law database.</li>
+    <li><strong>Direct Provider Requests:</strong> When you execute an AI request in the FIRAC Lab, your browser sends the request directly to the third-party model provider (such as OpenAI, configured with <code>store: false</code>). Your use of a third-party API key is governed by your agreement with that provider.</li>
+    <li><strong>Direct Communications:</strong> If you contact us directly via email or opt in to receive SMS notifications, we collect the contact information you voluntarily provide (such as your name, email address, or mobile phone number) solely to respond to your inquiry or deliver requested notifications.</li>
+  </ul>
 
----
+  <h2>2. SMS / Mobile Messaging Terms &amp; Privacy (A2P Compliance)</h2>
+  <p>If you opt in to receive text messages (SMS/MMS) from KasO Law / AI pro se, the following terms strictly apply:</p>
+  <ul>
+    <li><strong>Data Sharing Prohibition:</strong> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</li>
+    <li><strong>Opt-Out (STOP):</strong> You can cancel the SMS service at any time. Just text <strong>“STOP”</strong> to the number from which you received the message. After you send the SMS message “STOP” to us, we will send you an SMS message to confirm that you have been unsubscribed. After this, you will no longer receive SMS messages from us. If you want to join again, just sign up as you did the first time and we will start sending SMS messages to you again.</li>
+    <li><strong>Help (HELP):</strong> If you are experiencing issues with the messaging program, you can reply with the keyword <strong>“HELP”</strong> for more assistance, or reach out directly via our GitHub repository.</li>
+    <li><strong>Carrier Disclaimer &amp; Rates:</strong> Carriers are not liable for delayed or undelivered messages. Message and data rates may apply for any messages sent to you from us and to us from you. Message frequency varies based on your interaction.</li>
+  </ul>
 
-## Part 1: Privacy Policy
-
-### 1. Information We Collect
-We collect information that you voluntarily provide to us through direct interactions, web forms, emails, and SMS communications. This may include:
-* **Contact Information:** Name, dedicated email address, and mobile phone number.
-* **Professional Information:** Details related to scheduling, document review, case logistics, and general inquiries.
-* **Technical Data:** Routine information collected through our cloud-based infrastructure (e.g., AWS and communication integrations) to ensure the secure and reliable delivery of our services.
-
-### 2. How We Use Your Information
-Kaso Law utilizes the information collected strictly for professional and operational purposes, including:
-* Facilitating two-way professional communication.
-* Scheduling consultations, meetings, and legal proceedings.
-* Managing and responding to inquiries and document-review follow-ups.
-* Ensuring the security and functionality of our digital communication platforms.
-
-### 3. SMS Consent and Text Messaging
-By providing your mobile phone number, you explicitly consent to receive SMS and text messages from Kaso Law regarding professional communications, logistics, and account updates. 
-
-SMS consent is recipient-initiated and inbound. Individuals receive our dedicated business SMS number directly from Kaso Law (including through in-person verbal sharing, business cards, handwritten notes, or publication on our website) and choose to send the first text message themselves. We do not use web-form SMS signups, purchased lead lists, or third-party data sources to enroll recipients.
-
-**Strict A2P Privacy Clause:** No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties under any circumstances.
-
-### 4. Information Sharing and Disclosure
-We do not sell or rent your personal data. We may only share your information in the following limited circumstances:
-* **Legal Compliance:** When required to do so by law, court order, or legal process.
-* **Service Providers:** With trusted cloud and infrastructure providers (e.g., secure hosting, Twilio, email processing) solely to facilitate our internal operations. *Note: As stated above, this expressly excludes mobile opt-in and consent data for marketing use.*
-
-### 5. Data Security and Confidentiality
-Kaso Law employs industry-standard administrative, technical, and organizational security measures—utilizing secure cloud infrastructure—to protect your personal information from unauthorized access, disclosure, alteration, or destruction. We also maintain reasonable safeguards designed to preserve the confidentiality of legal matter details and privileged communications shared through our systems, consistent with applicable professional obligations.
-
-### 6. Data Retention
-We retain personal information only for as long as reasonably necessary to provide professional services, maintain communication records, satisfy legal or ethical obligations, resolve disputes, and enforce our agreements. When information is no longer required for these purposes, we take reasonable steps to delete or de-identify it in accordance with our internal retention practices.
-
----
-
-## Part 2: SMS Terms & Conditions
-
-By opting in to receive SMS messages from Kaso Law, you agree to the following terms and conditions:
-
-### 1. Program Description
-Kaso Law utilizes a low-volume, two-way SMS communication program to send operational and professional messages. These messages may include:
-* Responses to direct inquiries.
-* Appointment scheduling and reminders.
-* Status updates and meeting confirmations.
-* Professional logistics and coordination.
-
-This program strictly prohibits the transmission of mass marketing, promotional campaigns, direct lending, lead generation, or age-gated content.
-
-### 2. Opt-Out Instructions
-You may cancel your SMS subscription at any time. To opt out, reply **STOP** to any text message received from Kaso Law. Upon receiving your request, we will send one final confirmation message stating that you have been unsubscribed. You will no longer receive SMS messages from that program unless you opt in again.
-
-Other recognized opt-out commands include: STOPALL, UNSUBSCRIBE, CANCEL, END, and QUIT.
-
-### 3. Re-Subscription and Help Instructions
-* **To Re-Subscribe:** If you wish to resume receiving messages, you may reply **START** to any previous message thread or provide verbal/written consent during a professional consultation.
-* **For Help:** If you require assistance with the messaging program, reply **HELP** or **INFO** to any Kaso Law message. 
-
-### 4. Message Frequency and Rates
-* **Message Frequency Varies:** The number of messages you receive will depend on the nature of your interactions and professional coordination with Kaso Law.
-* **Message and Data Rates May Apply:** Standard carrier messaging and data rates may apply depending on your mobile plan.
-
-### 5. Consent Not Required
-Consent to receive SMS messages is not a condition of purchasing any goods or receiving any professional services from Kaso Law. 
-
----
-
-## Contact Information
-For questions about this Privacy Policy or SMS Terms & Conditions, contact:
-
-**Email:** policy_a2p@kaso.law
-
-**Phone:** 650.640.1093
+  <h2>3. Academic &amp; Educational Scope — No Legal Advice</h2>
+  <p>
+    KasO Law is an open academic research project and self-help legal information workbench. <strong>We are not a law firm, we do not provide legal representation, and using this website does not create an attorney-client relationship.</strong> Litigants appearing <em>pro se</em> or through counsel remain personally responsible for verifying all legal citations, quotations, and procedural rules under <a href="/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf">Fed. R. Civ. P. 11</a>, <a href="/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf">K.S.A. § 60-211</a>, and applicable local court orders <a class="cite-pill" href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. SO 26-01 · PDF</a>.
+  </p>
+</div>

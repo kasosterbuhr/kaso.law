@@ -1,420 +1,125 @@
 ---
 layout: default
-title: Account
+title: Client-Side API Key Vault & Local Data Governance
+permalink: /account
+description: Configure local browser-stored API keys for KasO Law tools with zero server-side storage.
 ---
 
-<style>
-  .account-shell {
-    --ink: #10243a;
-    --muted: #55697d;
-    --line: #cfdae4;
-    --panel: #ffffff;
-    --panel-soft: #f5f8fb;
-    --accent: #0d5ea6;
-    --accent-dark: #09487f;
-    --danger: #b42318;
-    --success: #18794e;
-    display: grid;
-    gap: 22px;
-  }
+<div class="essay-prose">
+  <span class="eyebrow">Local-First Credentials &amp; Work-Product Hygiene</span>
+  <h1>Client-Side API Key Vault</h1>
+  <p class="lead-dek">
+    KasO Law has no user accounts, no backend database, and no server-side logging of your legal research. Credentials configured below are stored strictly as local cookies inside this browser and transmitted directly from your device to the model provider.
+  </p>
+</div>
 
-  .account-hero,
-  .account-panel,
-  .provider-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 24px;
-    box-shadow: 0 16px 36px rgba(16, 36, 58, 0.07);
-  }
+<div class="policy-banner">
+  <p>
+    <strong>Why Local BYOK Matters for <em>Pro Se</em> Litigants:</strong> Courts enforce protective orders prohibiting parties from pasting confidential discovery into free consumer chatbot tiers that train on user inputs <a class="cite-pill" href="/research/cases/ai-procedure-privacy-and-liability/gov.uscourts.cod.245077.65.0_2.pdf">Morgan v. V2X D. Colo. 2026 · PDF</a> <a class="cite-pill" href="/research/cases/counsel-ai-sanctions/State%20v.%20Coleman.pdf">State v. Coleman 2026 · PDF</a>. Direct API requests sent via our <a href="/brief">FIRAC Lab</a> pass <code>store: false</code> using your own API account. Never save keys on a shared public or library computer.
+  </p>
+</div>
 
-  .account-hero {
-    background:
-      radial-gradient(circle at top right, rgba(13, 94, 166, 0.18), transparent 32%),
-      linear-gradient(135deg, #f9fcff 0%, #eef5fb 100%);
-  }
+<div class="scholarly-grid-2">
+  <div class="form-card" style="margin-bottom:0">
+    <h2 style="margin-top:0">Configure Local Session &amp; API Keys</h2>
+    <form id="settings-form">
+      <div class="form-group">
+        <label for="user-name">Local Researcher / Litigant Label (Optional)</label>
+        <input type="text" id="user-name" placeholder="e.g., J. Doe (stored locally only)">
+      </div>
 
-  .account-kicker,
-  .provider-pill {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 999px;
-    background: rgba(13, 94, 166, 0.1);
-    color: var(--accent-dark);
-    font-size: 0.83rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
+      <div class="form-group">
+        <label for="api-openai">OpenAI API Key (Powers the <a href="/brief">Source-Grounded FIRAC Lab</a>)</label>
+        <input type="password" id="api-openai" placeholder="sk-...">
+      </div>
 
-  .account-warning {
-    background: #fff3cd;
-    border: 1px solid #f0d48a;
-    color: #6a4a00;
-    border-radius: 16px;
-    padding: 16px 18px;
-    font-weight: 600;
-  }
+      <div class="form-group">
+        <label for="api-claude">Anthropic (Claude) API Key (Local Reference Vault)</label>
+        <input type="password" id="api-claude" placeholder="sk-ant-...">
+      </div>
 
-  .account-hero h1,
-  .account-panel h2,
-  .provider-card h2 {
-    margin: 14px 0 12px;
-  }
+      <div class="form-group">
+        <label for="api-gemini">Google Gemini API Key (Local Reference Vault)</label>
+        <input type="password" id="api-gemini" placeholder="AIza...">
+      </div>
 
-  .account-help,
-  .account-note,
-  .provider-meta,
-  .provider-status {
-    color: var(--muted);
-  }
-
-  .account-form,
-  .provider-grid {
-    display: grid;
-    gap: 18px;
-  }
-
-  .provider-grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-
-  .account-field {
-    display: grid;
-    gap: 8px;
-  }
-
-  .account-field label {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .account-field input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    font: inherit;
-    background: #ffffff;
-  }
-
-  .account-actions,
-  .provider-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .account-button,
-  .account-button-secondary,
-  .account-button-danger {
-    appearance: none;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 16px;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
-  }
-
-  .account-button {
-    background: var(--accent);
-    color: #ffffff;
-  }
-
-  .account-button-secondary {
-    background: var(--panel-soft);
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-
-  .account-button-danger {
-    background: #fff1f1;
-    color: var(--danger);
-    border: 1px solid rgba(180, 35, 24, 0.18);
-  }
-
-  .account-button:hover,
-  .account-button:focus-visible,
-  .account-button-secondary:hover,
-  .account-button-secondary:focus-visible,
-  .account-button-danger:hover,
-  .account-button-danger:focus-visible {
-    transform: translateY(-1px);
-  }
-
-  .account-button:hover,
-  .account-button:focus-visible {
-    background: var(--accent-dark);
-  }
-
-  .provider-status.connected {
-    color: var(--success);
-    font-weight: 700;
-  }
-
-  .provider-status.disconnected {
-    color: var(--danger);
-    font-weight: 700;
-  }
-
-  .account-status {
-    min-height: 1.4rem;
-    color: var(--accent-dark);
-    font-weight: 600;
-  }
-
-  .account-status.error {
-    color: var(--danger);
-  }
-
-  @media (max-width: 640px) {
-    .account-hero,
-    .account-panel,
-    .provider-card {
-      padding: 20px;
-    }
-
-    .account-actions,
-    .provider-actions {
-      flex-direction: column;
-    }
-
-    .account-button,
-    .account-button-secondary,
-    .account-button-danger {
-      width: 100%;
-    }
-  }
-</style>
-
-<div class="account-shell">
-  <section class="account-hero">
-    <span class="account-kicker">Cookie Account</span>
-    <h1>Account</h1>
-    <p class="account-help">
-      This account is fully browser-side. Your display name and any provider keys you save live in cookies on this device, not in the repo and not on a server you run.
-    </p>
-  </section>
-
-  <div class="account-warning">
-    Save provider keys only on a browser profile you trust. This keeps control client-side, but it also means scripts on this site can read those cookies in order to reuse them.
+      <div class="btn-row">
+        <button type="submit" class="btn">Save Locally (30 Days)</button>
+        <button type="button" id="clear-data" class="btn btn-outline">Wipe All Local Keys</button>
+      </div>
+      <p id="save-status" style="display: none; color: var(--forest); font-family: var(--sans); font-weight: 600; margin-top: 14px; margin-bottom: 0;">
+        ✓ Credentials saved to local browser cookies on this device.
+      </p>
+    </form>
   </div>
 
-  <section class="account-panel">
-    <h2>Profile</h2>
-    <form class="account-form" id="account-form">
-      <div class="account-field">
-        <label for="storage-mode">Storage Mode</label>
-        <input id="storage-mode" type="text" value="Browser cookies on this device only" readonly>
-        <p class="account-help">If you clear cookies or switch browsers, this account disappears there.</p>
-      </div>
-
-      <div class="account-field">
-        <label for="display-name">Display Name</label>
-        <input id="display-name" type="text" maxlength="80" placeholder="John Doe" autocomplete="off">
-        <p class="account-help">Used for greetings like "Welcome in John Doe! Let's go get 'em."</p>
-      </div>
-
-      <div class="account-actions">
-        <button class="account-button" id="save-profile" type="button">Save Name</button>
-        <button class="account-button-danger" id="clear-all" type="button">Clear All Cookies</button>
-      </div>
-
-      <div class="account-status" id="account-status" aria-live="polite"></div>
-      <p class="account-note">Provider keys are stored in browser cookies for this device only. Nothing is written back into GitHub Pages content.</p>
-    </form>
-  </section>
-
-  <section class="account-panel">
-    <h2>Providers</h2>
-    <div class="provider-grid">
-      <article class="provider-card" data-provider="openai">
-        <span class="provider-pill">OpenAI</span>
-        <h2>OpenAI</h2>
-        <p class="provider-meta">Used by the AI FIRAC page when you want the site to generate a brief directly from this browser.</p>
-        <div class="account-field">
-          <label for="provider-openai">API Key</label>
-          <input id="provider-openai" type="password" placeholder="Paste OpenAI API key" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="provider-actions">
-          <button class="account-button provider-save" data-provider="openai" type="button">Save Key</button>
-          <button class="account-button-secondary provider-clear" data-provider="openai" type="button">Clear</button>
-        </div>
-        <div class="provider-status" id="status-openai">Checking status...</div>
-      </article>
-
-      <article class="provider-card" data-provider="gemini">
-        <span class="provider-pill">Gemini</span>
-        <h2>Google Gemini</h2>
-        <p class="provider-meta">Saved locally now so future Gemini tools on this site can reuse it without asking again.</p>
-        <div class="account-field">
-          <label for="provider-gemini">API Key</label>
-          <input id="provider-gemini" type="password" placeholder="Paste Gemini API key" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="provider-actions">
-          <button class="account-button provider-save" data-provider="gemini" type="button">Save Key</button>
-          <button class="account-button-secondary provider-clear" data-provider="gemini" type="button">Clear</button>
-        </div>
-        <div class="provider-status" id="status-gemini">Checking status...</div>
-      </article>
-
-      <article class="provider-card" data-provider="claude">
-        <span class="provider-pill">Claude</span>
-        <h2>Anthropic Claude</h2>
-        <p class="provider-meta">Saved locally now so Claude-specific tools can reuse it later from this same browser.</p>
-        <div class="account-field">
-          <label for="provider-claude">API Key</label>
-          <input id="provider-claude" type="password" placeholder="Paste Claude API key" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="provider-actions">
-          <button class="account-button provider-save" data-provider="claude" type="button">Save Key</button>
-          <button class="account-button-secondary provider-clear" data-provider="claude" type="button">Clear</button>
-        </div>
-        <div class="provider-status" id="status-claude">Checking status...</div>
-      </article>
+  <div class="scholarly-card">
+    <div>
+      <span class="card-kicker">Security &amp; Verification Checklist</span>
+      <h3>Before Running AI on Your Case File</h3>
+      <ul class="bibliography-list">
+        <li>
+          <strong>1. Check Protective Orders First:</strong> Even when using direct API keys, confirm whether any stipulated protective order in your case restricts uploading opposing-party confidential documents to external AI endpoints <a class="cite-pill" href="/research/cases/ai-procedure-privacy-and-liability/gov.uscourts.cod.245077.65.0_2.pdf">Morgan v. V2X · PDF</a>.
+        </li>
+        <li>
+          <strong>2. Ground Prompts in Primary PDFs:</strong> Upload the actual slip opinion or rule PDF into the <a href="/brief">FIRAC Lab</a> rather than asking a model to recall citations from memory <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>.
+        </li>
+        <li>
+          <strong>3. Verify Every Citation Independently:</strong> Under <a href="/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf">Fed. R. Civ. P. 11</a>, <a href="/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf">K.S.A. § 60-211</a>, and <a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01</a>, you remain personally responsible for every citation and quotation in any paper you sign.
+        </li>
+      </ul>
     </div>
-  </section>
+    <div>
+      <a class="btn btn-sm btn-outline" href="/brief">Go to FIRAC Lab →</a>
+    </div>
+  </div>
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const cookies = window.kasoCookies;
-    const displayNameInput = document.getElementById("display-name");
-    const saveProfileButton = document.getElementById("save-profile");
-    const clearAllButton = document.getElementById("clear-all");
-    const status = document.getElementById("account-status");
-    const providerMap = {
-      openai: { label: "OpenAI", cookieName: "kaso_key_openai" },
-      gemini: { label: "Google Gemini", cookieName: "kaso_key_gemini" },
-      claude: { label: "Anthropic Claude", cookieName: "kaso_key_claude" }
-    };
-    const profileCookie = "kaso_profile_name";
-    const defaultDisplayName = "John Doe";
-    const providerKeys = Object.keys(providerMap);
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.getElementById('settings-form');
+  const clearBtn = document.getElementById('clear-data');
+  const statusMsg = document.getElementById('save-status');
 
-    refreshAccount();
+  const existingOpenAi = window.kasoCookies.get('kaso_api_openai') || window.kasoCookies.get('kaso_key_openai');
+  if (window.kasoCookies.get('kaso_username')) document.getElementById('user-name').value = window.kasoCookies.get('kaso_username');
+  if (existingOpenAi) document.getElementById('api-openai').value = existingOpenAi;
+  if (window.kasoCookies.get('kaso_api_claude')) document.getElementById('api-claude').value = window.kasoCookies.get('kaso_api_claude');
+  if (window.kasoCookies.get('kaso_api_gemini')) document.getElementById('api-gemini').value = window.kasoCookies.get('kaso_api_gemini');
 
-    saveProfileButton.addEventListener("click", function () {
-      const displayName = displayNameInput.value.trim();
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const openAiVal = document.getElementById('api-openai').value.trim();
+    window.kasoCookies.set('kaso_username', document.getElementById('user-name').value.trim(), 30);
+    window.kasoCookies.set('kaso_api_openai', openAiVal, 30);
+    window.kasoCookies.set('kaso_key_openai', openAiVal, 30);
+    window.kasoCookies.set('kaso_api_claude', document.getElementById('api-claude').value.trim(), 30);
+    window.kasoCookies.set('kaso_api_gemini', document.getElementById('api-gemini').value.trim(), 30);
 
-      if (displayName.length > 80) {
-        setStatus("Keep the display name under 80 characters.", true);
-        return;
-      }
-
-      if (displayName) {
-        cookies.set(profileCookie, displayName);
-        setStatus("Display name saved in this browser.");
-      } else {
-        cookies.remove(profileCookie);
-        setStatus("Display name cleared from this browser.");
-      }
-
-      announceAccountUpdate();
-      refreshAccount();
-    });
-
-    clearAllButton.addEventListener("click", function () {
-      if (!window.confirm("Clear your saved display name and every provider cookie from this browser?")) {
-        return;
-      }
-
-      cookies.remove(profileCookie);
-      providerKeys.forEach(function (provider) {
-        cookies.remove(providerMap[provider].cookieName);
-        const input = document.getElementById("provider-" + provider);
-
-        if (input) {
-          input.value = "";
-        }
-      });
-
-      displayNameInput.value = defaultDisplayName;
-      setStatus("All saved cookies cleared from this browser.");
-      announceAccountUpdate();
-      refreshAccount();
-    });
-
-    document.querySelectorAll(".provider-save").forEach(function (button) {
-      button.addEventListener("click", function () {
-        const provider = button.getAttribute("data-provider");
-        const providerData = providerMap[provider];
-        const input = document.getElementById("provider-" + provider);
-        const apiKey = input ? input.value.trim() : "";
-
-        if (!providerData) {
-          setStatus("Unknown provider.", true);
-          return;
-        }
-
-        if (!apiKey) {
-          setStatus("Paste a key for " + providerData.label + " first.", true);
-          return;
-        }
-
-        if (!window.kasoConfirmProviderStorage(providerData.label)) {
-          return;
-        }
-
-        cookies.set(providerData.cookieName, apiKey);
-        if (input) {
-          input.value = "";
-        }
-
-        setStatus(providerData.label + " key saved in this browser.");
-        announceAccountUpdate();
-        refreshAccount();
-      });
-    });
-
-    document.querySelectorAll(".provider-clear").forEach(function (button) {
-      button.addEventListener("click", function () {
-        const provider = button.getAttribute("data-provider");
-        const providerData = providerMap[provider];
-
-        if (!providerData) {
-          setStatus("Unknown provider.", true);
-          return;
-        }
-
-        cookies.remove(providerData.cookieName);
-        setStatus(providerData.label + " key cleared from this browser.");
-        announceAccountUpdate();
-        refreshAccount();
-      });
-    });
-
-    function refreshAccount() {
-      displayNameInput.value = cookies.get(profileCookie) || defaultDisplayName;
-
-      providerKeys.forEach(function (provider) {
-        const providerData = providerMap[provider];
-        const connected = Boolean(cookies.get(providerData.cookieName));
-        const node = document.getElementById("status-" + provider);
-
-        if (!node) {
-          return;
-        }
-
-        node.textContent = connected
-          ? providerData.label + " key saved in this browser."
-          : providerData.label + " is not saved yet.";
-        node.className = connected
-          ? "provider-status connected"
-          : "provider-status disconnected";
-      });
+    statusMsg.style.display = 'block';
+    const dot = document.getElementById('vault-status-dot');
+    const label = document.getElementById('vault-status-label');
+    if (dot && label && (openAiVal || document.getElementById('api-claude').value.trim() || document.getElementById('api-gemini').value.trim())) {
+      dot.classList.add('configured');
+      label.textContent = 'Key Vault (Active)';
     }
-
-    function setStatus(message, isError) {
-      status.textContent = message;
-      status.classList.toggle("error", Boolean(isError));
-    }
-
-    function announceAccountUpdate() {
-      window.dispatchEvent(new CustomEvent("kaso-account-updated"));
-    }
+    setTimeout(() => { statusMsg.style.display = 'none'; }, 3500);
   });
+
+  clearBtn.addEventListener('click', function() {
+    window.kasoCookies.erase('kaso_username');
+    window.kasoCookies.erase('kaso_api_openai');
+    window.kasoCookies.erase('kaso_key_openai');
+    window.kasoCookies.erase('kaso_api_claude');
+    window.kasoCookies.erase('kaso_api_gemini');
+    form.reset();
+    const dot = document.getElementById('vault-status-dot');
+    const label = document.getElementById('vault-status-label');
+    if (dot && label) {
+      dot.classList.remove('configured');
+      label.textContent = 'Local Key Vault';
+    }
+    alert('All locally stored credentials have been wiped from this browser.');
+  });
+});
 </script>

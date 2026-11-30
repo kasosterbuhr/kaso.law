@@ -1,15 +1,18 @@
 ---
 layout: default
-title: Why
-description: This material now lives on the About page.
+title: Why Pro Se Infrastructure Matters
+permalink: /why
+description: Consolidated into Thesis & Method (/about).
 ---
 
-<div style="padding: 28px; border: 1px solid #d8e2ea; border-radius: 22px; background: linear-gradient(135deg, #fbfdff 0%, #eef5fb 100%); box-shadow: 0 14px 30px rgba(16, 36, 58, 0.08);">
-  <h1 style="margin-top: 0;">Why AI pro se</h1>
-  <p>
-    The mission and reasoning that used to live here have been folded into the main <a href="/about">About page</a> so the story sits in one place instead of being split across two overlapping essays.
+<meta http-equiv="refresh" content="0; url={{ '/about' | relative_url }}">
+<script>window.location.replace("{{ '/about' | relative_url }}");</script>
+
+<div class="essay-prose">
+  <span class="eyebrow">Redirecting</span>
+  <h1>Thesis, Empirical Agenda &amp; Institutional Critique</h1>
+  <p class="lead-dek">
+    Our statement of purpose and empirical <em>pro se</em> thesis have been consolidated into <a href="{{ '/about' | relative_url }}">Thesis &amp; Method (<code>/about</code>)</a>, substantiated directly with archived primary PDFs in <a href="{{ '/research/' | relative_url }}"><code>/research/</code></a>.
   </p>
-  <p>
-    If you are looking for the project's access-to-justice argument, design philosophy, and long-term direction, that is now all on <a href="/about">About</a>.
-  </p>
+  <p><a class="btn" href="{{ '/about' | relative_url }}">Continue to Thesis &amp; Method →</a></p>
 </div>

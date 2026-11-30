@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research &amp; Primary Authority Archive — KasO Law</title>
+  <meta name="description" content="Open-access empirical scholarship, court rules, standing orders, and 100 judicial opinions on pro se litigation, generative AI hallucinations, limited-scope representation, and litigation economics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../econ/research.css">
+  <style>
+    .archive-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .method-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      font-family: var(--sans);
+    }
+    .method-box h3 {
+      font-family: var(--serif);
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+    .method-box p {
+      font-size: 0.9rem;
+      line-height: 1.52;
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+    }
+    .corpus-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+    .kpi {
+      text-align: left;
+    }
+    .kpi strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.28rem;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Topic Folder Cards */
+    .topic-section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 26px 0 12px;
+      font-family: var(--sans);
+    }
+    .topic-section-label h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .topic-card {
+      text-align: left;
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: var(--sans);
+    }
+    .topic-card:hover {
+      border-color: var(--accent);
+      border-top-color: var(--accent);
+      box-shadow: 0 3px 12px rgba(22, 24, 29, 0.06);
+    }
+    .topic-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-top-color: var(--accent);
+    }
+    .topic-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+    .topic-folder {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .topic-count {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--well);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .topic-card.active .topic-count {
+      background: var(--accent);
+      color: #fff;
+    }
+    .topic-card h3 {
+      margin: 4px 0 5px;
+      font-size: 1.06rem;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .topic-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.46;
+      color: var(--muted);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-family: var(--sans);
+      position: sticky;
+      top: 56px;
+      z-index: 800;
+      box-shadow: 0 4px 16px rgba(22, 24, 29, 0.05);
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-field label {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .filter-field input,
+    .filter-field select {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .filter-field input:focus,
+    .filter-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .reset-btn {
+      padding: 8px 13px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--well);
+      color: var(--ink);
+      cursor: pointer;
+      height: 37px;
+    }
+    .reset-btn:hover {
+      border-color: var(--ink);
+    }
+    .filter-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .q-pill {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .q-pill:hover, .q-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Category Group Blocks & Authority Rows */
+    .cat-group {
+      margin-bottom: 38px;
+    }
+    .cat-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 14px;
+    }
+    .cat-group-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .cat-group-meta {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .cat-group-desc {
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      max-width: 85ch;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      transition: border-color 0.15s ease;
+    }
+    .entry-card:hover {
+      border-color: #ada697;
+    }
+    .entry-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 5px;
+      font-family: var(--sans);
+    }
+    .badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid transparent;
+    }
+    .badge-prose { background: #eef4fb; color: #1d4e89; border-color: #c7d9ef; }
+    .badge-counsel { background: #fbecec; color: #8c2327; border-color: #e6c2c4; }
+    .badge-scholar { background: #eaf4f0; color: #1b5e47; border-color: #bfe0d3; }
+    .badge-rule { background: #fdf5e8; color: #8a5311; border-color: #ebd3ad; }
+    .badge-juris { background: var(--well); color: var(--ink-soft); border-color: var(--rule); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    .badge-year { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+
+    .entry-title {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 600;
+      margin: 0 0 3px;
+      line-height: 1.3;
+    }
+    .entry-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .entry-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .entry-cite {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .entry-cite strong {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .entry-summary {
+      font-size: 0.97rem;
+      line-height: 1.54;
+      color: var(--ink-soft);
+      margin: 0 0 9px;
+    }
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag-chip {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 1px 6px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .tag-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 162px;
+      font-family: var(--sans);
+    }
+    .action-pdf {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 3px;
+      border: 1px solid var(--accent);
+    }
+    .action-pdf:hover {
+      background: #5c131a;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .action-secondary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px 10px;
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+    }
+    .action-secondary:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--well);
+      text-decoration: none;
+    }
+
+    @media (max-width: 1024px) {
+      .archive-hero { grid-template-columns: 1fr; }
+      .filter-row { grid-template-columns: 1fr 1fr; }
+      .filter-bar { position: static; }
+    }
+    @media (max-width: 720px) {
+      .filter-row { grid-template-columns: 1fr; }
+      .entry-card { grid-template-columns: 1fr; }
+      .entry-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .corpus-kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-utility">
+    <div class="masthead-utility-inner">
+      <span class="masthead-utility-tag">Open-Source Empirical Legal Studies &amp; Self-Represented Litigation</span>
+      <div class="masthead-utility-links">
+        <a href="/research/"><strong>No PDF, No Cite</strong> Archive</a>
+        <span>·</span>
+        <a href="/account">Local Key Vault</a>
+        <span>·</span>
+        <a href="https://github.com/kasosterbuhr/kaso.law/tree/main/research" target="_blank" rel="noopener">Browse Folder on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="masthead-inner">
+    <a class="brand" href="/">
+      <span class="brand-name">KasO Law</span>
+      <span class="brand-sub">AI <em>Pro Se</em> &amp; Litigation Economics</span>
+    </a>
+    <nav aria-label="Primary site navigation">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/econ/">Law &amp; Economics</a>
+      <a href="/econ/surface.html">Decision Surface</a>
+      <a href="/econ/play.html">Coase Engine</a>
+      <a href="/brief">FIRAC Lab</a>
+      <a href="/prompts">Protocols</a>
+      <a href="/classroom">Curriculum</a>
+      <a href="/about">Thesis &amp; Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="archive-hero">
+    <div>
+      <p class="eyebrow">Primary Authority &amp; Empirical Scholarship Repository</p>
+      <h1>Research &amp; Case Law Archive</h1>
+      <p class="lede">
+        A topic-organized repository of judicial opinions, empirical legal studies, Law &amp; Economics models, court rules, and standing orders governing self-represented litigation and artificial intelligence.
+      </p>
+      <div class="paper-links" style="margin-top:14px">
+        <a class="paper-link primary" href="../econ/papers/beyond-access-to-justice.pdf">Read Anchor Paper: <em>Beyond Access to Justice</em> <span class="meta">· PDF</span></a>
+        <a class="paper-link" href="./catalog.json">Download Machine-Readable Index <span class="meta">· catalog.json</span></a>
+        <a class="paper-link" href="https://github.com/kasosterbuhr/kaso.law/tree/main/research" target="_blank" rel="noopener">View Categorized Directories on GitHub ↗</a>
+      </div>
+    </div>
+
+    <aside class="method-box" aria-label="No PDF, No Cite Methodological Standard">
+      <h3>Methodological Rule: “No PDF, No Cite”</h3>
+      <p>
+        Every empirical statistic, economic theorem, procedural rule, and judicial holding referenced on KasO Law must link directly to an archived, verifiable PDF in this repository. Unsubstantiated secondary claims and dead external links are excluded.
+      </p>
+      <div class="corpus-kpis">
+        <div class="kpi"><strong id="kpi-pdfs">138</strong><span>Archived PDFs</span></div>
+        <div class="kpi"><strong id="kpi-cases">100</strong><span>Court Opinions</span></div>
+        <div class="kpi"><strong id="kpi-scholar">19</strong><span>Empirical / Econ</span></div>
+        <div class="kpi"><strong id="kpi-rules">12</strong><span>Rules &amp; Orders</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section aria-labelledby="browse-topics-heading">
+    <div class="topic-section-label">
+      <h2 id="browse-topics-heading">Browse by Topic &amp; Directory</h2>
+      <span style="font-size:0.84rem;color:var(--muted)">Click a category card to filter the repository</span>
+    </div>
+    <div class="topic-grid" id="topic-cards-container"></div>
+  </section>
+
+  <section class="filter-bar" aria-label="Search and filter authorities">
+    <div class="filter-row">
+      <div class="filter-field">
+        <label for="q-search">Search Caption, Citation, Judge, Holding, or Keyword</label>
+        <input type="search" id="q-search" placeholder="e.g., Lingle, Standing Order 26-01, ghostwriting, protective order, Galanter, Rule 115A…">
+      </div>
+      <div class="filter-field">
+        <label for="f-topic">Topic Folder</label>
+        <select id="f-topic">
+          <option value="all">All 7 Topic Folders</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="f-posture">Posture / Authority Type</label>
+        <select id="f-posture">
+          <option value="all">All Postures &amp; Types</option>
+          <option value="Pro Se">Pro Se / Self-Represented Cases</option>
+          <option value="Counsel">Licensed Counsel Sanctions &amp; Cases</option>
+          <option value="Scholarship">Empirical &amp; Economic Scholarship</option>
+          <option value="Rule">Court Rules &amp; Standing Orders</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="f-juris">Jurisdiction Focus</label>
+        <select id="f-juris">
+          <option value="all">All Jurisdictions</option>
+          <option value="kansas">Kansas State &amp; D. Kan.</option>
+          <option value="10th-app">10th Circuit Court of Appeals</option>
+          <option value="colo">D. Colo. &amp; Colorado State</option>
+          <option value="10th-dist">Okla., N.M., Utah &amp; Wyo. Federal</option>
+          <option value="scotus">U.S. Supreme Court</option>
+          <option value="other">Other Federal &amp; State Courts</option>
+        </select>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset">Reset</button>
+    </div>
+
+    <div class="filter-status">
+      <span id="results-counter">Loading archive index…</span>
+      <div class="quick-pills">
+        <button type="button" class="q-pill" data-quick="kansas">Kansas &amp; D. Kan.</button>
+        <button type="button" class="q-pill" data-quick="tenth">10th Circuit</button>
+        <button type="button" class="q-pill" data-quick="hallucinations">AI Hallucinations</button>
+        <button type="button" class="q-pill" data-quick="ghostwriting">Ghostwriting &amp; Rule 115A</button>
+        <button type="button" class="q-pill" data-quick="protective">Privacy &amp; Work Product</button>
+        <button type="button" class="q-pill" data-quick="empirical">Empirical Datasets</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="archive-results"></div>
+
+  <footer class="colophon">
+    <span>KasO Law Primary Authority Archive · Organized by topical directory under <code>/research/</code></span>
+    <span><a href="/">Home</a> · <a href="/econ/">Law &amp; Economics</a> · <a href="/econ/surface.html">Decision Surface</a> · <a href="/brief">FIRAC Lab</a></span>
+  </footer>
+</main>
+
+<script>
+(function() {
+  let catalog = null;
+  const state = {
+    q: "",
+    topic: "all",
+    posture: "all",
+    juris: "all"
+  };
+
+  const els = {
+    topicCards: document.getElementById("topic-cards-container"),
+    search: document.getElementById("q-search"),
+    topic: document.getElementById("f-topic"),
+    posture: document.getElementById("f-posture"),
+    juris: document.getElementById("f-juris"),
+    reset: document.getElementById("btn-reset"),
+    counter: document.getElementById("results-counter"),
+    results: document.getElementById("archive-results"),
+    quickPills: document.querySelectorAll(".q-pill")
+  };
+
+  function readUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("topic")) state.topic = params.get("topic");
+    if (params.get("posture")) state.posture = params.get("posture");
+    if (params.get("juris")) state.juris = params.get("juris");
+    if (params.get("q")) state.q = params.get("q");
+    if (window.location.hash && state.topic === "all") {
+      const h = window.location.hash.replace("#", "").trim();
+      if (h) state.topic = h;
+    }
+  }
+
+  function syncControls() {
+    els.search.value = state.q;
+    els.topic.value = state.topic;
+    els.posture.value = state.posture;
+    els.juris.value = state.juris;
+  }
+
+  function matchesJuris(item, filter) {
+    if (filter === "all") return true;
+    const j = (item.jurisdiction || "").toLowerCase();
+    const tags = (item.tags || []).join(" ").toLowerCase();
+    if (filter === "kansas") return j.includes("kansas") || j.includes("d. kan") || tags.includes("kansas") || tags.includes("d-kan");
+    if (filter === "10th-app") return j === "10th circuit";
+    if (filter === "colo") return j.includes("colo");
+    if (filter === "10th-dist") return j === "10th cir. districts";
+    if (filter === "scotus") return j.includes("supreme court");
+    if (filter === "other") return j.includes("other") || j.includes("7th") || j.includes("federal circuit") || j.includes("north dakota") || j.includes("arizona") || j.includes("illinois") || j.includes("iowa") || j.includes("texas") || j.includes("connecticut") || j.includes("washington") || j.includes("d.c.");
+    return true;
+  }
+
+  function matchesPosture(item, filter) {
+    if (filter === "all") return true;
+    if (filter === "Rule") return item.kind === "rule";
+    return item.posture === filter;
+  }
+
+  function matchesQuery(item, q) {
+    if (!q) return true;
+    const terms = q.toLowerCase().trim().split(/\s+/);
+    const hay = [
+      item.title,
+      item.citation,
+      item.source,
+      item.summary,
+      item.posture,
+      item.jurisdiction,
+      String(item.year),
+      (item.tags || []).join(" ")
+    ].join(" ").toLowerCase();
+    return terms.every(t => hay.includes(t));
+  }
+
+  function badgeClass(item) {
+    if (item.kind === "scholarship") return "badge-scholar";
+    if (item.kind === "rule") return "badge-rule";
+    if (item.posture === "Pro Se") return "badge-prose";
+    return "badge-counsel";
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderTopicCards() {
+    if (!catalog) return;
+    const countsByCat = {};
+    catalog.items.forEach(it => {
+      countsByCat[it.category] = (countsByCat[it.category] || 0) + 1;
+    });
+
+    els.topicCards.innerHTML = catalog.categories.map(c => {
+      const isAct = state.topic === c.id;
+      return `
+        <button type="button" class="topic-card ${isAct ? "active" : ""}" data-cat="${escapeHtml(c.id)}">
+          <div>
+            <div class="topic-card-top">
+              <span class="topic-folder">research/${escapeHtml(c.folder)}/</span>
+              <span class="topic-count">${countsByCat[c.id] || 0}</span>
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p>${escapeHtml(c.description)}</p>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    els.topicCards.querySelectorAll(".topic-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-cat");
+        state.topic = (state.topic === cat) ? "all" : cat;
+        syncControls();
+        render();
+      });
+    });
+  }
+
+  function renderEntry(item) {
+    const citeFull = `${item.title}, ${item.citation}`;
+    const altLinks = (item.alt_pdfs || []).map((alt, idx) => {
+      const label = alt.filename.toLowerCase().includes("lexis") ? "Lexis PDF ↗" : `Alt PDF ${idx + 1} ↗`;
+      return `<a class="action-secondary" href="${alt.url}" target="_blank" rel="noopener">${label}</a>`;
+    }).join("");
+
+    const briefHref = `/brief?cite=${encodeURIComponent(citeFull)}`;
+    return `
+      <article class="entry-card">
+        <div>
+          <div class="entry-badges">
+            <span class="badge ${badgeClass(item)}">${escapeHtml(item.posture)}</span>
+            <span class="badge badge-juris">${escapeHtml(item.jurisdiction)}</span>
+            <span class="badge-year">${escapeHtml(item.year)}</span>
+          </div>
+          <h3 class="entry-title">
+            <a href="${item.pdf_url}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>
+          </h3>
+          <div class="entry-cite">
+            <strong>${escapeHtml(item.citation)}</strong> · ${escapeHtml(item.source)}
+          </div>
+          <p class="entry-summary">${escapeHtml(item.summary)}</p>
+          <div class="entry-tags">
+            ${(item.tags || []).map(t => `<button type="button" class="tag-chip" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+          </div>
+        </div>
+        <div class="entry-actions">
+          <a class="action-pdf" href="${item.pdf_url}" target="_blank" rel="noopener">Open PDF ↗</a>
+          ${altLinks}
+          <button type="button" class="action-secondary btn-copy-cite" data-cite="${escapeHtml(citeFull)}">Copy Citation</button>
+          <a class="action-secondary" href="${briefHref}">Brief in FIRAC Lab →</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function render() {
+    if (!catalog) return;
+    renderTopicCards();
+
+    const filtered = catalog.items.filter(it => {
+      if (state.topic !== "all" && it.category !== state.topic) return false;
+      if (!matchesPosture(it, state.posture)) return false;
+      if (!matchesJuris(it, state.juris)) return false;
+      if (!matchesQuery(it, state.q)) return false;
+      return true;
+    });
+
+    els.counter.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${catalog.items.length}</strong> indexed authorities (${catalog.counts.total_pdf_files} archived PDF files)`;
+
+    if (filtered.length === 0) {
+      els.results.innerHTML = `
+        <div class="method-box" style="margin:24px 0">
+          <h3>No matching authorities found</h3>
+          <p>Try broadening your search terms or resetting the topic and jurisdiction filters.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const htmlGroups = catalog.categories.map(cat => {
+      const groupItems = filtered.filter(i => i.category === cat.id);
+      if (groupItems.length === 0) return "";
+      return `
+        <section class="cat-group" id="${escapeHtml(cat.id)}">
+          <div class="cat-group-header">
+            <h2>${escapeHtml(cat.title)}</h2>
+            <span class="cat-group-meta">/research/${escapeHtml(cat.folder)}/ · ${groupItems.length} ${groupItems.length === 1 ? "authority" : "authorities"}</span>
+          </div>
+          <p class="cat-group-desc">${escapeHtml(cat.description)}</p>
+          <div class="entry-list">
+            ${groupItems.map(renderEntry).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    els.results.innerHTML = htmlGroups;
+
+    els.results.querySelectorAll(".btn-copy-cite").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const txt = btn.getAttribute("data-cite");
+        navigator.clipboard.writeText(txt).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
+      });
+    });
+
+    els.results.querySelectorAll(".tag-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        state.q = chip.getAttribute("data-tag");
+        syncControls();
+        render();
+      });
+    });
+  }
+
+  fetch("./catalog.json")
+    .then(r => r.json())
+    .then(data => {
+      catalog = data;
+      document.getElementById("kpi-pdfs").textContent = data.counts.total_pdf_files;
+      document.getElementById("kpi-cases").textContent = data.counts.cases;
+      document.getElementById("kpi-scholar").textContent = data.counts.scholarship;
+      document.getElementById("kpi-rules").textContent = data.counts.rules;
+
+      data.categories.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.short;
+        els.topic.appendChild(opt);
+      });
+
+      readUrlParams();
+      syncControls();
+      render();
+    })
+    .catch(err => {
+      els.counter.textContent = "Unable to load catalog.json: " + err.message;
+    });
+
+  els.search.addEventListener("input", e => { state.q = e.target.value; render(); });
+  els.topic.addEventListener("change", e => { state.topic = e.target.value; render(); });
+  els.posture.addEventListener("change", e => { state.posture = e.target.value; render(); });
+  els.juris.addEventListener("change", e => { state.juris = e.target.value; render(); });
+  els.reset.addEventListener("click", () => {
+    state.q = "";
+    state.topic = "all";
+    state.posture = "all";
+    state.juris = "all";
+    els.quickPills.forEach(p => p.classList.remove("active"));
+    syncControls();
+    render();
+  });
+
+  els.quickPills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      const k = pill.getAttribute("data-quick");
+      els.quickPills.forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      state.q = ""; state.topic = "all"; state.posture = "all"; state.juris = "all";
+      if (k === "kansas") { state.juris = "kansas"; }
+      else if (k === "tenth") { state.juris = "10th-app"; }
+      else if (k === "hallucinations") { state.topic = "pro-se-ai-filings"; }
+      else if (k === "ghostwriting") { state.topic = "ghostwriting-unbundled-and-upl"; }
+      else if (k === "protective") { state.topic = "ai-procedure-privacy-and-liability"; }
+      else if (k === "empirical") { state.topic = "scholarship"; }
+      syncControls();
+      render();
+    });
+  });
+})();
+</script>
+</body>
+</html>

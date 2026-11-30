@@ -1,315 +1,61 @@
 ---
 layout: default
-title: About
-description: The mission, values, and design philosophy behind AI pro se.
+title: Thesis, Empirical Agenda & Institutional Critique
+permalink: /about
+description: The economic and doctrinal case for rigorous pro se litigation infrastructure, grounded in archived primary scholarship and Tenth Circuit / Kansas precedent.
 ---
 
-<style>
-  .about-page {
-    --ink: #10243a;
-    --muted: #4c6175;
-    --line: #d3deea;
-    --panel: #ffffff;
-    --panel-soft: #f4f9ff;
-    --accent: #0d5ea6;
-    --accent-soft: #dcedff;
-    --gold: #a86e00;
-    display: grid;
-    gap: 28px;
-  }
+<div class="essay-prose">
+  <span class="eyebrow">Thesis &amp; Methodological Manifesto</span>
+  <h1>Why Self-Represented Litigants Deserve Rigorous Legal Engineering—Not Paternalistic Gatekeeping</h1>
+  <p class="lead-dek">
+    For decades, the organized bar has defended an all-or-nothing monopoly over legal assistance while pricing ordinary citizens out of the civil courthouse. KasO Law exists to document the economics of that failure and to build transparent, verification-first infrastructure for people who litigate on their own behalf.
+  </p>
+</div>
 
-  .about-page p {
-    margin: 0;
-  }
+<div class="policy-banner">
+  <p>
+    <strong>Substantiation Notice:</strong> Every empirical statistic, statutory rule, and judicial holding cited in this manifesto links directly to its primary archived PDF in <a href="/research/"><code>/research/</code></a> or <a href="/econ/"><code>/econ/papers/</code></a>.
+  </p>
+</div>
 
-  .about-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-    gap: 24px;
-    align-items: stretch;
-    padding: 28px;
-    border: 1px solid var(--line);
-    border-radius: 28px;
-    background:
-      radial-gradient(circle at top right, rgba(13, 94, 166, 0.16), transparent 34%),
-      linear-gradient(135deg, #fbfdff 0%, #eef5fb 100%);
-    box-shadow: 0 20px 48px rgba(16, 36, 58, 0.08);
-  }
+<div class="essay-prose">
 
-  .about-kicker {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 14px;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: rgba(13, 94, 166, 0.1);
-    color: var(--accent);
-    font-size: 0.84rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+## 1. The Structural Pricing Failure of the American Legal Market
 
-  .about-hero h1 {
-    margin: 0 0 14px;
-    color: var(--ink);
-    font-size: clamp(2.3rem, 5vw, 3.7rem);
-    line-height: 1.02;
-  }
+Self-representation is not a fringe anomaly caused by stubborn litigants; it is the dominant equilibrium of American state civil courts. In the National Center for State Courts' landmark study of nearly one million non-domestic civil cases across ten urban jurisdictions, at least one party was unrepresented in **76% of all cases**, while **75% of monetary judgments were below $5,200** <a class="cite-pill" href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. 2015 · PDF</a>. Nationally, the Legal Services Corporation documents that low-income Americans receive inadequate or no professional legal help for **92% of their substantial civil legal problems** <a class="cite-pill" href="/research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC 2022 · PDF</a>.
 
-  .about-mission {
-    margin-bottom: 16px;
-    color: var(--ink);
-    font-size: 1.18rem;
-    line-height: 1.65;
-  }
+As Gillian Hadfield demonstrated in *The Price of Law*, this gap is baked into the structure of a unified legal market: commercial enterprises litigating high-stakes corporate, regulatory, and intellectual-property disputes bid up the hourly price of scarce licensed legal labor until retaining full-scope counsel is economically irrational—or flatly impossible—for household claims <a class="cite-pill" href="/research/scholarship/ARTICLE_%20THE%20PRICE%20OF%20LAW_%20HOW%20THE%20MARKET%20FOR%20LAWYERS%20DISTORTS%20THE%20JUSTICE%20SYSTEM_98%20Mich.%20L.%20Rev.%209.Pdf">Hadfield 2000 · PDF</a>. Under basic litigation economics, whenever private representation costs exceed expected recovery, meritorious claims become negative-expected-value suits that are never brought, or unrepresented defendants are forced into default and coercive settlement <a class="cite-pill" href="/research/scholarship/w0741.pdf">Shavell 1981 · PDF</a> <a class="cite-pill" href="/research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell 1985 · PDF</a>.
 
-  .about-hero-copy {
-    display: grid;
-    gap: 14px;
-    color: var(--muted);
-  }
+Meanwhile, institutional counterparties—landlords, debt buyers, insurers, employers, and government agencies—operate as classic **repeat players** <a class="cite-pill" href="/research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974 · PDF</a>. They amortize form pleadings across thousands of dockets, tolerate single-case variance to extract favorable settlement terms, and exploit procedural traps against **one-shotters** whose housing, wages, or family stability hang on a single case. Randomized controlled trials confirm how steep that asymmetry is: in summary eviction proceedings, full legal representation cut tenant possession loss roughly in half compared to unrepresented clinic instruction alone <a class="cite-pill" href="/research/scholarship/ARTICLE_%20The%20Limits%20of%20Unbundled%20Legal%20Assistance_%20A%20Randomized%20Study%20in%20a%20Massachusetts%20District%20Co.Pdf">Greiner et al. 2013 · PDF</a>.
 
-  .about-hero-copy strong {
-    color: var(--ink);
-  }
+## 2. The Bilateral AI Paradox: More *Pro Se* Entry, Zero Automatic Win-Rate Gain
 
-  .about-hero-figure {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-  }
+Since the release of consumer large language models, self-represented litigants have adopted AI at dramatically higher visible rates than retained counsel—roughly **8.5% of *pro se* state filings versus 1.0% of attorney filings** in calibrated detection benchmarks <a class="cite-pill" href="/research/scholarship/GenAI_Courts.pdf">Arifov et al. 2026 · PDF</a>, with federal courts observing that AI has made "hundreds of thousands of shadow appearances" on civil dockets <a class="cite-pill" href="/research/cases/pro-se-ai-filings/Eberle%20v.%20City%20of%20Phoenix.pdf">Eberle v. City of Phoenix 2026 · PDF</a>. Administrative docket studies spanning 4.5 million federal civil cases show non-prisoner *pro se* filings surged **36.1% to ~50%** after November 2022 while represented civil filings stayed flat <a class="cite-pill" href="/research/scholarship/2605.29493v1.pdf">Cohen-Sasson 2026 · PDF</a> <a class="cite-pill" href="/research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy 2026 · PDF</a>.
 
-  .about-hero-figure img {
-    width: 100%;
-    height: 100%;
-    min-height: 280px;
-    object-fit: cover;
-    border-radius: 22px;
-    box-shadow: 0 18px 34px rgba(16, 36, 58, 0.16);
-  }
+Yet that surge in courthouse entry has **not** automatically translated into higher *pro se* win rates <a class="cite-pill" href="/research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy 2026 · PDF</a>. Our working paper, [*Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation*](/econ/papers/beyond-access-to-justice.pdf), explains why through three mechanisms:
 
-  .about-hero-figure figcaption {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
+1. **The Jagged Frontier &amp; Hallucination Trap:** Controlled experiments show AI compresses skill gaps and accelerates drafting inside its capability frontier <a class="cite-pill" href="/research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. 2024 · PDF</a>, but degrades accuracy by 19 percentage points when users trust plausible outputs outside that frontier <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a>. Off-the-shelf LLMs hallucinate on **58% to 82%+** of verifiable legal queries <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>, and even commercial legal RAG tools hallucinate in **17% to 33%** of test queries <a class="cite-pill" href="/research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. 2025 · PDF</a>.
+2. **Non-Delegable Judicial Verification Duties:** While courts liberally construe *pro se* pleadings as to form <a class="cite-pill" href="/research/cases/pro-se-pleading-standards/Erickson%20v.%20Pardus_551%20U.S.%2089.Pdf">Erickson v. Pardus 2007 · PDF</a>, liberal construction does not turn the judge into an advocate <a class="cite-pill" href="/research/cases/pro-se-pleading-standards/Hall%20v.%20Bellmon_935%20F.2d%201106.Pdf">Hall v. Bellmon 1991 · PDF</a> and **never** excuses fabricated citations under <a href="/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf">Fed. R. Civ. P. 11</a>, <a href="/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf">K.S.A. § 60-211</a>, <a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01</a>, or Tenth Circuit appellate rules <a class="cite-pill" href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf">Lingle 2026 · PDF</a> <a class="cite-pill" href="/research/cases/pro-se-ai-filings/Amarsingh%20v.%20Frontier%20Airlines%2C%20Inc.pdf">Amarsingh 2025 · PDF</a> <a class="cite-pill" href="/research/cases/pro-se-ai-filings/Moore%20v.%20City%20of%20Del.%20City.pdf">Moore 2025 · PDF</a>.
+3. **Bilateral Cost Asymmetry:** Institutional defendants also deploy reasoning models and enterprise legal RAG <a class="cite-pill" href="/research/scholarship/AI-Powered%20Lawyering_%20AI%20Reasoning%20Models%20Retrieval%20Augmented%20Ge.pdf">Schwarcz et al. 2026 · PDF</a>, reducing the marginal cost of filing Rule 12(b)(6) motions, protective-order challenges, and summary-judgment briefs. Lower drafting costs alone cannot rescue a *pro se* litigant who misses exhaustion, Rule 9(b) particularity, or admissible summary-judgment evidence.
 
-  .about-section {
-    display: grid;
-    gap: 18px;
-    padding: 26px 28px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--panel);
-    box-shadow: 0 14px 30px rgba(16, 36, 58, 0.05);
-  }
+## 3. What Principled *Pro Se* Empowerment Looks Like
 
-  .about-section h2 {
-    margin: 0;
-    color: var(--ink);
-    font-size: 1.55rem;
-  }
+Pushing the *pro se* agenda seriously means rejecting both cynical gatekeeping ("never enter court without paying $350/hour") and reckless AI hype ("let a chatbot act as your lawyer" <a class="cite-pill" href="/research/cases/pro-se-ai-filings/Paulk%20v.%20Larva%20Labs%2C%20LLC.pdf">Paulk 2026 · PDF</a>). Instead, our work advances four concrete commitments:
 
-  .about-section h3 {
-    margin: 0;
-    color: var(--accent);
-    font-size: 1.05rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+- **Primary-Document Grounding Over Model Memory:** Always attach the actual slip opinion, statute, or local rule PDF before asking a model to summarize, brief, or stress-test an argument, and verify every quote line-by-line in the official reporter or court docket.
+- **Strategic Economic Literacy Before Filing:** Use quantitative decision tools—like the <a href="/econ/play.html">Coase Engine</a> and <a href="/econ/surface.html">Litigation Decision Surface</a>—to calculate opportunity cost, settlement leverage, and whether targeted limited-scope counsel under <a href="/research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Kan. Sup. Ct. R. 115A</a> or <a href="/research/rules-and-orders/D.%20Kan.%20R.%2083.5.8.Pdf">D. Kan. R. 83.5.8</a> dominates pure DIY at high-leverage procedural bottlenecks.
+- **Strict Confidentiality &amp; Work-Product Hygiene:** Free consumer AI chat interfaces often retain prompts for training and violate discovery protective orders <a class="cite-pill" href="/research/cases/ai-procedure-privacy-and-liability/gov.uscourts.cod.245077.65.0_2.pdf">Morgan v. V2X 2026 · PDF</a>. Our tools run client-side with direct, non-stored API calls (`store: false`) using your own browser-stored key.
+- **Regulatory Modernization of UPL &amp; Limited Scope:** Documenting how courts distinguish lawful self-help software <a class="cite-pill" href="/research/cases/ghostwriting-unbundled-and-upl/In%20re%20Peterson.pdf">In re Peterson 2022 · PDF</a> and disclosed limited-scope drafting <a class="cite-pill" href="/research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Kan. R. 115A · PDF</a> from deceptive undisclosed ghostwriting <a class="cite-pill" href="/research/cases/ghostwriting-unbundled-and-upl/Johnson%20v.%20Board%20of%20County%20Comm%27rs.pdf">Johnson 10th Cir. 1996 · PDF</a> <a class="cite-pill" href="/research/cases/ghostwriting-unbundled-and-upl/Wesley%20v.%20Don%20Stein%20Buick%2C%20Inc.pdf">Wesley D. Kan. 1997 · PDF</a> and modern ethics reform <a class="cite-pill" href="/research/rules-and-orders/In%20re%20Notice%20Issued%20Regarding%20the%20DC%20Bar%27s%20Proposed%20Amends.%20D.C.%20Rules%20of%20Pro.%20Conduct%205.3.pdf">In re D.C. Bar Proposed Amends. 2026 · PDF</a>.
 
-  .about-section p {
-    color: var(--muted);
-    line-height: 1.85;
-  }
+## About the Author
 
-  .about-section p strong {
-    color: var(--ink);
-  }
+**Kas Osterbuhr** is a J.D. candidate at the University of Kansas School of Law (expected December 2026) researching the law and economics of civil procedure, self-represented litigation, and artificial intelligence in Kansas state courts, the U.S. District Court for the District of Kansas, and the Tenth Circuit.
 
-  .about-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-    gap: 22px;
-    align-items: start;
-  }
+<div class="btn-row">
+  <a class="btn" href="/research/">Browse All 138 Archived PDFs</a>
+  <a class="btn btn-outline" href="/tech-stack">Read Verification &amp; Privacy Architecture</a>
+  <a class="btn btn-outline" href="/econ/">Explore Law &amp; Economics Models</a>
+</div>
 
-  .about-split figure,
-  .about-gallery figure {
-    margin: 0;
-  }
-
-  .about-split img,
-  .about-gallery img {
-    width: 100%;
-    border-radius: 20px;
-    box-shadow: 0 18px 32px rgba(16, 36, 58, 0.12);
-  }
-
-  .about-split figcaption,
-  .about-gallery figcaption {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .about-manifesto {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 18px 20px 18px 38px;
-    border-radius: 20px;
-    background: var(--panel-soft);
-  }
-
-  .about-manifesto li {
-    color: var(--ink);
-    line-height: 1.7;
-  }
-
-  .about-manifesto strong {
-    color: var(--accent);
-  }
-
-  .about-promise {
-    padding: 22px 24px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #fff7e8 0%, #fffdf8 100%);
-    border: 1px solid rgba(168, 110, 0, 0.18);
-  }
-
-  .about-promise p {
-    color: #5c430c;
-  }
-
-  .about-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .about-close {
-    padding: 30px 28px;
-    border-radius: 26px;
-    background: linear-gradient(135deg, #0f2237 0%, #133b63 100%);
-    color: #f8fbff;
-    box-shadow: 0 24px 44px rgba(16, 36, 58, 0.18);
-  }
-
-  .about-close h2 {
-    margin: 0 0 12px;
-    color: #ffffff;
-  }
-
-  .about-close p {
-    color: rgba(248, 251, 255, 0.9);
-    line-height: 1.85;
-  }
-
-  @media (max-width: 760px) {
-    .about-hero,
-    .about-split,
-    .about-gallery {
-      grid-template-columns: 1fr;
-    }
-
-    .about-hero,
-    .about-section,
-    .about-close {
-      padding: 22px;
-    }
-  }
-</style>
-
-<div class="about-page">
-  <section class="about-hero">
-    <div>
-      <span class="about-kicker">About AI pro se</span>
-      <h1>Legal information should not be locked behind money, fluency, or insider access.</h1>
-      <p class="about-mission">
-        <strong>AI</strong> <em>pro se</em> is being built around one idea: giving people the ability to navigate AI tools in a modern era where simple "Google" searches are mere dead-ends when navigating their own personal legal matters.
-      </p>
-      <div class="about-hero-copy">
-        <p>
-          This is not a project about pretending law is easy. It is a project about refusing to accept that confusion is the natural price of needing help. The law is dense, procedural, expensive, and often hostile to people encountering it without a map. Too many people are left improvising in high-stakes situations where disorganized records, unfamiliar terminology, and fragmented information can do real damage.
-        </p>
-        <p>
-          <strong>AI</strong> <em>pro se</em> exists to shrink that gap between panic and orientation. The aim is to give people a better way to organize what is happening, understand legal information at a general level, and prepare for more effective conversations with legal aid, clinics, or licensed counsel when legal advice is needed.
-        </p>
-      </div>
-    </div>
-    <figure class="about-hero-figure">
-      <img src="/assets/images/AIProSe%20second%20image.png" alt="AI pro se visual showing transparent legal AI workflows across connected devices." />
-      <figcaption>Built around transparency, practical workflows, and legal learning tools that ordinary people can actually use.</figcaption>
-    </figure>
-  </section>
-
-  <section class="about-section">
-    <h2>The Core Mission</h2>
-    <p>
-      The mission is simple to say and hard to execute: <strong>democratize legal understanding without trivializing law</strong>. That means building tools that help people learn, organize, and communicate legal information more coherently while staying honest about what technology can and cannot do.
-    </p>
-    <p>
-      Current legal technology is optimized for repeat players, institutional buyers, and professionals with training already in place. That is understandable, but it leaves a great many people stranded in the middle. They can find fragments of information at best, sometimes they can find forms on certain court websites. What they often cannot find is a system that helps them understand some of the basic procedural and formal nuances of simple things like what it means when someone files a protective order agains you and you simply can't afford an attorney to defend yourself.
-    </p>
-  </section>
-
-  <section class="about-section about-split">
-    <div>
-      <h2>Why This Matters</h2>
-      <p>
-        There is already an enormous amount of legal information available, but the problem is access to comprehension. People facing a housing problem, a court notice, a contract conflict, a benefits question, or a looming deadline are often facing expensive attorney fees, when the reality is that a few "crash course" videos on YouTube might really help them understand the situation - but what keywords help them find the videos that really narrow on their issue. What even IS their issue? 
-      </p>
-    </div>
-    <figure>
-      <img src="/assets/images/AIProSe%20detail%2001.png" alt="AI pro se workstation showing research, document organization, and prompt workflows across devices." />
-      <figcaption>The point is not just to answer a question. The point is to help users move from scattered facts to organized materials and clearer questions.</figcaption>
-    </figure>
-  </section>
-
-  <section class="about-section">
-    <h3>Who We Are Building For</h3>
-    <p>
-      This project is for people dealing with real legal confusion. It is for the tenant trying to organize housing paperwork before speaking with legal aid or counsel. It is for the executor or family member trying to sort records and obligations without learning by disaster. It is for the co-owner in a property conflict, the small business owner facing a contract problem, and even the law student who wants to see how doctrine translates into real-world legal structure.  Those people do not merely need a prettier search box. They need tools that respect how disorienting legal problems can be for non-lawyers.
-    </p>
-    <div class="about-promise">
-      <p>
-        <strong>The promise here is modest on purpose:</strong> help people learn better, organize better, and prepare better for conversations with licensed counsel when the next steps really are high-stakes or complicated.
-      </p>
-    </div>
-  </section>
-
-  <section class="about-section">
-    <h2>How The Project Thinks About AI</h2>
-    <p>
-      AI is not magic, and it is not neutral. It can be insightful, brittle, clarifying, misleading, efficient, or dangerously overconfident depending on how it is shaped. That is exactly why the surrounding context matters so much.
-    </p>
-    <p>
-      We want systems that are useful because they are disciplined, not because they sound impressive. We want people to see the logic layer, not just the polish layer. And we want to keep building in a way that makes future collaboration possible, whether that means shared prompt libraries, browsable assets, classroom resources, or guided interfaces that help people explore how legal information is being organized and explained.
-    </p>
-  </section>
-
-  <section class="about-section">
-    <h2>What We Are Building Toward</h2>
-    <div class="about-gallery">
-      <figure>
-        <img src="/assets/images/AIProSe%20second%20image.png" alt="AI pro se system illustration featuring public prompt workflows, AI model choices, and educational materials." />
-        <figcaption>An open workflow layer where prompts, assets, and learning patterns can be inspected and improved.</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/images/KasoLaw.png" alt="AI pro se interface concept showing document organization, legal research support, summaries, and educational templates in one workspace." />
-        <figcaption>A practical product layer where users can move from questions and records to research support, summaries, and educational templates in one place.</figcaption>
-      </figure>
-    </div>
-    <p>
-      Over time, this can become more than a set of isolated tools. It can become a public learning library: prompts, workflows, explainers, discussions, classroom materials, and guided systems that let people not only use legal AI but understand the architecture behind it.
-    </p>
-  </section>
-
-  <section class="about-close">
-    <h2>The Long View</h2>
-    <p>
-      AI will change the legal landscape. The open question is whether that change will make the strong stronger, or if access to AI will narrow the gap and improve the public's ability to co-exist with legal professionals. <strong>AI</strong> <em>pro se</em> is built in favor of the second path. If legal information becomes cheaper to generate but remains hard to navigate, verify, and organize, then the access problem has not really moved. If it becomes more available, more legible, and more grounded in the needs of people handling real problems, then something genuinely useful becomes possible. That is the work this project is trying to do.
-    </p>
-  </section>
 </div>

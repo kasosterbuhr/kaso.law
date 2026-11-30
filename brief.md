@@ -1,24 +1,24 @@
 ---
 layout: default
-title: AI FIRAC
+title: Source-Grounded FIRAC Lab
+description: Verification-first judicial opinion briefing anchored to uploaded primary PDFs and local BYOK API credentials.
 ---
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
 <style>
   .brief-tool {
-    --ink: #10243a;
-    --muted: #55697d;
-    --line: #cfdae4;
+    --ink: #16181d;
+    --muted: #5a606d;
+    --line: #dcd7cc;
     --panel: #ffffff;
-    --panel-soft: #f5f8fb;
-    --accent: #0d5ea6;
-    --accent-dark: #09487f;
-    --danger: #b42318;
-    --success: #18794e;
-    --warn-bg: #fff3cd;
-    --warn-line: #f0d48a;
-    --warn-ink: #6a4a00;
+    --panel-soft: #f2efe8;
+    --accent: #7c1d26;
+    --accent-dark: #5c131a;
+    --danger: #9e2a2b;
+    --success: #1b6548;
     display: grid;
-    gap: 22px;
+    gap: 20px;
   }
 
   .brief-hero,
@@ -26,41 +26,38 @@ title: AI FIRAC
   .brief-output {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 24px;
-    box-shadow: 0 16px 36px rgba(16, 36, 58, 0.07);
+    padding: 24px 28px;
   }
 
   .brief-hero {
-    background:
-      radial-gradient(circle at top right, rgba(13, 94, 166, 0.18), transparent 32%),
-      linear-gradient(135deg, #f9fcff 0%, #eef5fb 100%);
+    border-top: 3px solid var(--ink);
   }
 
   .brief-kicker {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 999px;
-    background: rgba(13, 94, 166, 0.1);
-    color: var(--accent-dark);
-    font-size: 0.83rem;
+    display: block;
+    font-family: var(--sans);
+    color: var(--accent);
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    margin-bottom: 6px;
   }
 
   .brief-warning {
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-line);
-    color: var(--warn-ink);
-    border-radius: 16px;
-    padding: 16px 18px;
-    font-weight: 600;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    color: var(--ink);
+    padding: 15px 18px;
+    font-family: var(--sans);
+    font-size: 0.93rem;
+    line-height: 1.55;
   }
 
   .brief-hero h1,
   .brief-output h2 {
-    margin: 14px 0 12px;
+    margin: 6px 0 10px;
   }
 
   .brief-hero p,
@@ -68,12 +65,24 @@ title: AI FIRAC
   .brief-note,
   .brief-meta {
     color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    line-height: 1.54;
+  }
+
+  .brief-hero p {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    color: #2d323c;
+    max-width: 72ch;
+    margin: 0;
   }
 
   .brief-form,
   .brief-source-grid {
     display: grid;
     gap: 18px;
+    font-family: var(--sans);
   }
 
   .brief-source-grid {
@@ -83,18 +92,19 @@ title: AI FIRAC
   .brief-connect-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 12px;
+    gap: 10px;
     align-items: end;
   }
 
   .brief-field {
     display: grid;
-    gap: 8px;
+    gap: 6px;
   }
 
   .brief-field label {
     color: var(--ink);
     font-weight: 700;
+    font-size: 0.9rem;
   }
 
   .brief-field input[type="text"],
@@ -102,36 +112,39 @@ title: AI FIRAC
   .brief-field input[type="file"] {
     width: 100%;
     box-sizing: border-box;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 4px;
     font: inherit;
+    font-size: 0.95rem;
     background: #ffffff;
   }
 
   .brief-field input.is-saved {
-    background: #eef8f2;
-    border-color: rgba(24, 121, 78, 0.35);
+    background: #eaf4f0;
+    border-color: rgba(27, 101, 72, 0.35);
     color: var(--success);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .brief-pill-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   .brief-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 11px;
-    border-radius: 999px;
-    background: rgba(13, 94, 166, 0.08);
-    color: var(--accent-dark);
-    font-size: 0.84rem;
-    font-weight: 700;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.77rem;
+    font-weight: 600;
   }
 
   .brief-connection {
@@ -140,6 +153,7 @@ title: AI FIRAC
     gap: 8px;
     min-height: 1.25rem;
     color: var(--muted);
+    font-size: 0.86rem;
     font-weight: 600;
   }
 
@@ -153,82 +167,85 @@ title: AI FIRAC
 
   .brief-dropzone {
     display: grid;
-    gap: 8px;
+    gap: 6px;
     place-items: center;
-    min-height: 180px;
-    padding: 22px;
-    border: 2px dashed #8cb4da;
-    border-radius: 20px;
+    min-height: 156px;
+    padding: 20px;
+    border: 2px dashed #b5afa2;
+    border-radius: 4px;
     background: var(--panel-soft);
     text-align: center;
     cursor: pointer;
-    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .brief-dropzone:hover,
   .brief-dropzone.is-active {
     border-color: var(--accent);
-    background: #edf5ff;
-    transform: translateY(-1px);
+    background: #f7edee;
   }
 
   .brief-file-name {
     color: var(--ink);
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 600;
   }
 
   .brief-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .brief-button,
   .brief-button-secondary {
     appearance: none;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 16px;
-    font: inherit;
-    font-weight: 700;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
   }
 
   .brief-button {
     background: var(--accent);
+    border: 1px solid var(--accent);
     color: #ffffff;
-  }
-
-  .brief-button:hover,
-  .brief-button:focus-visible,
-  .brief-button-secondary:hover,
-  .brief-button-secondary:focus-visible {
-    transform: translateY(-1px);
   }
 
   .brief-button:hover,
   .brief-button:focus-visible {
     background: var(--accent-dark);
+    border-color: var(--accent-dark);
   }
 
   .brief-button[disabled],
   .brief-button-secondary[disabled] {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
   }
 
   .brief-button-secondary {
-    background: var(--panel-soft);
+    background: var(--panel);
     color: var(--ink);
-    border: 1px solid var(--line);
+    border: 1px solid #16181d;
+  }
+
+  .brief-button-secondary:hover,
+  .brief-button-secondary:focus-visible {
+    background: var(--panel-soft);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .brief-status {
     min-height: 1.4rem;
     font-weight: 600;
-    color: var(--accent-dark);
+    font-size: 0.9rem;
+    color: var(--ink);
   }
 
   .brief-status.error {
@@ -238,25 +255,30 @@ title: AI FIRAC
   .brief-output pre {
     margin: 0;
     padding: 18px;
-    border-radius: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
     background: var(--panel-soft);
     white-space: pre-wrap;
     word-break: normal;
-    color: #17324d;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--ink);
   }
 
   .brief-sources {
     margin-top: 16px;
-    padding: 18px;
-    border-radius: 16px;
+    padding: 16px 18px;
+    border-radius: 4px;
     border: 1px solid var(--line);
     background: var(--panel-soft);
+    font-family: var(--sans);
   }
 
   .brief-sources h3 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     color: var(--ink);
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .brief-sources ul {
@@ -265,7 +287,7 @@ title: AI FIRAC
   }
 
   .brief-sources a {
-    color: var(--accent-dark);
+    color: var(--accent);
   }
 
   .brief-modal[hidden] {
@@ -275,38 +297,39 @@ title: AI FIRAC
   .brief-modal {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: 1100;
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgba(16, 36, 58, 0.48);
+    background: rgba(22, 24, 29, 0.52);
   }
 
   .brief-modal-panel {
-    width: min(920px, 100%);
+    width: min(880px, 100%);
     max-height: min(86vh, 900px);
     overflow: auto;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 24px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
     padding: 24px;
-    box-shadow: 0 24px 48px rgba(16, 36, 58, 0.22);
+    box-shadow: 0 20px 44px rgba(22, 24, 29, 0.24);
+    font-family: var(--sans);
   }
 
   .brief-modal-panel h3 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
   }
 
   .brief-case-list {
     display: grid;
-    gap: 14px;
-    margin-top: 18px;
+    gap: 12px;
+    margin-top: 16px;
   }
 
   .brief-case-card {
     border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 18px;
+    border-radius: 4px;
+    padding: 16px;
     background: var(--panel-soft);
   }
 
@@ -320,17 +343,20 @@ title: AI FIRAC
 
   .brief-case-name {
     color: var(--ink);
-    font-weight: 800;
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 600;
   }
 
   .brief-case-meta,
   .brief-case-note {
-    margin-top: 8px;
+    margin-top: 6px;
+    font-size: 0.88rem;
     color: var(--muted);
   }
 
   .brief-case-actions {
-    margin-top: 14px;
+    margin-top: 12px;
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -346,7 +372,7 @@ title: AI FIRAC
     .brief-hero,
     .brief-panel,
     .brief-output {
-      padding: 20px;
+      padding: 18px;
     }
 
     .brief-actions {
@@ -362,15 +388,16 @@ title: AI FIRAC
 
 <div class="brief-tool">
   <section class="brief-hero">
-    <span class="brief-kicker">Function-First FIRAC</span>
-    <h1>AI FIRAC Builder</h1>
+    <span class="brief-kicker">Verification-First Case Analysis · Client-Side BYOK</span>
+    <h1>Source-Grounded FIRAC Lab</h1>
     <p>
-      Drop in a case opinion PDF or type a reporter citation, run your standard FIRAC packet, and copy or download the finished brief as text, Word, or PDF.
+      Upload an official slip-opinion PDF (recommended) or resolve a verified reporter citation to generate a structured FIRAC brief—without relinquishing control of your primary source text.
     </p>
   </section>
 
   <div class="brief-warning">
-    This prototype can use a built-in site key if you add one in site config, or a browser-saved key if you prefer. A built-in browser key is inspectable, so keep your guardrails tight and treat this as a function-first prototype.
+    <strong>Mandatory Verification Rule (<a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01 [PDF]</a> · <a href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf"><em>Lingle v. Subaru</em> [PDF]</a>):</strong>
+    Because general-purpose LLMs hallucinate citations when asked to recall law from memory <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>, always prefer <strong>Opinion PDF upload mode</strong> (including any opinion downloaded from our <a href="/research/">Research Archive</a>) and personally verify every rule, quote, and reporter page before citing in any court paper.
   </div>
 
   <section class="brief-panel">
@@ -548,6 +575,11 @@ title: AI FIRAC
       reporterModelLabel.textContent = reporterModel;
     }
 
+    const urlQueryParams = new URLSearchParams(window.location.search);
+    if (urlQueryParams.get("cite") && citationInput) {
+      citationInput.value = urlQueryParams.get("cite");
+    }
+
     refreshConnectionStatus();
     updateSourceSummary();
 
@@ -566,20 +598,22 @@ title: AI FIRAC
         return;
       }
 
-      cookies.set(openAiCookieName, apiKey);
+      cookies.set(openAiCookieName, apiKey, 30);
+      cookies.set("kaso_api_openai", apiKey, 30);
       apiKeyInput.value = "";
       setStatus(siteOpenAiKey ? "Browser override key saved. The site-wide key still exists too." : "OpenAI key saved in this browser.");
       refreshConnectionStatus();
     });
 
     disconnectButton.addEventListener("click", function () {
-      if (!cookies.get(openAiCookieName)) {
+      if (!cookies.get(openAiCookieName) && !cookies.get("kaso_api_openai")) {
         setStatus(siteOpenAiKey ? "No browser override key was saved. The site-wide key remains active." : "No saved browser key found.", !siteOpenAiKey);
         refreshConnectionStatus();
         return;
       }
 
       cookies.remove(openAiCookieName);
+      cookies.remove("kaso_api_openai");
       setStatus(siteOpenAiKey ? "Browser override key removed. The site-wide key remains active." : "Stored OpenAI key removed from this browser.");
       refreshConnectionStatus();
     });
@@ -961,7 +995,7 @@ title: AI FIRAC
 
     function refreshConnectionStatus() {
       const hasSiteKey = Boolean(siteOpenAiKey);
-      const hasSavedBrowserKey = Boolean(cookies.get(openAiCookieName));
+      const hasSavedBrowserKey = Boolean(cookies.get(openAiCookieName) || cookies.get("kaso_api_openai"));
 
       if (hasSavedBrowserKey) {
         accessMode.value = hasSiteKey
@@ -1067,7 +1101,7 @@ title: AI FIRAC
     }
 
     function resolveApiKey() {
-      return cookies.get(openAiCookieName).trim() || siteOpenAiKey;
+      return (cookies.get(openAiCookieName) || cookies.get("kaso_api_openai") || "").trim() || siteOpenAiKey;
     }
 
     function hasResultText() {

@@ -1,21 +1,21 @@
 ---
 layout: default
-title: Prompt Library
+title: Structured Legal Reasoning Protocols
+description: Source-grounded prompting protocols engineered to constrain hallucinations and extract verifiable doctrinal structure from uploaded court opinions.
 ---
 
 <style>
   .prompt-hub {
-    --ink: #10243a;
-    --muted: #4b6176;
-    --line: #cfd9e3;
+    --ink: #16181d;
+    --muted: #5a606d;
+    --line: #dcd7cc;
     --panel: #ffffff;
-    --panel-soft: #f6f8fb;
-    --accent: #0d5ea6;
-    --accent-dark: #0a4c85;
-    --accent-soft: #dceefe;
-    --gold: #c58a15;
+    --panel-soft: #f2efe8;
+    --accent: #7c1d26;
+    --accent-dark: #5c131a;
+    --accent-soft: #f7edee;
     display: grid;
-    gap: 24px;
+    gap: 22px;
   }
 
   .prompt-hub p {
@@ -23,45 +23,42 @@ title: Prompt Library
   }
 
   .prompt-hero {
-    background:
-      radial-gradient(circle at top right, rgba(13, 94, 166, 0.18), transparent 34%),
-      linear-gradient(135deg, #f9fcff 0%, #eef5fb 100%);
+    background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 28px;
-    box-shadow: 0 18px 44px rgba(16, 36, 58, 0.08);
+    border-top: 3px solid var(--ink);
+    padding: 26px 28px;
   }
 
   .prompt-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(13, 94, 166, 0.1);
-    color: var(--accent-dark);
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 0.85rem;
+    display: block;
+    font-family: var(--sans);
+    color: var(--accent);
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    margin-bottom: 6px;
   }
 
   .prompt-hero h1 {
-    margin: 14px 0 12px;
+    margin: 6px 0 10px;
   }
 
   .prompt-lead {
-    color: var(--muted);
-    max-width: 60ch;
+    color: #2d323c;
+    max-width: 72ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
   }
 
   .prompt-asset-link {
     display: inline-flex;
     align-items: center;
     margin-top: 14px;
-    color: var(--accent-dark);
-    font-size: 0.95rem;
-    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -72,60 +69,59 @@ title: Prompt Library
 
   .prompt-actions {
     position: sticky;
-    top: 46px;
+    top: 96px;
     z-index: 20;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px;
-    background: rgba(248, 250, 252, 0.92);
-    border: 1px solid rgba(207, 217, 227, 0.95);
-    border-radius: 18px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 14px 28px rgba(16, 36, 58, 0.08);
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    box-shadow: 0 4px 16px rgba(22, 24, 29, 0.06);
+    font-family: var(--sans);
   }
 
   .prompt-action,
   .prompt-download {
     appearance: none;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 16px;
-    font: inherit;
-    font-weight: 700;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .prompt-action {
     background: var(--accent);
-    color: #ffffff;
-    box-shadow: 0 12px 20px rgba(13, 94, 166, 0.18);
-  }
-
-  .prompt-action:hover,
-  .prompt-action:focus-visible,
-  .prompt-download:hover,
-  .prompt-download:focus-visible {
-    transform: translateY(-1px);
+    border: 1px solid var(--accent);
+    color: #ffffff !important;
   }
 
   .prompt-action:hover,
   .prompt-action:focus-visible {
     background: var(--accent-dark);
+    border-color: var(--accent-dark);
   }
 
   .prompt-download {
-    background: #fff7e7;
-    color: #6e4a00;
-    border: 1px solid rgba(197, 138, 21, 0.25);
+    background: var(--panel-soft);
+    color: var(--ink) !important;
+    border: 1px solid var(--ink);
+  }
+
+  .prompt-download:hover {
+    border-color: var(--accent);
+    color: var(--accent) !important;
   }
 
   .prompt-status {
     min-height: 1.3rem;
-    color: var(--accent-dark);
-    font-size: 0.95rem;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 0.9rem;
     font-weight: 600;
   }
 
@@ -136,7 +132,7 @@ title: Prompt Library
   .prompt-modal {
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 1100;
     display: grid;
     place-items: center;
     padding: 24px;
@@ -145,20 +141,20 @@ title: Prompt Library
   .prompt-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(16, 36, 58, 0.42);
-    backdrop-filter: blur(6px);
+    background: rgba(22, 24, 29, 0.5);
   }
 
   .prompt-modal-panel {
     position: relative;
     width: min(760px, 100%);
     display: grid;
-    gap: 18px;
+    gap: 16px;
     background: #ffffff;
-    border: 1px solid rgba(207, 217, 227, 0.95);
-    border-radius: 24px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
     padding: 24px;
-    box-shadow: 0 22px 60px rgba(16, 36, 58, 0.18);
+    box-shadow: 0 20px 44px rgba(22, 24, 29, 0.22);
+    font-family: var(--sans);
   }
 
   .prompt-modal-panel h2 {
@@ -168,47 +164,47 @@ title: Prompt Library
 
   .prompt-modal-panel p {
     color: var(--muted);
+    font-size: 0.94rem;
   }
 
   .prompt-choice-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
   }
 
   .prompt-secondary.prompt-choice {
     display: grid;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    min-height: 136px;
-    padding: 16px 18px;
+    min-height: 120px;
+    padding: 14px 16px;
     justify-items: start;
     align-content: start;
     text-align: left;
-    border-radius: 18px;
+    border-radius: 4px;
   }
 
   .prompt-choice-title {
     color: var(--ink);
+    font-family: var(--serif);
     font-size: 1.05rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.25;
     white-space: normal;
-    word-break: normal;
-    overflow-wrap: anywhere;
   }
 
   .prompt-choice-summary {
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    font-weight: 400;
     line-height: 1.45;
   }
 
   .prompt-choice:hover,
   .prompt-choice:focus-visible {
-    background: #eef5fb;
-    border-color: rgba(13, 94, 166, 0.32);
-    box-shadow: 0 10px 20px rgba(13, 94, 166, 0.08);
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
 
   .prompt-modal-actions {
@@ -218,39 +214,42 @@ title: Prompt Library
 
   .prompt-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
   }
 
   .prompt-card {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 12px 28px rgba(16, 36, 58, 0.06);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .prompt-card h2 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
+    padding-bottom: 0;
+    border-bottom: none;
     color: var(--ink);
-    font-size: 1.2rem;
+    font-size: 1.22rem;
   }
 
   .prompt-tag {
     display: inline-block;
-    margin-bottom: 12px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    font-size: 0.8rem;
+    margin-bottom: 8px;
+    font-family: var(--sans);
+    color: var(--muted);
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.07em;
   }
 
   .prompt-card p {
     color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.54;
   }
 
   .prompt-card-footer {
@@ -260,16 +259,22 @@ title: Prompt Library
   .prompt-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: var(--panel-soft);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font: inherit;
-    font-weight: 700;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    padding: 7px 13px;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
     cursor: pointer;
-    text-decoration: none;
+    text-decoration: none !important;
+  }
+
+  .prompt-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent) !important;
   }
 
   .prompt-previews {
@@ -280,9 +285,7 @@ title: Prompt Library
   .prompt-preview {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(16, 36, 58, 0.06);
   }
 
   .prompt-preview-header {
@@ -291,37 +294,44 @@ title: Prompt Library
     justify-content: space-between;
     gap: 12px;
     align-items: center;
-    padding: 18px 20px 0;
+    padding: 14px 18px;
+    background: var(--panel-soft);
+    border-bottom: 1px solid var(--line);
   }
 
   .prompt-preview-header h3 {
     margin: 0;
     color: var(--ink);
+    font-size: 1.08rem;
   }
 
   .prompt-preview pre {
     margin: 0;
-    padding: 20px;
+    padding: 18px;
     background: transparent;
-    color: #17324d;
-    border-radius: 0;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.58;
     white-space: pre-wrap;
     word-break: normal;
   }
 
   .prompt-steps {
-    background: var(--panel-soft);
+    background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 22px;
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
   }
 
   .prompt-steps h2 {
     margin-top: 0;
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   .prompt-steps ol {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     padding-left: 20px;
   }
 
@@ -333,11 +343,11 @@ title: Prompt Library
     .prompt-hero,
     .prompt-card,
     .prompt-steps {
-      padding: 20px;
+      padding: 18px;
     }
 
     .prompt-actions {
-      top: 42px;
+      position: static;
     }
 
     .prompt-action,
@@ -357,22 +367,18 @@ title: Prompt Library
       justify-items: start;
       text-align: left;
     }
-
-    .prompt-preview-header {
-      padding-top: 20px;
-    }
   }
 </style>
 
 <div class="prompt-hub">
   <section class="prompt-hero">
-    <span class="prompt-kicker">Quick Copy Workflow</span>
-    <h1>Prompt Library</h1>
+    <span class="prompt-kicker">Frontier-Constrained Prompt Engineering · Primary Text First</span>
+    <h1>Structured Legal Reasoning Protocols</h1>
     <p class="prompt-lead">
-      Go to your favorite AI tool webpage. Drop in your case opinions, and use these prompts to either get a comprehensive time-tested FIRAC, to generate audio/video on NotebookLM, or do specific tasks like generate model answers to directed questions.
+      Controlled trials demonstrate that structured AI workflows raise analytical speed and compress baseline skill gaps when tasks stay anchored to supplied documents <a class="cite-pill" href="/research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. 2024 · PDF</a>, whereas unanchored queries cross the jagged frontier into confident fabrication <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a> <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>. Always attach the primary opinion or statute PDF first, then deploy the protocol below.
     </p>
     <a class="prompt-asset-link" href="/assets/library/prompt-library.json" target="_blank" rel="noreferrer">
-      Browse the shared prompt asset
+      Inspect Machine-Readable Prompt Specification (<code>prompt-library.json</code>) ↗
     </a>
   </section>
 
