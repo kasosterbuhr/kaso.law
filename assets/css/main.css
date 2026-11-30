@@ -365,3 +365,21 @@ body {
   color: #64748b;
   font-size: 0.95rem;
 }
+
+/* KasO Law research homepage */
+.nav-menu a.research-nav{font-weight:750;}
+.research-home{color:#172c37;}
+.research-home .research-home-hero{padding:clamp(2rem,7vw,5.25rem);background:radial-gradient(ellipse at 92% 18%,#225049,#132730 61%,#10202a);color:#eff7f4;border-radius:14px;}
+.research-home .research-kicker{color:#09786a;font-size:.77rem;font-weight:750;letter-spacing:.125em;text-transform:uppercase;margin:0 0 .7rem;}
+.research-home .research-home-hero .research-kicker{color:#a5eddb;}
+.research-home .research-home-hero h1{color:#fff;font:clamp(3rem,7vw,6rem)/.97 Georgia,serif;letter-spacing:-.071em;max-width:13ch;margin:.42rem 0 1.05rem;}
+.research-home .research-home-hero p{max-width:35rem;color:#dcebe9;}
+.research-home-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.3rem;}
+.research-home-actions a{color:#153d37;background:#a5eddb;border:1px solid #a5eddb;border-radius:7px;padding:.61rem .82rem;font-weight:700;text-decoration:none;}
+.research-home-actions a+a{color:#e7f5f2;background:transparent;}
+.research-home-actions a:hover,.research-home-actions a:focus-visible{outline:2px solid #a5eddb;outline-offset:3px;}
+.research-home-tools{padding:2.15rem .6rem 1.3rem;}
+.research-home-tools h2{font:clamp(2rem,4vw,3.1rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.2rem 0 .65rem;}
+.research-home-tools ul{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;list-style:none;padding:0;}
+.research-home-tools a{color:#116b60;font-weight:700;}
+.research-home-note{font-size:.88rem;padding:.5rem .6rem;}

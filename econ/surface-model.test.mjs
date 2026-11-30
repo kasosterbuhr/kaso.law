@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  DEFAULTS, evaluate, readiness, firstThreshold, peak, contestWeight, settle, escalationGame,
+  readState, writeState
+} from './surface-model.mjs';
+
+const run = patch => evaluate({...DEFAULTS, ...patch});
+const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, a + ' ≠ ' + b);
+
+test('reproduces the paper’s readiness values and exact threshold crossing', () => {
+  const scores = [[.4,0,.22],[.4,.5,.4675],[.7,0,.385],[.7,.5,.6775],[.7,1,.775],[.85,0,.4675]];
+  for (const [h,a,c] of scores) near(readiness(h,a),c);
+  const crossing = 1 - Math.sqrt(10/33);
+  near(firstThreshold(.40,.45,.20,0),crossing);
+  assert.equal(firstThreshold(0,.45,.20,0),null);
+  assert.equal(firstThreshold(1,.45,.20,0),0);
+  assert.equal(run({a:crossing-.00001,b:700}).winner,'outside');
+  assert.equal(run({a:crossing,b:700}).winner,'ai');
+});
+
+test('reproduces the paper’s cash gates, route payoffs, and tie', () => {
+  assert.deepEqual(run({}).rows.map(route => route.value),[0,1100,950,500,-100]);
+  assert.equal(run({a:0,b:900}).winner,'outside');
+  assert.equal(run({a:.5,b:699}).winner,'outside');
+  assert.equal(run({a:.5,b:700}).winner,'ai');
+  assert.equal(run({a:0,b:1250}).winner,'limited');
+  const full = run({a:0,b:2000}).rows.find(route => route.id === 'full');
+  assert.equal(full.open,true);
+  assert.equal(full.value,-100);
+  assert.equal(run({a:0,b:2000}).winner,'limited');
+  assert.deepEqual(run({a:0,b:1250,q:.375}).best.map(route => route.id),['outside','limited']);
+  assert.equal(run({a:1,b:10000,q:.25}).winner,'outside');
+  assert.equal(run({a:1,b:10000,t:.22}).winner,'diy');
+});
+
+test('the defense no-response baseline changes the feasible-choice calculation', () => {
+  const result = run({role:'defend', exposure:2600, j:2600, q:.45, a:.5, t:.38});
+  assert.equal(result.rows[0].value,-2600);
+  assert.equal(result.winner,'ai');
+  assert.equal(run({role:'defend', exposure:100, j:2600, q:.45, a:.5, t:.38}).winner,'outside');
+});
+
+test('settlement reproduces the paper and models added settlement costs', () => {
+  const cases = [
+    [{}, [1200,2600,1400,1900]], [{kp:300},[1700,2600,900,2150]],
+    [{kp:300,kd:150},[1700,2150,450,1925]], [{kp:300,kd:150,qp:.55,qd:.4},[1900,1750,-150,null]],
+    [{sp:100,sd:200},[1300,2400,1100,1850]], [{kd:200,kp:0,sp:100,sd:100},[2100,2100,0,2100]]
+  ];
+  for (const [patch, [floor,ceiling,gap,midpoint]] of cases) {
+    const actual = settle({...DEFAULTS,...patch});
+    near(actual.floor,floor); near(actual.ceiling,ceiling); near(actual.gap,gap);
+    if (midpoint === null) assert.equal(actual.midpoint,null);
+    else near(actual.midpoint,midpoint);
+  }
+  assert.deepEqual(settle({...DEFAULTS,j:0}),settle(DEFAULTS));
+});
+
+test('equal AI shifts ratio and difference experiments in opposite directions', () => {
+  const a = run({a:0,ao:0}), b = run({a:.5,ao:.5});
+  assert.ok(b.other - b.own > a.other - a.own);
+  assert.ok(contestWeight(.5,b.own,b.other,'ratio',1) > contestWeight(.5,a.own,a.other,'ratio',1));
+  assert.ok(contestWeight(.5,b.own,b.other,'difference',1) < contestWeight(.5,a.own,a.other,'difference',1));
+  for (const mode of ['paper','ratio','difference']) near(contestWeight(.42,.66,.2,mode,0),.42);
+  near(contestWeight(.42,0,0,'ratio',1),.42);
+});
+
+test('verification can create an interior peak, and escalation has an equilibrium', () => {
+  const optimum = peak(.4,.2,.5);
+  near(optimum,(.33+.5*.4)/(.33+.5));
+  assert.ok(readiness(.4,optimum,.2,.5) > readiness(.4,1,.2,.5));
+  assert.equal(readiness(.2,1,.2,1),0);
+  assert.deepEqual(escalationGame(5,2).filter(c => c.equilibrium).map(c => c.id),['escalate-escalate']);
+  assert.deepEqual(escalationGame(1,2).filter(c => c.equilibrium).map(c => c.id),['keep-keep']);
+});
+
+test('share URLs accept only supported settings and round-trip a scenario', () => {
+  const sample = {...DEFAULTS,a:.32,b:1500,mode:'ratio',role:'defend',sj:5000};
+  assert.deepEqual(readState(writeState(sample)),sample);
+  assert.deepEqual(readState(new URLSearchParams('v=100&a=.1')),DEFAULTS);
+  assert.deepEqual(readState(new URLSearchParams('v=1&a=20&b=-4&t=&mode=bad&h=Infinity&unused=2')),
+    {...DEFAULTS,a:1,b:0});
+});

@@ -149,7 +149,7 @@
     <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand + Prominent Tabs right next to kaso.law/econ -->
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <a href="https://www.kaso.law/econ" class="font-black text-xl sm:text-2xl tracking-tight text-white flex items-center">
+        <a href="./" class="font-black text-xl sm:text-2xl tracking-tight text-white flex items-center">
           kaso<span class="text-sky-400">.</span>law<span class="text-slate-400 font-semibold">/econ</span>
         </a>
 
@@ -1779,7 +1779,12 @@ function recalculate() {
 }
 
 function updateStakeholderChart(claimant, deterrence, courtCost, barFees, netWelfare) {
-  const ctx = document.getElementById('stakeholderChart').getContext('2d');
+  const canvas = document.getElementById('stakeholderChart');
+  if (typeof Chart === 'undefined') {
+    canvas.hidden = true;
+    return;
+  }
+  const ctx = canvas.getContext('2d');
   const dataValues = [
     Math.round(claimant),
     Math.round(deterrence),
