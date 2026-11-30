@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Pro Se Decision Surface | KasO Law</title>
+  <meta name="description" content="Explore how AI assistance, legal readiness, available cash and an opponent’s decisions change a fictional civil dispute.">
+  <link rel="canonical" href="https://kaso.law/econ/surface.html">
+  <link rel="stylesheet" href="./research.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><nav class="wrap nav" aria-label="Site">
+  <a class="brand" href="/">KasO<span>Law</span></a>
+  <div><a href="./">Law &amp; economics</a><a aria-current="page" href="./surface.html">Decision surface</a><a href="./play.html">Coase Machine</a></div>
+</nav></header>
+<main id="main">
+  <section class="surface-intro"><div class="wrap">
+    <p class="eyebrow"><a href="./">Beyond Access to Justice</a> / Interactive companion</p>
+    <h1>The pro se<br class="mobile-break"> decision surface</h1>
+    <p class="hero-subtitle">A $4,000 unpaid invoice. $900 on hand. What options does the contractor actually have?</p>
+    <p class="lede">Change the assumptions and see which choices open up, how the other side can respond, and what happens to the room for settlement.</p>
+    <nav class="section-nav" aria-label="On this page"><a href="#map">Decision map</a><a href="#opponent">Both sides</a><a href="#settlement">Settlement</a><a href="#evidence">Evidence</a><a href="#math">Equations</a></nav>
+  </div></section>
+  <div class="wrap workspace">
+    <noscript><p>Enable JavaScript to change the inputs. The paper, equations, and evidence below are available without it.</p></noscript>
+    <section id="map" aria-labelledby="map-heading">
+      <div class="section-head"><div><p class="eyebrow">Illustrative model</p><h2 id="map-heading">Which routes are open?</h2></div><div class="small-actions"><button id="copy" type="button">Copy scenario link</button><button id="reset" type="button">Reset</button><output id="share-status" role="status"></output></div></div>
+      <div class="scenario-bar" aria-label="Scenario presets">
+        <button type="button" data-preset="before">Before AI</button><button type="button" data-preset="invoice">Add consumer AI</button><button type="button" data-preset="defend">Involuntary defendant</button><button type="button" data-preset="review">Limited review</button><button type="button" data-preset="verification">Verification burden</button>
+      </div>
+      <div class="readout panel"><span id="winner-badge" class="badge">AI</span><div><h3 id="winner">AI-assisted self-representation</h3><div id="winner-note" role="status">In the paper’s example this route opens at $700 with enough usable assistance.</div></div><strong id="best-value">$950</strong></div>
+      <div class="lab-layout">
+        <aside class="controls panel" aria-label="Scenario assumptions">
+          <div id="core-controls"></div>
+          <details><summary>Case and cost assumptions</summary><div id="case-controls" class="details-inner"></div></details>
+          <details><summary>Contest and verification assumptions</summary><div id="advanced-controls" class="details-inner"></div></details>
+        </aside>
+        <div class="lab-results">
+          <figure class="panel plot-card">
+            <div class="plot-head"><div><h3>Decision map</h3><p>Click to inspect a point or use the arrow keys.</p></div><label class="check"><input id="sensitivity" type="checkbox"> Show sensitivity</label></div>
+            <canvas id="route-map" tabindex="0" role="img" aria-label="Highest-value feasible route by usable AI and available cash. Use arrow keys to move the selected point." aria-describedby="map-summary"></canvas>
+            <ul class="legend" id="route-legend"></ul>
+            <figcaption id="map-summary">At $900, the paper’s contractor crosses a readiness threshold as usable AI rises.</figcaption>
+            <details><summary>Show map as a sample table</summary><div class="details-inner table-scroll" id="map-table"></div></details>
+          </figure>
+          <div class="panel table-card"><h3>Routes at this point</h3><div class="table-scroll"><table id="route-table"><thead><tr><th>Route</th><th>Cash / time cost</th><th>Readiness</th><th>Net value</th><th>Status</th></tr></thead><tbody></tbody></table></div><p class="fine">Readiness is a 0–1 index. The model ranks only open routes. “Net value” uses the assumptions shown here.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="opponent" aria-labelledby="opponent-heading">
+      <div class="section-head"><div><p class="eyebrow">Adoption and competition · illustrative</p><h2 id="opponent-heading">What if the other side gets better too?</h2></div></div>
+      <div class="scenario-bar" aria-label="Adoption presets"><button type="button" data-adopt="none">Neither adopts</button><button type="button" data-adopt="claimant">Individual moves first</button><button type="button" data-adopt="equal">Both adopt</button><button type="button" data-adopt="firm">Firm integrates faster</button></div>
+      <div class="pair">
+        <div class="panel plot-card"><h3>Readiness on both sides</h3><canvas id="gap-bars" role="img" aria-label="Baseline and current readiness for the modeled litigant and opponent" aria-describedby="gap-note"></canvas><p id="gap-note"></p></div>
+        <div class="panel plot-card"><h3>Which gap matters?</h3><div class="metrics" id="gap-metrics"></div><p>Compare the same pair of readiness scores under a ratio contest and a difference contest. The scores can move closer proportionally even when the gap in points grows. Both contest formulas are optional hypotheses.</p><div id="opponent-controls"></div></div>
+      </div>
+      <figure class="panel plot-card keep-up-card"><div class="plot-head"><div><h3>Where does the individual keep up?</h3><p>Compare each pairing of usable AI against the no-AI baseline.</p></div><label class="check keep-up-choice">Measure<select id="gap-mode"><option value="ratio">Ratio contest</option><option value="difference">Difference contest</option></select></label></div>
+        <canvas id="keep-up" role="img" aria-label="Map of where AI adoption increases or decreases the individual’s hypothetical contest weight" aria-describedby="keep-up-note"></canvas>
+        <ul class="legend"><li><i class="keep-gain">+</i> Improves</li><li><i class="keep-flat">=</i> Same within 0.25 points</li><li><i class="keep-loss">−</i> Worsens</li></ul>
+        <figcaption id="keep-up-note"></figcaption>
+      </figure>
+    </section>
+    <section id="settlement" aria-labelledby="settlement-heading">
+      <div class="section-head"><div><p class="eyebrow">Bargaining · illustrative</p><h2 id="settlement-heading">Can both sides say yes?</h2></div></div>
+      <p class="section-copy">This sandbox uses its own remaining trial and settlement costs. Cheaper trial can raise the claimant’s minimum, lower the defense’s maximum, or both. The parties’ beliefs can move the boundaries too.</p>
+      <div class="scenario-bar" aria-label="Settlement presets"><button type="button" data-settle="base">Paper baseline</button><button type="button" data-settle="claim">Claimant saves $500</button><button type="button" data-settle="both">Both save</button><button type="button" data-settle="diverge">Beliefs diverge</button></div>
+      <div class="pair"><div class="panel controls"><div id="settle-controls"></div></div><div class="panel plot-card"><h3 id="settlement-result">Settlement overlap</h3><canvas id="settlement-plot" role="img" aria-label="Plaintiff’s minimum and defendant’s maximum settlement values" aria-describedby="settlement-note"></canvas><p id="settlement-note"></p><p class="fine">The midpoint is one way to split the surplus. The calculation assumes credible trial fallbacks and risk-neutral parties.</p></div></div>
+    </section>
+    <details id="evidence" class="deep panel"><summary><span>Evidence</span><small>Court records and current legal AI research</small></summary><div id="evidence-body" class="details-inner">
+      <p class="section-copy">Filings tell us who showed up. They leave open whether AI caused the change or whether people obtained better outcomes. The studies below do not calibrate the simulator.</p>
+      <figure class="panel plot-card evidence-chart"><h3>Non-prisoner pro se filings in the study series</h3><canvas id="filing-trend" role="img" aria-label="27,370 filings in fiscal 2023, 31,478 in 2024, and 41,490 in 2025"></canvas><figcaption>FY2023: 27,370 · FY2024: 31,478 · FY2025: 41,490. Main series in Shah and Levy, Figure 2. <a href="https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf">Working paper ↗</a></figcaption></figure>
+      <div class="data-layout">
+        <article class="data-card"><span class="filetype">DATA · FEDERAL ENTRY</span><h3>About 11% → 16.8%</h3><p>Self-represented share of non-prisoner federal civil filings, long-run baseline through FY2022 versus FY2025 in the study’s main series. Early docket entries per court from pro se cases were up 158% in the study’s comparison of the first 180 days. Docket activity is a different measure from staff time.</p><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6766859">Shah &amp; Levy, 2026 working paper ↗</a> · <a href="https://www.uscourts.gov/data-table-numbers/c-13">U.S. Courts C‑13 ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · ANOTHER FEDERAL SAMPLE</span><h3>11.33% → 16.94%</h3><p>Pro se plaintiff share before and after November 30, 2022, across about 2.8 million federal civil filings in FY2008–25. This plaintiff measure differs from the all-pro-se series. The study’s detector analysis covers selected case types.</p><a href="https://arxiv.org/abs/2605.29493">Cohen-Sasson, 2026 preprint ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · OUTCOMES</span><h3>Under 1% coded as pro se wins</h3><p>Among classified pro se terminations within 180 days in Shah and Levy’s sample, coded wins stayed below 1%. Settlements are a separate category. The figure does not measure the probability a particular case will win or benefit its filer.</p><a href="https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf">Shah &amp; Levy, outcome analysis ↗</a> · <a href="https://www.law.georgetown.edu/tech-institute/research-insights/insights/a-response-to-access-to-justice-in-the-age-of-ai/">Georgetown methodological response ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · FEDERAL DISTRICT OF KANSAS</span><h3>217 out of 1,104</h3><p>Self-represented filings among non-prisoner civil cases in the District of Kansas in FY2025, or 19.7%. This is a district filing count.</p><a href="https://www.uscourts.gov/sites/default/files/document/jb_c13_0930.2025.pdf">U.S. Courts, Table C‑13, Kansas row ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · UNMET NEED</span><h3>92% received insufficient help</h3><p>Among civil legal problems with a substantial impact reported by low-income Americans, 92% received no legal help or too little. This is a survey of problems, including those that never reached court.</p><a href="https://justicegap.lsc.gov/resource/executive-summary/">Legal Services Corporation, Justice Gap 2022 ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · DETECTOR ESTIMATE</span><h3>71.6% in one Santa Clara sample</h3><p>Estimated prevalence of AI-assisted text in 266 eligible 2026 self-represented complaints in Santa Clara County (95% interval 63.6–79.1%). The study used 127,518 complaints across four state trial courts overall. This is a detector-calibrated group estimate.</p><a href="https://dho.stanford.edu/wp-content/uploads/GenAI_Courts.pdf">Arifov et al., Detection Objection, Figure 3 ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · LEGAL WORK PRODUCT</span><h3>50%–130% productivity gains</h3><p>Significant gains on five of six tasks across tools in a randomized experiment with 137 law students. It tested an early reasoning model and a retrieval-grounded legal AI tool. The outcome was task productivity and quality.</p><a href="https://journals.sagepub.com/doi/full/10.1177/2755323X261427048">Schwarcz et al., 2026 ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · TOOL RELIABILITY</span><h3>17%–33% hallucination range</h3><p>For three commercial legal research products on the tested query set, under the authors’ definition. An earlier public-model study also documented errors on selected case-law questions. Neither study assigns a reliability value to a current user.</p><a href="https://law.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools/">Magesh et al., 2025 ↗</a> · <a href="https://doi.org/10.1093/jla/laae003">Dahl et al., 2024 ↗</a></article>
+        <article class="data-card"><span class="filetype">DATA · KANSAS EVICTION</span><h3>98.8% of landlords · 6.2% of tenants</h3><p>Representation rates among 2,203 eviction cases disposed in Johnson County, Kansas in 2024. A party deciding whether to respond can face a different baseline from someone deciding whether to file.</p><a href="https://civilcourtdata.lsc.gov/data/eviction/kansas/johnson/">LSC Civil Court Data Initiative ↗</a></article>
+      </div>
+    </div></details>
+    <details id="stakeholders" class="deep panel"><summary><span>Who pays</span><small>Firm scale, court costs, and strategic escalation</small></summary><div class="details-inner">
+      <p class="section-copy">A firm can spread setup costs across cases. A firm that adopts slowly can give up some of that edge. For courts, the question is whether faster drafting saves more work than it creates elsewhere.</p>
+      <div class="pair"><div><h3>Private and system cost</h3><div id="cost-controls"></div></div><div><h3>Who bears each cost?</h3><div id="cost-ledger" class="metrics"></div><p class="fine">A judgment transfers money between parties. The ledger counts resource and assumed error costs, then shows the effect of an assumed enforcement benefit separately.</p></div></div>
+      <hr><div class="pair"><div><h3>A repeat player’s fixed costs</h3><div id="scale-controls"></div><p id="scale-note"></p></div><div><h3>The escalation game</h3><div id="game-controls"></div><div class="table-scroll" id="game-table"></div><p class="fine">Payoffs are individual first, opponent second. Marked cells show where neither side gains by switching alone.</p></div></div>
+    </div></details>
+    <details id="math" class="deep panel"><summary><span>The equations</span><small>Capability surface, sensitivity, and reproducibility</small></summary><div class="details-inner">
+      <p class="equation">C(H, A) = 0.55H + (0.25 + γH)(2A − A²)</p>
+      <p>H measures pre-existing task capability, A is usable AI, and C is readiness. The paper fixes γ at 0.20 in the main example. Positive γ means higher-skill users gain more at equal use, and negative γ gives the greater lift to lower-skill users.</p>
+      <p class="equation">∂C/∂A = 2(0.25 + γH)(1 − A) &nbsp; · &nbsp; ∂²C/∂H∂A = 2γ(1 − A)</p>
+      <p>If verification is enabled, the model subtracts κ(1 − reliability) × max(0, A − H)², then clamps the displayed index to 0–1. The ridge shows the highest readiness for each skill level under the chosen penalty. The light surface is the readiness threshold.</p>
+      <div class="scenario-bar"><button type="button" data-camera="standard">Perspective</button><button type="button" data-camera="skill">Face the skill axis</button><button type="button" data-camera="ai">Face the AI axis</button></div>
+      <canvas id="capability-plot" role="img" aria-label="Projected readiness surface over skill and usable AI with a marked readiness threshold" aria-describedby="capability-note"></canvas>
+      <p id="capability-note"></p><div class="table-scroll" id="capability-table"></div>
+      <h3>How the map ranks routes</h3><p>A contested route needs enough cash and readiness. The paper keeps the chance of collecting a judgment fixed at the assumed q. The ratio and difference experiments substitute a hypothetical contest weight. Sensitivity hatching marks points where changing q by ±0.03 or the threshold by ±0.03 changes the displayed winner.</p>
+      <p class="equation">Ratio: p = qCᵣʳ / [qCᵣʳ + (1 − q)Cₒʳ]<br>Difference: logit(p) = logit(q) + r(Cᵣ − Cₒ)</p>
+      <p>For a claimant, value is pJ minus cash and time. For a defendant, it is −(1 − p)J minus those costs. The default comparison for an eligible claimant is no filing at $0. The defendant’s separate exposure estimate sets the no-response baseline. At r = 0 both contest forms return q. With two zero scores the ratio also returns q.</p>
+      <h3>Judgment and risk experiments</h3><p>Extra optimism adds σA(1 − H) to the illustrative belief, capped at one. The attention slider discounts part of personal time in the perceived calculation. The separate risk adjustment to the main value subtracts ½λp(1 − p)J² / $10,000. These comparisons use user-set assumptions.</p><div id="behavior-controls"></div><p id="behavior-note"></p>
+      <h3>Entry and continuation</h3><p>The paper starts with a separate $500 sunk entry cost. If leaving the claim means an expected $900 counterclaim loss, while contesting from here costs a net $400, continuing is worth $500 relative to leaving. The whole course still ends $900 underwater if the counterparty would never have sued on its own.</p>
+      <h3>Reproduce the paper</h3><p><a href="./surface.html?v=1">Figure 2 settings</a> · <a href="./papers/the-equations.pdf">Plain-English equations PDF</a> · <a href="https://github.com/kasosterbuhr/kaso.law/blob/main/econ/surface-model.test.mjs">Numerical checks ↗</a> · <a href="https://lawcat.berkeley.edu/record/1127400">Cooter &amp; Ulen, 6th ed. ↗</a></p>
+      <button id="download" class="outline" type="button">Download scenario JSON</button>
+    </div></details>
+    <p class="fine endnote">Educational simulation using fictional inputs. It provides general information for classroom and research use. The simulator runs in your browser. Opening a shared link includes the fictional scenario settings in its URL.</p>
+  </div>
+</main>
+<footer class="wrap footer"><a href="./">Law &amp; economics</a><a href="./papers/beyond-access-to-justice.pdf">Read the paper</a><a href="./play.html">Coase Machine</a><a href="/">KasO Law</a></footer>
+<script type="module" src="./surface.mjs"></script>
+</body>
+</html>

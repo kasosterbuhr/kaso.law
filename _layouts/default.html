@@ -143,7 +143,8 @@
     <header class="top-nav">
       <div class="nav-container">
         <a class="nav-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-        <nav class="nav-menu">
+        <nav class="nav-menu" aria-label="Site">
+          <a class="research-nav" href="{{ '/econ/' | relative_url }}">Law &amp; Economics</a>
           <a href="{{ '/about' | relative_url }}">About</a>
           <a href="{{ '/tech-stack' | relative_url }}">Tech Stack</a>
           <a href="{{ '/prompts' | relative_url }}">Prompts</a>
@@ -151,7 +152,7 @@
           <a href="{{ '/account' | relative_url }}">Account</a>
           <a href="{{ '/classroom' | relative_url }}">Classroom</a>
         </nav>
-        <a href="https://github.com/ai-prose" class="github-cta" target="_blank" rel="noreferrer">View on GitHub &rarr;</a>
+        <a href="https://github.com/kasosterbuhr/kaso.law" class="github-cta" target="_blank" rel="noreferrer">View on GitHub &rarr;</a>
         <button class="hamburger" aria-label="Menu">
           <span></span>
           <span></span>
@@ -159,9 +160,11 @@
         </button>
       </div>
     </header>
+    {% unless page.research_home %}
     <div class="site-banner">
       <img src="{{ '/assets/images/banner.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="AI Pro Se" class="banner-image" />
     </div>
+    {% endunless %}
     <div class="page-shell">
       <div class="account-greeting" id="account-greeting" hidden></div>
       <main class="site-content">
@@ -169,6 +172,8 @@
       </main>
       <footer class="site-footer">
         &copy; {{ site.time | date: "%Y" }} {{ site.title }}
+        <span aria-hidden="true"> · </span>
+        <a href="{{ '/econ/' | relative_url }}">Law &amp; Economics</a>
         <span aria-hidden="true"> · </span>
         <a href="{{ '/privacy' | relative_url }}">Contact Us</a>
         <span aria-hidden="true"> · </span>

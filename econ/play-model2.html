@@ -8,7 +8,8 @@
 .presenterQR{max-width:470px;width:100%;padding:15px;margin:20px auto 8px;border-radius:24px;background:#ffffff;box-shadow:0 18px 65px #0007}.presenterQR svg{width:100%;height:auto;display:block}.presenterURL{font-family:ui-monospace,monospace;font-size:clamp(17px,3.5vw,24px);font-weight:800;color:#d4ffeb;word-break:break-word;margin:12px 0 6px}
 .detailbox{border:1px solid #475a70;border-radius:12px;margin:14px 0;color:#b7c8d9;font-size:13px;padding:10px 15px}.detailbox summary{font-weight:760;cursor:pointer;color:#d8e9f2}.detailbox .notefoot{margin:10px 0 0}
 @media(max-width:720px){.presenterQR{max-width:340px}.resultstatus{font-size:clamp(25px,6vw,36px)}.metric{padding:11px}.metrics{gap:7px;margin:12px 0}.metric .num{font-size:24px}.callout{margin:10px 0;padding:12px}.panel{padding:14px}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand">KASO.LAW <em>/ ECON</em></div><div class="little">Model v2 preview · Law & Economics</div></header>
+</style><style>.research-home-link{color:#a5f3df;display:inline-block;padding:.65rem .8rem;font:650 .83rem system-ui;text-underline-offset:.21em}.inFlow .research-home-link{padding-block:.32rem}</style></head><body>
+<a class="research-home-link" href="./">← Law &amp; economics research</a><main class="wrap"><header class="top"><div class="brand">KASO.LAW <em>/ ECON</em></div><div class="little">Model v2 preview · Law & Economics</div></header>
 <nav class="globalnav" aria-label="Coase Machine navigation"><button id="navPlay" class="navlink active" type="button">Play experiment</button><button id="navExplore" class="navlink" type="button">Decision-tree explorer</button><button id="navPresent" class="navlink" type="button">Show classroom QR</button></nav>
 <section id="presenter" class="hidden" style="max-width:870px;margin:0 auto;text-align:center">
  <div class="eyebrow">LIVE CLASSROOM • 5 CHOICES</div>
@@ -32,7 +33,7 @@
  <p class="quasifoot"><strong>Two connected models:</strong> The game calculates one person's expected net return and draws one uncertain outcome. The explorer uses the original site's own multi-stage model, so its amounts may differ. This is an illustrative sensitivity analysis, not a legal probability forecast.</p>
  <div id="explorerLoader" class="expProgress" role="status">Loading your original kaso.law decision tree…</div>
  <div class="frameShell"><iframe id="explorerFrame" class="explorerFrame" title="Original kaso.law Law and Economics decision tree" loading="lazy"></iframe></div>
- <p class="quasifoot">This is the real, existing <a href="./" target="_blank" rel="noopener" style="color:var(--mint)">kaso.law/econ explorer</a>, embedded without replacing its source code. Opening that separate link starts its default case rather than your personalized case.</p>
+ <p class="quasifoot">This is the real, existing <a href="./explorer.html" target="_blank" rel="noopener" style="color:var(--mint)">kaso.law/econ explorer</a>, embedded without replacing its source code. Opening that separate link starts its default case rather than your personalized case.</p>
 </section>
 <footer class="footer">THE COASE MACHINE • Illustrative law-and-economics exercise • Not legal advice • Built for GitHub Pages • No cookies, analytics, database, or third-party libraries in the game.</footer></main>
 <script>
@@ -261,7 +262,7 @@ function openExplorer(){
     params.set('expected',m.expected.toFixed(2));params.set('actual',result.net.toFixed(2));
     params.set('outcome',result.event);params.set('draw',state.noise.toFixed(7));
   }
-  location.assign('./'+(params.toString()?'?'+params.toString():''));
+  location.assign('./explorer.html'+(params.toString()?'?'+params.toString():''));
   return;
  show('explore');
  const data=explorerSeed();
@@ -280,7 +281,7 @@ function openExplorer(){
  frameBusy=true;
  frame.addEventListener('load',()=>{frame.dataset.ready='yes';primeExplorer();},{once:true});
  // Same-origin URL. Only ONE new file needed; the original /econ/index.html stays untouched.
- frame.src='./';
+ frame.src='./explorer.html';
 }
 $('exploreCase').addEventListener('click',openExplorer);
 $('navExplore').addEventListener('click',openExplorer);
