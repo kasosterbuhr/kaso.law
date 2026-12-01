@@ -1,6 +1,6 @@
-# Course Assets Structure
+# Course Assets Structure (`kaso.law`)
 
-This directory holds all course materials for the **AI** *pro se* Classroom.
+This directory holds static law-school seminar and classroom reading packets for the `kaso.law` Syllabus page (`/classroom`).
 
 ## Folder Organization
 

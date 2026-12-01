@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Pro Se Decision Surface — Comparative Statics &amp; Empirical Audit | KasO Law</title>
-  <meta name="description" content="Interactive comparative-statics companion to Beyond Access to Justice: explore liquidity gates, readiness thresholds, bilateral AI adoption, settlement ranges, and archived PDF evidence.">
+  <title>Capability, Decision &amp; Settlement Surfaces — Simulation Sandbox | kaso.law</title>
+  <meta name="description" content="Interactive comparative-statics calculators accompanying Beyond Access to Justice (Washburn University School of Law, Fall 2026): capability surface C(H, A), decision surface across cash and AI, and Priest–Klein settlement intervals.">
+  <meta property="og:site_name" content="kaso.law">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capability, Decision &amp; Settlement Surfaces — Simulation Sandbox | kaso.law">
+  <meta property="og:description" content="Client-side law-and-economics simulation calculators accompanying Beyond Access to Justice (Fall 2026).">
+  <meta property="og:url" content="https://kaso.law/econ/surface.html">
   <link rel="canonical" href="https://kaso.law/econ/surface.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
@@ -15,13 +22,19 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="masthead">
+  <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
+    <div class="academic-prototype-banner-inner">
+      <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+      <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+    </div>
+  </div>
   <div class="masthead-utility">
     <div class="masthead-utility-inner">
-      <span class="masthead-utility-tag">Open-Source Empirical Legal Studies &amp; Self-Represented Litigation</span>
+      <span class="masthead-utility-tag">Washburn University School of Law · Fall 2026 Research Companion</span>
       <div class="masthead-utility-links">
-        <a href="/research/"><strong>No PDF, No Cite</strong> Archive (138 PDFs)</a>
+        <a href="/research/"><strong>No PDF, No Cite</strong> Archive (142 PDFs)</a>
         <span>·</span>
-        <a href="./papers/beyond-access-to-justice.pdf">Anchor Paper (PDF)</a>
+        <a href="./papers/beyond-access-to-justice.pdf">Seminar Paper (PDF)</a>
         <span>·</span>
         <a href="./papers/the-equations.pdf">Equations Supplement (PDF)</a>
       </div>
@@ -29,18 +42,18 @@
   </div>
   <div class="masthead-inner">
     <a class="brand" href="/">
-      <span class="brand-name">KasO Law</span>
-      <span class="brand-sub">AI <em>Pro Se</em> &amp; Litigation Economics</span>
+      <span class="brand-name">kaso.law</span>
+      <span class="brand-sub">Academic Research Prototype &amp; Law-and-Economics Sandbox</span>
     </a>
     <nav aria-label="Primary site navigation">
       <a href="/research/">Research</a>
       <a href="/econ/">Law &amp; Economics</a>
       <a href="/econ/surface.html" aria-current="page">Decision Surface</a>
-      <a href="/econ/play.html">Coase Engine</a>
+      <a href="/econ/play.html">Coase Sandbox</a>
       <a href="/brief">FIRAC Lab</a>
-      <a href="/prompts">Protocols</a>
-      <a href="/classroom">Curriculum</a>
-      <a href="/about">Thesis &amp; Method</a>
+      <a href="/prompts">Study Prompts</a>
+      <a href="/classroom">Syllabus</a>
+      <a href="/about">About &amp; Method</a>
     </nav>
   </div>
 </header>
@@ -50,171 +63,241 @@
     <div class="wrap">
       <div class="surface-intro-grid">
         <div>
-          <p class="eyebrow"><a href="./">Beyond Access to Justice</a> · Comparative-Statics Companion</p>
-          <h1>The <em>Pro Se</em> Decision Surface</h1>
-          <p class="hero-subtitle">A $4,000 unpaid contractor invoice. $900 in liquid cash. Which legal routes are actually open?</p>
+          <p class="eyebrow"><a href="./">Beyond Access to Justice</a> · Formal Economic Model Calculators</p>
+          <h1>Capability, Decision &amp; Settlement Surfaces</h1>
+          <p class="hero-subtitle">Interactive comparative statics for task readiness, liquidity gates, bilateral contest weights, and Coasean bargaining.</p>
         </div>
         <div>
           <p class="lede" style="margin-top:0">
-            Vary liquid cash, task skill, usable AI assistance, verification penalties, and opposing-party adoption to inspect feasible routes and settlement overlap—then review the archived empirical PDFs and calibration audit below.
+            All parameters, thresholds, and payoffs below represent hypothetical economic indices from the Fall 2026 seminar paper—never win probabilities, empirical forecasts, or evaluations of any real dispute.
           </p>
         </div>
       </div>
       <nav class="section-nav" aria-label="On this page">
-        <a href="#map">01 · Feasibility &amp; Route Map</a>
-        <a href="#opponent">02 · Bilateral Adoption</a>
-        <a href="#settlement">03 · Coasean Settlement Zone</a>
-        <a href="#evidence">04 · Archived PDF Evidence &amp; Calibration Audit</a>
-        <a href="#stakeholders">05 · Scale &amp; System Costs</a>
-        <a href="#math">06 · Equations &amp; Reproducibility</a>
+        <a href="#capability">01 · Capability Surface Calculator</a>
+        <a href="#map">02 · Decision Surface Explorer</a>
+        <a href="#opponent">03 · Bilateral Adoption</a>
+        <a href="#settlement">04 · Settlement Range Simulator</a>
+        <a href="#evidence">05 · Empirical Archive &amp; Calibration</a>
+        <a href="#stakeholders">06 · System Costs &amp; Extensions</a>
       </nav>
     </div>
   </section>
 
   <div class="wrap workspace">
-    <noscript><p>Enable JavaScript to adjust interactive sliders. The archived PDF papers, equations, and empirical sources remain accessible below.</p></noscript>
+    <noscript><p>Enable JavaScript to adjust interactive simulation sliders. The archived PDF papers, equations, and empirical sources remain accessible below.</p></noscript>
 
-    <section id="map" aria-labelledby="map-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">01 · Stylized Feasibility &amp; Ranking Model</p>
-          <h2 id="map-heading">Which representation routes clear both gates?</h2>
-        </div>
-        <div class="small-actions">
-          <button id="copy" type="button">Copy scenario link</button>
-          <button id="reset" type="button">Reset defaults</button>
-          <output id="share-status" role="status"></output>
-        </div>
-      </div>
-      <div class="scenario-bar" aria-label="Scenario presets">
-        <button type="button" data-preset="before">Before AI</button>
-        <button type="button" data-preset="invoice">Add consumer AI ($900 cash)</button>
-        <button type="button" data-preset="defend">Involuntary defendant</button>
-        <button type="button" data-preset="review">Unbundled review ($1,250)</button>
-        <button type="button" data-preset="verification">Hallucination / verification burden</button>
-      </div>
-      <div class="readout panel">
-        <span id="winner-badge" class="badge">AI</span>
-        <div>
-          <h3 id="winner">AI-assisted self-representation</h3>
-          <div id="winner-note" role="status">In the paper’s baseline example, this route clears both cash and readiness gates at $700+ with sufficient verified assistance.</div>
-        </div>
-        <strong id="best-value">$950</strong>
-      </div>
-      <div class="lab-layout">
-        <aside class="controls panel" aria-label="Scenario assumptions">
-          <div id="core-controls"></div>
-          <details open><summary>Case &amp; fee-gate assumptions</summary><div id="case-controls" class="details-inner"></div></details>
-          <details><summary>Contest &amp; Rule 11 verification assumptions</summary><div id="advanced-controls" class="details-inner"></div></details>
-        </aside>
-        <div class="lab-results">
-          <figure class="panel plot-card">
-            <div class="plot-head">
-              <div>
-                <h3>Feasible Decision Surface (Cash × Usable AI)</h3>
-                <p>Click any coordinate or use arrow keys to inspect local route rankings.</p>
-              </div>
-              <label class="check"><input id="sensitivity" type="checkbox"> Hatch ±0.03 boundary sensitivity</label>
-            </div>
-            <canvas id="route-map" tabindex="0" role="img" aria-label="Highest-value feasible route by usable AI and available cash. Use arrow keys to move the selected point." aria-describedby="map-summary"></canvas>
-            <ul class="legend" id="route-legend"></ul>
-            <figcaption id="map-summary">At $900, the contractor crosses the readiness threshold as usable AI rises.</figcaption>
-            <details><summary>Inspect sampled decision grid as tabular data</summary><div class="details-inner table-scroll" id="map-table"></div></details>
-          </figure>
-          <div class="panel table-card">
-            <h3>Route Ledger at Selected Coordinate</h3>
-            <div class="table-scroll">
-              <table id="route-table">
-                <thead><tr><th>Route</th><th>Cash / Time Cost</th><th>Readiness (0–1)</th><th>Modeled Net Value</th><th>Gate Status</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p class="fine">Stylized comparative statics from <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026) [PDF]</a>. Readiness is a normalized 0–1 capability index; routes blocked by liquid cash or procedural readiness cannot be selected.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="sandbox-gate" id="surface-sandbox-gate">
+      <label for="surface-sandbox-ack">
+        <input type="checkbox" id="surface-sandbox-ack">
+        <span>I understand this is an academic law-and-economics simulation built by a law student for research demonstration—not legal advice or a tool for real court filings.</span>
+      </label>
+    </div>
 
-    <section id="opponent" aria-labelledby="opponent-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">02 · Bilateral Adoption &amp; Repeat-Player Asymmetry</p>
-          <h2 id="opponent-heading">What happens when the opposing side adopts AI too?</h2>
-        </div>
-      </div>
-      <div class="scenario-bar" aria-label="Adoption presets">
-        <button type="button" data-adopt="none">Neither adopts</button>
-        <button type="button" data-adopt="claimant">Pro se individual moves first</button>
-        <button type="button" data-adopt="equal">Symmetric adoption</button>
-        <button type="button" data-adopt="firm">Repeat-player firm integrates faster</button>
-      </div>
-      <div class="pair">
-        <div class="panel plot-card">
-          <h3>Baseline vs. Post-AI Readiness</h3>
-          <canvas id="gap-bars" role="img" aria-label="Baseline and current readiness for the modeled litigant and opponent" aria-describedby="gap-note"></canvas>
-          <p id="gap-note"></p>
-        </div>
-        <div class="panel plot-card">
-          <h3>Relative Ratio vs. Point-Difference Contest</h3>
-          <div class="metrics" id="gap-metrics"></div>
-          <p>Compare the same readiness pair under Tullock-style ratio weighting and logistic difference weighting (<a href="./papers/the-equations.pdf">Equations Supplement, § 3 [PDF]</a>). Proportional convergence can coexist with a wider absolute point gap.</p>
-          <div id="opponent-controls"></div>
-        </div>
-      </div>
-      <figure class="panel plot-card keep-up-card">
-        <div class="plot-head">
+    <div id="surface-interactive-shell" class="sandbox-gated is-locked">
+
+      <section id="capability" aria-labelledby="capability-heading">
+        <div class="section-head">
           <div>
-            <h3>Where Does the Self-Represented Litigant Gain Ground?</h3>
-            <p>Each cell compares bilateral AI adoption against the pre-AI baseline.</p>
+            <p class="eyebrow">01 · Capability Surface Calculator</p>
+            <h2 id="capability-heading">Task Readiness Index: <code>C(H, A) = αH + [β + γH](2A − A²)</code></h2>
           </div>
-          <label class="check keep-up-choice">Contest Functional Form
-            <select id="gap-mode">
-              <option value="ratio">Ratio contest</option>
-              <option value="difference">Difference contest</option>
-            </select>
-          </label>
+          <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
         </div>
-        <canvas id="keep-up" role="img" aria-label="Map of where AI adoption increases or decreases the individual’s hypothetical contest weight" aria-describedby="keep-up-note"></canvas>
-        <ul class="legend"><li><i class="keep-gain">+</i> Individual improves</li><li><i class="keep-flat">=</i> Within ±0.25 pts</li><li><i class="keep-loss">−</i> Individual falls behind</li></ul>
-        <figcaption id="keep-up-note"></figcaption>
-      </figure>
-    </section>
+        <p class="section-copy">
+          <strong>Illustrative normalized index — not a win probability or case evaluation.</strong> Here <code>H ∈ [0, 1]</code> denotes baseline procedural skill, <code>A ∈ [0, 1]</code> denotes usable AI assistance, <code>α</code> weights baseline skill (default <code>0.55</code>), <code>β</code> captures skill-independent AI substitution (default <code>0.25</code>), <code>γ</code> governs skill–AI complementarity vs. compression (default <code>+0.20</code>), and <code>T</code> marks the procedural readiness threshold (default <code>0.45</code>).
+        </p>
+        <div class="scenario-bar" aria-label="Complementarity gamma presets">
+          <button type="button" data-gamma="-0.2">γ = −0.20 (Substitution / Skill Compression)</button>
+          <button type="button" data-gamma="0">γ = 0.00 (Skill-Neutral Shift)</button>
+          <button type="button" data-gamma="0.2">γ = +0.20 (Complementarity · Paper Default)</button>
+        </div>
+        <div class="lab-layout">
+          <aside class="controls panel" aria-label="Capability surface parameters">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+              <strong style="font-size:0.84rem">Capability Parameters</strong>
+              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            </div>
+            <div id="cap-controls"></div>
+          </aside>
+          <div class="lab-results">
+            <div class="panel plot-card">
+              <div class="plot-head">
+                <div>
+                  <h3>Projected 3D Capability Surface &amp; Threshold Plane (<code>T</code>)</h3>
+                  <p>Illustrative normalized index — not a win probability or case evaluation.</p>
+                </div>
+                <div class="scenario-bar" style="margin:0">
+                  <button type="button" data-camera="standard">Isometric</button>
+                  <button type="button" data-camera="skill">Along H</button>
+                  <button type="button" data-camera="ai">Along A</button>
+                </div>
+              </div>
+              <div class="metrics" id="cap-metrics"></div>
+              <canvas id="capability-plot" role="img" aria-label="Projected capability surface over skill H and usable AI A with threshold plane T" aria-describedby="capability-note"></canvas>
+              <p id="capability-note"></p>
+              <details><summary>Inspect sampled readiness matrix across usable AI</summary><div class="details-inner table-scroll" id="capability-table"></div></details>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <section id="settlement" aria-labelledby="settlement-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">03 · Coasean Bargaining &amp; Priest–Klein Selection</p>
-          <h2 id="settlement-heading">How do lower trial costs or divergent beliefs reshape settlement?</h2>
+      <section id="map" aria-labelledby="map-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · Decision Surface Explorer</p>
+            <h2 id="map-heading">Feasible Route Map Across Cash Budget (<code>B</code>) &amp; Usable AI (<code>A</code>)</h2>
+          </div>
+          <div class="small-actions">
+            <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            <button id="copy" type="button">Copy parameter link</button>
+            <button id="reset" type="button">Reset defaults</button>
+            <output id="share-status" role="status"></output>
+          </div>
         </div>
-      </div>
-      <p class="section-copy">
-        Following <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960) [PDF]</a>, <a href="../research/scholarship/w0741.pdf">Shavell (1982) [PDF]</a>, and <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984) [PDF]</a>, settlement is mutually rational when the defendant’s maximum reservation price exceeds the claimant’s minimum demand. When AI compresses remaining trial costs—or inflates mutual optimism—the Zone of Possible Agreement (ZOPA) narrows or vanishes.
-      </p>
-      <div class="scenario-bar" aria-label="Settlement presets">
-        <button type="button" data-settle="base">Paper baseline ($1,400 ZOPA)</button>
-        <button type="button" data-settle="claim">Claimant cuts trial cost by $500</button>
-        <button type="button" data-settle="both">Both sides cut trial cost</button>
-        <button type="button" data-settle="diverge">Mutual optimism collapses ZOPA</button>
-      </div>
-      <div class="pair">
-        <div class="panel controls"><div id="settle-controls"></div></div>
-        <div class="panel plot-card">
-          <h3 id="settlement-result">Settlement overlap</h3>
-          <canvas id="settlement-plot" role="img" aria-label="Plaintiff’s minimum and defendant’s maximum settlement values" aria-describedby="settlement-note"></canvas>
-          <p id="settlement-note"></p>
-          <p class="fine">Assumes risk-neutral reservation bounds with credible trial threats; see <a href="../research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell (1985) [PDF]</a> on early asymmetric defense extraction.</p>
+        <div class="scenario-bar" aria-label="Locked fictional research scenarios">
+          <button type="button" data-preset="invoice">Fictional Case Study: $4,000 Contractor Invoice Dispute</button>
+          <button type="button" data-preset="before">Pre-AI Baseline: $4,000 Invoice (A = 0)</button>
+          <button type="button" data-preset="partition">Search-Cost Illustration: Property Partition Inquiry</button>
+          <button type="button" data-preset="defend">Threshold Illustration: Procedural Filing Gate</button>
+          <button type="button" data-preset="review">Limited-Scope Review ($1,250 · Kan. R. 115A)</button>
+          <button type="button" data-preset="verification">Rule 11 Citation-Verification Friction</button>
         </div>
-      </div>
-    </section>
+        <div class="readout panel">
+          <span id="winner-badge" class="badge">AI</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 id="winner">AI-assisted route</h3>
+              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            </div>
+            <div id="winner-note" role="status">In the paper’s fictional $4,000 invoice baseline, this route clears both cash and readiness gates at $700+ with sufficient verified assistance.</div>
+          </div>
+          <strong id="best-value">$950</strong>
+        </div>
+        <div class="lab-layout">
+          <aside class="controls panel" aria-label="Decision surface parameters">
+            <div id="core-controls"></div>
+            <details open><summary>Fictional dispute &amp; fee-gate assumptions</summary><div id="case-controls" class="details-inner"></div></details>
+            <details><summary>Contest &amp; Rule 11 verification assumptions</summary><div id="advanced-controls" class="details-inner"></div></details>
+          </aside>
+          <div class="lab-results">
+            <figure class="panel plot-card">
+              <div class="plot-head">
+                <div>
+                  <h3>Decision Surface: No Filing · Unaided DIY · AI-Assisted · Limited-Scope · Full Counsel</h3>
+                  <p>Click any coordinate or use arrow keys to inspect modeled route rankings across <code>B</code> and <code>A</code>.</p>
+                </div>
+                <label class="check"><input id="sensitivity" type="checkbox"> Hatch ±0.03 boundary sensitivity</label>
+              </div>
+              <canvas id="route-map" tabindex="0" role="img" aria-label="Highest-value feasible route by usable AI and available cash. Use arrow keys to move the selected point." aria-describedby="map-summary"></canvas>
+              <ul class="legend" id="route-legend"></ul>
+              <figcaption id="map-summary">At $900, the fictional claimant crosses the readiness threshold as usable AI rises.</figcaption>
+              <details><summary>Inspect sampled decision grid as tabular data</summary><div class="details-inner table-scroll" id="map-table"></div></details>
+            </figure>
+            <div class="panel table-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                <h3>Modeled Route Ledger at Selected Coordinate</h3>
+                <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+              </div>
+              <div class="table-scroll">
+                <table id="route-table">
+                  <thead><tr><th>Route</th><th>Cash / Time Cost</th><th>Readiness Index (0–1)</th><th>Modeled Net Value</th><th>Gate Status</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="fine">Stylized comparative statics from <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026) [PDF]</a>. Readiness is an illustrative normalized 0–1 capability index—not a win probability or case evaluation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="opponent" aria-labelledby="opponent-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Bilateral Adoption &amp; Repeat-Player Asymmetry</p>
+            <h2 id="opponent-heading">Relative Readiness When Opposing Parties Also Adopt AI</h2>
+          </div>
+          <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+        </div>
+        <div class="scenario-bar" aria-label="Adoption presets">
+          <button type="button" data-adopt="none">Neither side adopts</button>
+          <button type="button" data-adopt="claimant">Modeled claimant adopts first</button>
+          <button type="button" data-adopt="equal">Symmetric usable AI</button>
+          <button type="button" data-adopt="firm">Repeat-player opponent integrates stronger AI</button>
+        </div>
+        <div class="pair">
+          <div class="panel plot-card">
+            <h3>Pre-AI vs. Post-AI Readiness Indices</h3>
+            <canvas id="gap-bars" role="img" aria-label="Baseline and current readiness indices for the modeled claimant and opponent" aria-describedby="gap-note"></canvas>
+            <p id="gap-note"></p>
+          </div>
+          <div class="panel plot-card">
+            <h3>Relative Ratio vs. Point-Difference Contest Weights</h3>
+            <div class="metrics" id="gap-metrics"></div>
+            <p>Compare the same readiness pair under Tullock-style ratio weighting and logistic difference weighting (<a href="./papers/the-equations.pdf">Equations Supplement, § 3 [PDF]</a>). Proportional convergence can coexist with a wider absolute point gap.</p>
+            <div id="opponent-controls"></div>
+          </div>
+        </div>
+        <figure class="panel plot-card keep-up-card">
+          <div class="plot-head">
+            <div>
+              <h3>Bilateral Shift Map Across Individual &amp; Opponent Usable AI</h3>
+              <p>Each cell compares bilateral AI adoption against the pre-AI baseline index.</p>
+            </div>
+            <label class="check keep-up-choice">Contest Functional Form
+              <select id="gap-mode">
+                <option value="ratio">Ratio contest</option>
+                <option value="difference">Difference contest</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="keep-up" role="img" aria-label="Map of where AI adoption increases or decreases the modeled claimant’s hypothetical contest weight" aria-describedby="keep-up-note"></canvas>
+          <ul class="legend"><li><i class="keep-gain">+</i> Claimant index gains</li><li><i class="keep-flat">=</i> Within ±0.25 pts</li><li><i class="keep-loss">−</i> Claimant index trails</li></ul>
+          <figcaption id="keep-up-note"></figcaption>
+        </figure>
+      </section>
+
+      <section id="settlement" aria-labelledby="settlement-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · Settlement Range Simulator</p>
+            <h2 id="settlement-heading">Bargaining Overlap: <code>Range = K_P + K_D − (q_P − q_D)J</code></h2>
+          </div>
+          <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+        </div>
+        <p class="section-copy">
+          Following <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960) [PDF]</a>, <a href="../research/scholarship/w0741.pdf">Shavell (1982) [PDF]</a>, and <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984) [PDF]</a>, a positive settlement interval exists when the defense reservation ceiling (<code>q_D J + K_D</code>) exceeds the claimant reservation floor (<code>q_P J − K_P</code>). Asymmetric trial-cost reductions narrow the bargaining interval, and AI-reinforced optimism (<code>q_P &gt; q_D</code>) can collapse it entirely.
+        </p>
+        <div class="scenario-bar" aria-label="Settlement presets">
+          <button type="button" data-settle="base">Paper Table 4 Baseline (+$1,400 Range)</button>
+          <button type="button" data-settle="claim">Claimant trial cost falls (+$900 Range)</button>
+          <button type="button" data-settle="both">Both sides cut trial cost (+$450 Range)</button>
+          <button type="button" data-settle="diverge">AI-reinforced optimism collapses range (−$150)</button>
+        </div>
+        <div class="pair">
+          <div class="panel controls"><div id="settle-controls"></div></div>
+          <div class="panel plot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 id="settlement-result">Settlement overlap</h3>
+              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            </div>
+            <canvas id="settlement-plot" role="img" aria-label="Claimant minimum and defense maximum reservation bounds" aria-describedby="settlement-note"></canvas>
+            <p id="settlement-note"></p>
+            <p class="fine">Assumes risk-neutral reservation bounds with credible trial threats; see <a href="../research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell (1985) [PDF]</a> on asymmetric early cost extraction.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
 
     <details id="evidence" class="deep panel" open>
       <summary>
-        <span>04 · Archived Empirical Evidence &amp; Calibration Audit</span>
+        <span>05 · Archived Empirical Evidence &amp; Calibration Audit</span>
         <small>Strict “No PDF, No Cite” grounding — every statistic links to a local archived PDF</small>
       </summary>
       <div id="evidence-body" class="details-inner">
         <p class="section-copy">
-          Every empirical claim below is substantiated by an archived primary PDF hosted in <a href="/research/"><code>/research/scholarship/</code></a>. Importantly, current empirical literature measures filing volumes, representation asymmetries, task-level productivity, and citation error rates—it does <strong>not</strong> yet estimate structural contest elasticities on live dockets.
+          Every empirical claim below is substantiated by an archived primary PDF hosted in <a href="/research/"><code>/research/</code></a>. Existing empirical literature measures filing volumes, representation asymmetries, task-level productivity, and citation error rates—it does <strong>not</strong> estimate structural contest elasticities on live dockets.
         </p>
 
         <div class="evidence-top-grid">
@@ -231,11 +314,11 @@
             <span class="eyebrow">Methodological Transparency · Open Data Agenda</span>
             <h3>What Is Stylized Today vs. Next-Stage Calibration</h3>
             <p>
-              The interactive Decision Surface above is currently a <strong>stylized theoretical sandbox</strong> (<a href="./papers/beyond-access-to-justice.pdf">Osterbuhr 2026 [PDF]</a>), anchored to locally archived government statistical tables under our <em>No PDF, No Cite</em> rule:
+              The interactive calculators above are a <strong>stylized theoretical sandbox</strong> (<a href="./papers/beyond-access-to-justice.pdf">Osterbuhr 2026 [PDF]</a>), contextualized by locally archived government statistical tables under our <em>No PDF, No Cite</em> rule:
             </p>
             <ul>
               <li><strong>Archived Primary Statistical PDFs:</strong> AOUSC <a href="../research/empirical-data/USCourts_Table_C13_Pro_Se_Civil_Filings_FY2025.pdf">Table C-13 (FY2025) [PDF]</a> &amp; <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">Table C-4 (FY2025) [PDF]</a>, Federal Reserve <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">SHED Household Liquidity Report (May 2026) [PDF]</a>, and DOJ BJS <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">State Civil Trial Outcomes [PDF]</a>.</li>
-              <li><strong>Next-Stage Calibration Queue:</strong> Kansas Judicial Branch county-level civil eviction/debt representation PDFs, state bar hourly rate distributions, and stage-specific motion survival curves (Rule 12(b)(6) vs. Rule 56).</li>
+              <li><strong>Next-Stage Research Agenda:</strong> County-level civil eviction/debt representation tables, hourly rate distributions, and stage-specific motion survival curves (Rule 12(b)(6) vs. Rule 56).</li>
             </ul>
           </aside>
         </div>
@@ -276,6 +359,7 @@
             </div>
             <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">AOUSC Judicial Business Table C-4 (FY2025) · PDF ↗</a>
           </article>
+
           <article class="data-card">
             <div>
               <span class="filetype">FEDERAL CIVIL ENTRY · ARCHIVED PDF</span>
@@ -296,45 +380,18 @@
 
           <article class="data-card">
             <div>
-              <span class="filetype">EARLY TERMINATIONS · ARCHIVED PDF</span>
-              <h3>&lt;1% Coded Formal Early Wins</h3>
-              <p>Among <em>pro se</em> terminations classified within 180 days in Shah &amp; Levy’s sample, formal adjudicated wins remained under 1%—though private settlements are tracked separately and merit survives on longer timelines.</p>
-            </div>
-            <a href="../research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy (2026), Outcome Analysis · PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
               <span class="filetype">STATE TRIAL DOCKETS · ARCHIVED PDF</span>
               <h3>76% With ≥1 Unrepresented Party</h3>
-              <p>Across 925,344 non-domestic state civil cases in the National Center for State Courts study, at least one party proceeded without counsel in 76% of cases—refuting the myth of universal representation.</p>
+              <p>Across 925,344 non-domestic state civil cases in the National Center for State Courts study, at least one party proceeded without counsel in 76% of cases.</p>
             </div>
             <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. / NCSC (2015) · PDF ↗</a>
           </article>
 
           <article class="data-card">
             <div>
-              <span class="filetype">UNMET CIVIL NEED · ARCHIVED PDF</span>
-              <h3>92% Received Inadequate Legal Help</h3>
-              <p>Low-income Americans received no professional legal help or inadequate help for 92% of civil legal problems that substantially affected housing, finances, family stability, or health.</p>
-            </div>
-            <a href="../research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC Justice Gap Report (2022) · PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
-              <span class="filetype">STATE COMPLAINT AI · ARCHIVED PDF</span>
-              <h3>71.6% Est. AI Share (Santa Clara 2026)</h3>
-              <p>Distributional detector study across 127,518 state trial complaints estimates 71.6% (95% CI: 63.6%–79.1%) AI-assisted text among eligible 2026 Santa Clara <em>pro se</em> complaints vs. ~1% among counsel.</p>
-            </div>
-            <a href="../research/scholarship/GenAI_Courts.pdf">Arifov, Spangher, Ho et al. (2026) · PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
               <span class="filetype">RANDOMIZED LEGAL AI · ARCHIVED PDFS</span>
               <h3>50%–130% Task Productivity Gains</h3>
-              <p>Controlled experiments with law students and practitioners show large speed and quality gains—especially compressing baseline skill gaps—when reasoning models and retrieval-grounded tools are paired with review.</p>
+              <p>Controlled experiments with law students and practitioners show speed and quality gains—especially compressing baseline skill gaps—when reasoning and RAG tools are paired with human review.</p>
             </div>
             <div>
               <a href="../research/scholarship/AI-Powered%20Lawyering_%20AI%20Reasoning%20Models%20Retrieval%20Augmented%20Ge.pdf">Schwarcz et al. (2026) · PDF ↗</a> ·
@@ -347,23 +404,11 @@
             <div>
               <span class="filetype">HALLUCINATION BENCHMARKS · ARCHIVED PDFS</span>
               <h3>17%–33% Commercial RAG Error Rate</h3>
-              <p>Even specialized retrieval-augmented legal research tools hallucinated or misstated authority on 17%–33% of benchmark queries, while ungrounded public LLMs erred at substantially higher rates.</p>
+              <p>Even specialized retrieval-augmented legal research tools hallucinated or misstated authority on 17%–33% of benchmark queries, while ungrounded public LLMs erred at 58%–82%+.</p>
             </div>
             <div>
               <a href="../research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. (2025) · PDF ↗</a> ·
               <a href="../research/scholarship/Hallucinations_JLA.pdf">Dahl et al. (2024) · PDF ↗</a>
-            </div>
-          </article>
-
-          <article class="data-card">
-            <div>
-              <span class="filetype">UNBUNDLED RCT &amp; MARKET · ARCHIVED PDFS</span>
-              <h3>Limits of Coaching Against Counsel</h3>
-              <p>Randomized eviction study shows instructional coaching alone often fails to match full representation against represented landlords, while commercial legal demand bids attorney fees above household reach.</p>
-            </div>
-            <div>
-              <a href="../research/scholarship/ARTICLE_%20The%20Limits%20of%20Unbundled%20Legal%20Assistance_%20A%20Randomized%20Study%20in%20a%20Massachusetts%20District%20Co.Pdf">Greiner et al. (2013) · PDF ↗</a> ·
-              <a href="../research/scholarship/ARTICLE_%20THE%20PRICE%20OF%20LAW_%20HOW%20THE%20MARKET%20FOR%20LAWYERS%20DISTORTS%20THE%20JUSTICE%20SYSTEM_98%20Mich.%20L.%20Rev.%209.Pdf">Hadfield (2000) · PDF ↗</a>
             </div>
           </article>
         </div>
@@ -372,12 +417,13 @@
 
     <details id="stakeholders" class="deep panel">
       <summary>
-        <span>05 · Repeat-Player Scale, Court Externalities &amp; Escalation</span>
-        <small>Amortized fixed costs (<a href="../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974</a>) and social-cost accounting (<a href="../research/scholarship/w0741.pdf">Shavell 1982</a>)</small>
+        <span>06 · Repeat-Player Scale, Externalities &amp; Reproducibility</span>
+        <small>Amortized fixed costs (<a href="../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974</a>), social cost (<a href="../research/scholarship/w0741.pdf">Shavell 1982</a>), and behavioral extensions</small>
       </summary>
       <div class="details-inner">
+        <div style="margin-bottom:0.75rem"><span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span></div>
         <p class="section-copy">
-          Institutional repeat players spread fixed AI integration costs across hundreds or thousands of filings (<a href="../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974 [PDF]</a>), whereas courts absorb externalized screening costs when unverified filings multiply (<a href="../research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01 [PDF]</a>; <a href="../research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf"><em>Lingle v. Subaru</em> [PDF]</a>).
+          Institutional repeat players spread fixed AI integration costs across hundreds of filings (<a href="../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974 [PDF]</a>), whereas courts absorb screening externalities when unverified filings multiply (<a href="../research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01 [PDF]</a>; <a href="../research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf"><em>Lingle v. Subaru</em> [PDF]</a>).
         </p>
         <div class="pair">
           <div><h3>Private &amp; System Cost Inputs</h3><div id="cost-controls"></div></div>
@@ -394,52 +440,19 @@
             <h3>Symmetric 2×2 Escalation Game</h3>
             <div id="game-controls"></div>
             <div class="table-scroll" id="game-table"></div>
-            <p class="fine">Payoffs list (Individual, Opponent). Highlighted cells denote pure-strategy Nash equilibria where unilateral restraint loses leverage.</p>
+            <p class="fine">Payoffs list (Modeled Claimant, Opponent). Highlighted cells denote pure-strategy Nash equilibria where unilateral restraint loses leverage.</p>
           </div>
         </div>
-      </div>
-    </details>
-
-    <details id="math" class="deep panel">
-      <summary>
-        <span>06 · Formal Equations, 3D Capability Ridge &amp; Reproducibility</span>
-        <small>Mathematical specification and browser-verifiable test suite</small>
-      </summary>
-      <div class="details-inner">
-        <p class="equation">C(H, A) = 0.55H + (0.25 + γH)(2A − A²)</p>
-        <p>
-          Here <code>H ∈ [0,1]</code> denotes baseline legal/procedural task skill, <code>A ∈ [0,1]</code> denotes usable AI assistance, and <code>C ∈ [0,1]</code> denotes effective case readiness (<a href="./papers/beyond-access-to-justice.pdf">Osterbuhr 2026 [PDF]</a>; <a href="./papers/the-equations.pdf">Equations Supplement [PDF]</a>). Positive <code>γ</code> models skill complementarity; negative <code>γ</code> models baseline compression observed in <a href="../research/scholarship/SSRN-id4573321.pdf">Dell’Acqua et al. (2023) [PDF]</a> and <a href="../research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. (2024) [PDF]</a>.
-        </p>
-        <p class="equation">∂C/∂A = 2(0.25 + γH)(1 − A) &nbsp; · &nbsp; ∂²C/∂H∂A = 2γ(1 − A)</p>
-        <p>
-          When Rule 11 verification friction is active (<a href="../research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf">Fed. R. Civ. P. 11 [PDF]</a>; <a href="../research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. 2025 [PDF]</a>), readiness subtracts <code>κ(1 − reliability) × max(0, A − H)²</code> when AI reliance outruns the user’s capacity to verify citations.
-        </p>
-        <div class="scenario-bar">
-          <button type="button" data-camera="standard">Isometric perspective</button>
-          <button type="button" data-camera="skill">Project along skill (H)</button>
-          <button type="button" data-camera="ai">Project along AI (A)</button>
-        </div>
-        <canvas id="capability-plot" role="img" aria-label="Projected readiness surface over skill and usable AI with a marked readiness threshold" aria-describedby="capability-note"></canvas>
-        <p id="capability-note"></p>
-        <div class="table-scroll" id="capability-table"></div>
-
-        <h3>Route Gate &amp; Contest Specification</h3>
-        <p>A contested route is open iff liquid cash covers required upfront fees and readiness clears threshold <code>T</code>. Under experimental contest modes, favorable outcome probability <code>p</code> adjusts from baseline merit <code>q</code>:</p>
-        <p class="equation">Ratio: p = qCᵣʳ / [qCᵣʳ + (1 − q)Cₒʳ]<br>Difference: logit(p) = logit(q) + r(Cᵣ − Cₒ)</p>
-        <p>Claimant expected net value is <code>pJ − Cash − Time</code>; defendant expected net value is <code>−(1 − p)J − Cash − Time</code>, benchmarked against uncontested default exposure (<a href="../research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2055.Pdf">Fed. R. Civ. P. 55 [PDF]</a>). Kansas limited-scope review corresponds to unbundled practice under <a href="../research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Kan. Sup. Ct. Rule 115A [PDF]</a>.</p>
-
+        <hr>
         <h3>Optimism, Time Neglect &amp; Risk-Aversion Experiments</h3>
-        <p>Optional behavioral sliders add ungrounded optimism <code>σA(1 − H)</code>, discount overlooked personal hours, and subtract mean-variance risk penalty <code>½λp(1 − p)J² / $10,000</code>.</p>
+        <p class="fine">Optional behavioral sliders add ungrounded optimism <code>σA(1 − H)</code>, discount overlooked personal hours, and subtract mean-variance risk penalty <code>½λp(1 − p)J² / $10,000</code>.</p>
         <div id="behavior-controls"></div>
-        <p id="behavior-note"></p>
-
-        <h3>Sunk Entry Costs &amp; Continuation Traps</h3>
-        <p>Following sequential litigation theory (<a href="../research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell 1985 [PDF]</a>), once a $500 entry cost is sunk, facing a $900 counterclaim loss makes spending $400 net to contest rational at Stage 2—even though total ex ante return finishes −$900 underwater.</p>
-
+        <p id="behavior-note" class="fine"></p>
+        <hr>
         <h3>Reproducibility &amp; Automated Verification</h3>
-        <p>
+        <p class="fine">
           <a href="./surface.html?v=1">Reset to Paper Figure 2 Baseline</a> ·
-          <a href="./papers/beyond-access-to-justice.pdf">Anchor Paper (PDF)</a> ·
+          <a href="./papers/beyond-access-to-justice.pdf">Seminar Paper (PDF)</a> ·
           <a href="./papers/the-equations.pdf">Equations Supplement (PDF)</a> ·
           <a href="/research/">Primary Authority Archive (142 PDFs)</a> ·
           <a href="https://github.com/kasosterbuhr/kaso.law/blob/main/econ/surface-model.test.mjs" target="_blank" rel="noopener">Unit Test Suite (`surface-model.test.mjs`) ↗</a>
@@ -451,14 +464,17 @@
     </details>
 
     <p class="fine endnote">
-      Academic research simulation using illustrative theoretical parameters. Not legal advice or an empirical outcome predictor. All calculations execute locally in your browser; shared URLs encode only slider parameters.
+      <strong>SIMULATION / FICTIONAL DATA ONLY:</strong> Academic law-and-economics simulation built at Washburn University School of Law using illustrative theoretical parameters. Not legal advice, case evaluation, or an empirical outcome predictor. All calculations execute locally in browser memory; shared URLs encode only numerical slider settings.
     </p>
   </div>
 </main>
 
 <footer class="wrap footer">
-  <div><strong>KasO Law</strong> · <a href="./">Law &amp; Economics</a> · <a href="/research/">Research Archive (138 PDFs)</a></div>
-  <div><a href="./papers/beyond-access-to-justice.pdf">Read Paper (PDF)</a> · <a href="./play.html">Coase Engine</a> · <a href="/">Home</a></div>
+  <div style="max-width:68ch">
+    <div><strong>kaso.law</strong> · Kas Osterbuhr (J.D. Candidate, Washburn University School of Law — not admitted to practice law)</div>
+    <div style="margin-top:4px;font-size:.78rem"><strong>Zero Data Collection / Sandbox Privacy Note:</strong> 100% stateless client-side research sandbox. No personal legal facts, case files, tracking cookies, or visitor inputs are solicited, transmitted, or stored. <a href="/privacy">Privacy &amp; Scope Policy</a>.</div>
+  </div>
+  <div><a href="./papers/beyond-access-to-justice.pdf">Read Paper (PDF)</a> · <a href="./play.html">Coase Sandbox</a> · <a href="/">Home</a></div>
 </footer>
 <script type="module" src="./surface.mjs"></script>
 </body>

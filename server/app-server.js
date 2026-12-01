@@ -274,7 +274,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Kaso audio server listening on http://localhost:${PORT}`);
+  console.log(`kaso.law audio server listening on http://localhost:${PORT}`);
 });
 
 function getBriefCapabilities() {

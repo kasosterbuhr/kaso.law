@@ -161,8 +161,10 @@ export function capabilityPlot(canvas, s, camera) {
   const scale = Math.min(w * .68, h * 1.02);
   const project = (skill, ai, z) => [w / 2 + scale * (dx * (skill - .5) - dy * (ai - .5)),
     h * .78 + scale * (.26 * (skill + ai - 1) - .66 * z)];
+  const alpha = s.alpha ?? .55;
+  const beta = s.beta ?? .25;
   const penalty = s.verify * (1 - s.reliability);
-  const point = (skill, ai) => project(skill, ai, readiness(skill, ai, s.gamma, penalty));
+  const point = (skill, ai) => project(skill, ai, readiness(skill, ai, s.gamma, penalty, alpha, beta));
   function path(points) {
     ctx.beginPath();
     points.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
@@ -175,7 +177,7 @@ export function capabilityPlot(canvas, s, camera) {
       const x = i / n, y = j / n, step = 1 / n;
       path([point(x, y), point(x + step, y), point(x + step, y + step), point(x, y + step)]);
       ctx.closePath();
-      const c = readiness(x, y, s.gamma, penalty);
+      const c = readiness(x, y, s.gamma, penalty, alpha, beta);
       ctx.fillStyle = 'hsl(' + (191 - c * 29) + ' 45% ' + (63 - c * 24) + '%)';
       ctx.fill(); ctx.strokeStyle = '#dceff45e'; ctx.lineWidth = .75; ctx.stroke();
     }
@@ -184,7 +186,7 @@ export function capabilityPlot(canvas, s, camera) {
   ctx.closePath(); ctx.fillStyle = '#edb25836'; ctx.fill();
   ctx.strokeStyle = '#987034'; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
   if (penalty > 0) {
-    path(Array.from({length: n + 1}, (_, i) => point(i / n, peak(i / n, s.gamma, penalty))));
+    path(Array.from({length: n + 1}, (_, i) => point(i / n, peak(i / n, s.gamma, penalty, beta))));
     ctx.strokeStyle = '#542f63'; ctx.lineWidth = 2.5; ctx.stroke();
   }
   dot(ctx, ...point(s.h, s.a)); dot(ctx, ...point(s.ho, s.ao));
@@ -221,8 +223,10 @@ export function keepUpPlot(canvas, s, mode, baseline) {
   const sx = a => x0 + a * width;
   const sy = a => y0 + (1 - a) * height;
   const count = 42;
+  const alpha = s.alpha ?? .55;
+  const beta = s.beta ?? .25;
   const penalty = s.verify * (1 - s.reliability);
-  const readinessAt = (h, a) => readiness(h, a, s.gamma, penalty);
+  const readinessAt = (h, a) => readiness(h, a, s.gamma, penalty, alpha, beta);
   for (let x = 0; x < count; x++) {
     const own = readinessAt(s.h,(x + .5) / count);
     for (let y = 0; y < count; y++) {

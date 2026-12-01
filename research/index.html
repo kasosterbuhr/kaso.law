@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research &amp; Primary Authority Archive — KasO Law</title>
-  <meta name="description" content="Open-access empirical scholarship, court rules, standing orders, and 100 judicial opinions on pro se litigation, generative AI hallucinations, limited-scope representation, and litigation economics.">
+  <title>Primary Authority &amp; Empirical Research Archive — kaso.law</title>
+  <meta name="description" content="Open-access empirical scholarship, court rules, standing orders, and 100 judicial opinions accompanying Beyond Access to Justice (Washburn University School of Law, Fall 2026).">
+  <meta property="og:site_name" content="kaso.law">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Primary Authority &amp; Empirical Research Archive — kaso.law">
+  <meta property="og:description" content="142 archived primary PDFs supporting Beyond Access to Justice at Washburn University School of Law.">
+  <meta property="og:url" content="https://kaso.law/research/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
@@ -426,13 +433,19 @@
 <body>
 
 <header class="masthead">
+  <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
+    <div class="academic-prototype-banner-inner">
+      <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+      <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+    </div>
+  </div>
   <div class="masthead-utility">
     <div class="masthead-utility-inner">
-      <span class="masthead-utility-tag">Open-Source Empirical Legal Studies &amp; Self-Represented Litigation</span>
+      <span class="masthead-utility-tag">Washburn University School of Law · Fall 2026 Research Companion</span>
       <div class="masthead-utility-links">
         <a href="/research/"><strong>No PDF, No Cite</strong> Archive</a>
         <span>·</span>
-        <a href="/account">Local Key Vault</a>
+        <a href="/account">Research API Key</a>
         <span>·</span>
         <a href="https://github.com/kasosterbuhr/kaso.law/tree/main/research" target="_blank" rel="noopener">Browse Folder on GitHub ↗</a>
       </div>
@@ -440,18 +453,18 @@
   </div>
   <div class="masthead-inner">
     <a class="brand" href="/">
-      <span class="brand-name">KasO Law</span>
-      <span class="brand-sub">AI <em>Pro Se</em> &amp; Litigation Economics</span>
+      <span class="brand-name">kaso.law</span>
+      <span class="brand-sub">Academic Research Prototype &amp; Law-and-Economics Sandbox</span>
     </a>
     <nav aria-label="Primary site navigation">
       <a href="/research/" aria-current="page">Research</a>
       <a href="/econ/">Law &amp; Economics</a>
       <a href="/econ/surface.html">Decision Surface</a>
-      <a href="/econ/play.html">Coase Engine</a>
+      <a href="/econ/play.html">Coase Sandbox</a>
       <a href="/brief">FIRAC Lab</a>
-      <a href="/prompts">Protocols</a>
-      <a href="/classroom">Curriculum</a>
-      <a href="/about">Thesis &amp; Method</a>
+      <a href="/prompts">Study Prompts</a>
+      <a href="/classroom">Syllabus</a>
+      <a href="/about">About &amp; Method</a>
     </nav>
   </div>
 </header>
@@ -474,7 +487,7 @@
     <aside class="method-box" aria-label="No PDF, No Cite Methodological Standard">
       <h3>Methodological Rule: “No PDF, No Cite”</h3>
       <p>
-        Every empirical statistic, economic theorem, procedural rule, and judicial holding referenced on KasO Law must link directly to an archived, verifiable PDF in this repository. Unsubstantiated secondary claims and dead external links are excluded.
+        Every empirical statistic, economic theorem, procedural rule, and judicial holding referenced on <code>kaso.law</code> links directly to an archived, verifiable PDF in this repository. Unsubstantiated secondary claims and dead external links are excluded.
       </p>
       <div class="corpus-kpis">
         <div class="kpi"><strong id="kpi-pdfs">142</strong><span>Archived PDFs</span></div>
@@ -546,7 +559,10 @@
   <div id="archive-results"></div>
 
   <footer class="colophon">
-    <span>KasO Law Primary Authority Archive · Organized by topical directory under <code>/research/</code></span>
+    <div style="max-width:70ch">
+      <div><strong>kaso.law</strong> Primary Authority Archive · Kas Osterbuhr (J.D. Candidate, Washburn University School of Law — not admitted to practice law)</div>
+      <div style="margin-top:4px;font-size:0.78rem"><strong>Zero Data Collection / Sandbox Privacy Note:</strong> Static client-side archive; no personal legal facts, case files, or visitor queries are transmitted or stored. <a href="/privacy">Privacy &amp; Scope Policy</a>.</div>
+    </div>
     <span><a href="/">Home</a> · <a href="/econ/">Law &amp; Economics</a> · <a href="/econ/surface.html">Decision Surface</a> · <a href="/brief">FIRAC Lab</a></span>
   </footer>
 </main>
@@ -706,7 +722,7 @@
           <a class="action-pdf" href="${item.pdf_url}" target="_blank" rel="noopener">Open PDF ↗</a>
           ${altLinks}
           <button type="button" class="action-secondary btn-copy-cite" data-cite="${escapeHtml(citeFull)}">Copy Citation</button>
-          <a class="action-secondary" href="${briefHref}">Brief in FIRAC Lab →</a>
+          ${item.kind === "case" ? `<a class="action-secondary" href="${briefHref}">Study Opinion (FIRAC Lab) →</a>` : ""}
         </div>
       </article>
     `;

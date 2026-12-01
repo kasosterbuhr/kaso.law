@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} — {% endif %}KasO Law · Empirical Pro Se Law &amp; Economics</title>
+  <title>{% if page.title %}{{ page.title }} — {% endif %}kaso.law · Academic Law &amp; Economics Research Prototype</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta property="og:site_name" content="kaso.law">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} — {% endif %}kaso.law · Academic Research Prototype">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-256.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,15 +20,22 @@
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 
   <header class="academic-masthead">
+    <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
+      <div class="masthead-inner academic-prototype-banner-inner">
+        <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+        <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+      </div>
+    </div>
+
     <div class="masthead-utility">
       <div class="masthead-inner utility-row">
-        <span class="utility-tag">Open-Source Empirical Legal Studies &amp; Self-Represented Litigation</span>
+        <span class="utility-tag">Companion Sandbox · <em>Beyond Access to Justice</em> (Fall 2026)</span>
         <div class="utility-links">
-          <a href="{{ '/research/' | relative_url }}"><strong>No PDF, No Cite</strong> Standard</a>
+          <a href="{{ '/research/' | relative_url }}"><strong>No PDF, No Cite</strong> Archive</a>
           <span class="utility-sep" aria-hidden="true">·</span>
           <a href="{{ '/account' | relative_url }}" id="vault-status-link" class="vault-link">
             <span class="vault-dot" id="vault-status-dot" aria-hidden="true"></span>
-            <span id="vault-status-label">Local Key Vault</span>
+            <span id="vault-status-label">Research API Key</span>
           </a>
           <span class="utility-sep" aria-hidden="true">·</span>
           <a href="https://github.com/kasosterbuhr/kaso.law" target="_blank" rel="noopener">GitHub Repository ↗</a>
@@ -32,8 +46,8 @@
     <div class="masthead-main">
       <div class="masthead-inner brand-nav-row">
         <a href="{{ '/' | relative_url }}" class="academic-brand">
-          <span class="brand-wordmark">KasO Law</span>
-          <span class="brand-subtitle">AI <em>Pro Se</em> &amp; Litigation Economics</span>
+          <span class="brand-wordmark">kaso.law</span>
+          <span class="brand-subtitle">Academic Research Prototype &amp; Law-and-Economics Sandbox</span>
         </a>
 
         <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-academic-nav" aria-label="Toggle navigation">
@@ -44,11 +58,11 @@
           <a href="{{ '/research/' | relative_url }}" {% if page.url contains '/research' %}class="active"{% endif %}>Research</a>
           <a href="{{ '/econ/' | relative_url }}" {% if page.url == '/econ/' %}class="active"{% endif %}>Law &amp; Economics</a>
           <a href="{{ '/econ/surface.html' | relative_url }}">Decision Surface</a>
-          <a href="{{ '/econ/play.html' | relative_url }}">Coase Engine</a>
+          <a href="{{ '/econ/play.html' | relative_url }}">Coase Sandbox</a>
           <a href="{{ '/brief' | relative_url }}" {% if page.url contains '/brief' %}class="active"{% endif %}>FIRAC Lab</a>
-          <a href="{{ '/prompts' | relative_url }}" {% if page.url contains '/prompts' %}class="active"{% endif %}>Protocols</a>
-          <a href="{{ '/classroom' | relative_url }}" {% if page.url contains '/classroom' %}class="active"{% endif %}>Curriculum</a>
-          <a href="{{ '/about' | relative_url }}" {% if page.url contains '/about' or page.url contains '/why' or page.url contains '/tech-stack' %}class="active"{% endif %}>Thesis &amp; Method</a>
+          <a href="{{ '/prompts' | relative_url }}" {% if page.url contains '/prompts' %}class="active"{% endif %}>Study Prompts</a>
+          <a href="{{ '/classroom' | relative_url }}" {% if page.url contains '/classroom' %}class="active"{% endif %}>Syllabus</a>
+          <a href="{{ '/about' | relative_url }}" {% if page.url contains '/about' or page.url contains '/why' or page.url contains '/tech-stack' %}class="active"{% endif %}>About &amp; Method</a>
         </nav>
       </div>
     </div>
@@ -63,46 +77,50 @@
   <footer class="academic-footer">
     <div class="masthead-inner footer-grid">
       <div class="footer-col-main">
-        <p class="footer-title">KasO Law · Open-Source Empirical Legal Research &amp; <em>Pro Se</em> Infrastructure</p>
+        <p class="footer-title">kaso.law · Academic Law-and-Economics Research Prototype</p>
         <p class="footer-disclaimer">
-          <strong>Notice on Legal Information &amp; Non-Representation:</strong> All scholarship, archived judicial opinions, quantitative models, and software tools published on this domain are open academic and educational resources. Nothing on this site constitutes legal advice, forms an attorney-client relationship, or substitutes for independent verification of primary legal authority under <a href="{{ '/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf' | relative_url }}">Fed. R. Civ. P. 11</a> or <a href="{{ '/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf' | relative_url }}">K.S.A. § 60-211</a>.
+          <strong>Academic Non-Representation Notice:</strong> <code>kaso.law</code> is an educational research companion to <em>“Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation”</em> (Washburn University School of Law, Fall 2026) created by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this domain constitutes legal advice, legal representation, court-filing preparation, or a substitute for a licensed attorney or primary verification under <a href="{{ '/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf' | relative_url }}">Fed. R. Civ. P. 11</a> and <a href="{{ '/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf' | relative_url }}">K.S.A. § 60-211</a>.
+        </p>
+        <p class="footer-disclaimer" style="margin-top: 10px;">
+          <strong>Zero Case-Fact Collection / Sandbox Privacy Note:</strong> No personal legal facts, dispute intakes, or confidential client records are solicited or stored on <code>kaso.law</code>. Economic simulations execute 100% client-side in browser memory; optional law-school judicial opinion briefing in the FIRAC Lab processes published court opinions only.
         </p>
       </div>
       <div class="footer-col-links">
         <div class="footer-link-group">
-          <h4>Scholarship &amp; Models</h4>
-          <a href="{{ '/research/' | relative_url }}">Research &amp; Case Archive (142 PDFs)</a>
-          <a href="{{ '/econ/' | relative_url }}">Law &amp; Economics Overview</a>
-          <a href="{{ '/econ/surface.html' | relative_url }}">Litigation Decision Surface</a>
-          <a href="{{ '/econ/play.html' | relative_url }}">The Coase Engine</a>
+          <h4>Scholarship &amp; Simulations</h4>
+          <a href="{{ '/research/' | relative_url }}">Primary Authority Archive (142 PDFs)</a>
+          <a href="{{ '/econ/' | relative_url }}">Seminar Paper &amp; Model Overview</a>
+          <a href="{{ '/econ/surface.html' | relative_url }}">Capability &amp; Decision Surface</a>
+          <a href="{{ '/econ/play.html' | relative_url }}">Coase Bargaining Sandbox</a>
         </div>
         <div class="footer-link-group">
-          <h4><em>Pro Se</em> Workbench &amp; Governance</h4>
-          <a href="{{ '/brief' | relative_url }}">Source-Grounded FIRAC Lab</a>
-          <a href="{{ '/prompts' | relative_url }}">Legal Reasoning Protocols</a>
-          <a href="{{ '/tech-stack' | relative_url }}">Architecture &amp; Verification</a>
-          <a href="{{ '/privacy' | relative_url }}">Privacy &amp; Local Data Policy</a>
+          <h4>Academic Study &amp; Governance</h4>
+          <a href="{{ '/brief' | relative_url }}">Opinion FIRAC Study Lab</a>
+          <a href="{{ '/prompts' | relative_url }}">Law-School Study Prompts</a>
+          <a href="{{ '/tech-stack' | relative_url }}">Procedural Rules Case Study</a>
+          <a href="{{ '/privacy' | relative_url }}">Sandbox Privacy &amp; Scope Policy</a>
         </div>
       </div>
     </div>
     <div class="masthead-inner footer-bottom">
-      <span>Kas Osterbuhr · University of Kansas School of Law (expected Dec. 2026)</span>
+      <span>Kas Osterbuhr (J.D. Candidate, not admitted to practice law) · Washburn University School of Law</span>
       <span>Every empirical claim &amp; citation archived in <a href="{{ '/research/' | relative_url }}"><code>/research/</code></a></span>
     </div>
   </footer>
 
   <script>
     window.KASO_CONFIG = {
+      serverApiBaseUrl: {{ site.server_api_base_url | default: "" | jsonify }},
       openaiProxyUrl: {{ site.openai_proxy_url | default: "" | jsonify }},
       openaiPublicApiKey: {{ site.openai_public_api_key | default: "" | jsonify }},
-      openaiModel: {{ site.openai_model | default: "gpt-5.4" | jsonify }},
+      openaiModel: {{ site.openai_client_model | default: "gpt-5.4" | jsonify }},
       openaiReporterModel: {{ site.openai_reporter_model | default: "gpt-5.2" | jsonify }}
     };
 
     window.kasoConfirmProviderStorage = function(providerName) {
       return window.confirm(
-        "Save your " + providerName + " API key in a browser cookie on this device? " +
-        "KasO Law stores keys locally in your browser and sends requests directly to the provider."
+        "Save your " + providerName + " API key in a browser cookie on this device for law-school opinion briefing? " +
+        "kaso.law stores keys locally in your browser and sends opinion-briefing requests directly to the provider."
       );
     };
 
@@ -147,6 +165,10 @@
         });
       }
 
+      if (window.kasoCookies.get("kaso_username")) {
+        window.kasoCookies.erase("kaso_username");
+      }
+
       var openAiKey = window.kasoCookies.get("kaso_api_openai") || window.kasoCookies.get("kaso_key_openai");
       var claudeKey = window.kasoCookies.get("kaso_api_claude");
       var geminiKey = window.kasoCookies.get("kaso_api_gemini");
@@ -154,7 +176,7 @@
       var label = document.getElementById("vault-status-label");
       if (dot && label && (openAiKey || claudeKey || geminiKey)) {
         dot.classList.add("configured");
-        label.textContent = "Key Vault (Active)";
+        label.textContent = "API Key (Active)";
       }
     });
   </script>

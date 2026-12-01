@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Source-Grounded FIRAC Lab
-description: Verification-first judicial opinion briefing anchored to uploaded primary PDFs and local BYOK API credentials.
+title: Opinion FIRAC Study Lab
+description: Agnostic law-school judicial opinion briefing anchored to published primary PDFs and verified reporter citations.
 ---
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -388,18 +388,29 @@ description: Verification-first judicial opinion briefing anchored to uploaded p
 
 <div class="brief-tool">
   <section class="brief-hero">
-    <span class="brief-kicker">Verification-First Case Analysis · Client-Side BYOK</span>
-    <h1>Source-Grounded FIRAC Lab</h1>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="brief-kicker" style="margin-bottom:0">Law-School Case-Study Utility · Published Judicial Opinions Only</span>
+      <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+    </div>
+    <h1>Opinion FIRAC Study Lab</h1>
     <p>
-      Upload an official slip-opinion PDF (recommended) or resolve a verified reporter citation to generate a structured FIRAC brief—without relinquishing control of your primary source text.
+      Summarize a <strong>published judicial opinion PDF</strong> (such as any slip opinion in <a href="/research/"><code>/research/</code></a>) or resolve a public reporter citation into a standard law-school FIRAC study brief. Do not upload personal dispute documents or confidential litigation files.
     </p>
   </section>
 
   <div class="brief-warning">
-    <strong>Mandatory Verification Rule (<a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01 [PDF]</a> · <a href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf"><em>Lingle v. Subaru</em> [PDF]</a>):</strong>
-    Because general-purpose LLMs hallucinate citations when asked to recall law from memory <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>, always prefer <strong>Opinion PDF upload mode</strong> (including any opinion downloaded from our <a href="/research/">Research Archive</a>) and personally verify every rule, quote, and reporter page before citing in any court paper.
+    <strong>Academic Study &amp; Verification Notice (<a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. Standing Order 26-01 [PDF]</a> · <a href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf"><em>Lingle v. Subaru</em> [PDF]</a>):</strong>
+    General-purpose LLMs hallucinate citations when asked to recall law from memory <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>, and even source-grounded summaries can misstate nuances <a class="cite-pill" href="/research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. 2025 · PDF</a>. This utility produces student study notes on public judicial opinions—not legal advice, case evaluation, or court filings.
   </div>
 
+  <div class="sandbox-gate" id="brief-sandbox-gate" style="margin:0">
+    <label for="brief-sandbox-ack">
+      <input type="checkbox" id="brief-sandbox-ack">
+      <span>I understand this is an academic law-and-economics simulation and law-school opinion-briefing demonstration built by a law student—not legal advice or a tool for real court filings, and I will only supply published judicial opinions.</span>
+    </label>
+  </div>
+
+  <div id="brief-interactive-shell" class="sandbox-gated is-locked" style="display:grid;gap:20px">
   <section class="brief-panel">
     <form class="brief-form" id="brief-form">
       <div class="brief-field">
@@ -430,20 +441,20 @@ description: Verification-first judicial opinion briefing anchored to uploaded p
         </div>
 
         <div class="brief-field">
-          <label for="opinion-file">Opinion PDF</label>
+          <label for="opinion-file">Published Judicial Opinion PDF</label>
           <input id="opinion-file" name="opinion-file" type="file" accept="application/pdf,.pdf" hidden>
           <div class="brief-dropzone" id="dropzone" role="button" tabindex="0" aria-controls="opinion-file">
-            <strong>Drop a PDF here</strong>
-            <span>or click to choose a case opinion from your computer</span>
+            <strong>Drop a published court opinion PDF here</strong>
+            <span>or click to choose a public slip opinion (do not upload personal or confidential files)</span>
             <span class="brief-file-name" id="file-name">No file selected yet.</span>
           </div>
         </div>
       </div>
 
-      <div class="brief-meta" id="source-summary">Use either a PDF or a reporter citation. If you provide both, the uploaded PDF controls and the citation only helps anchor the prompt.</div>
+      <div class="brief-meta" id="source-summary">Use either a published judicial opinion PDF or a public reporter citation. If you provide both, the uploaded opinion PDF controls and the citation anchors the heading.</div>
 
       <div class="brief-actions">
-        <button class="brief-button" id="generate-button" type="submit" disabled>Generate FIRAC</button>
+        <button class="brief-button" id="generate-button" type="submit" disabled>Generate Study FIRAC</button>
         <button class="brief-button-secondary" id="copy-button" type="button" disabled>Copy Brief</button>
         <button class="brief-button-secondary" id="word-button" type="button" disabled>Download Word</button>
         <button class="brief-button-secondary" id="pdf-button" type="button" disabled>Download PDF</button>
@@ -451,19 +462,23 @@ description: Verification-first judicial opinion briefing anchored to uploaded p
 
       <div class="brief-status" id="brief-status" aria-live="polite"></div>
       <p class="brief-note">
-        The page uses your saved briefing template and standard FIRAC prompt. The case text comes from either the uploaded PDF or the reporter citation path.
+        Uses a law-school FIRAC study template anchored strictly to the supplied court opinion text or verified reporter decision.
       </p>
     </form>
   </section>
 
   <section class="brief-output">
-    <h2>Generated Brief</h2>
-    <pre id="brief-output">Your FIRAC brief will appear here after the request finishes.</pre>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">Sample Academic Study Brief Output</h2>
+      <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+    </div>
+    <pre id="brief-output">Your academic opinion study brief will appear here after the request finishes.</pre>
     <div class="brief-sources" id="citation-sources-wrap" hidden>
       <h3>Lookup Sources</h3>
       <ul id="citation-sources"></ul>
     </div>
   </section>
+  </div>
 </div>
 
 <div class="brief-modal" id="case-picker-modal" hidden>
@@ -481,6 +496,18 @@ description: Verification-first judicial opinion briefing anchored to uploaded p
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    const briefSandboxAck = document.getElementById("brief-sandbox-ack");
+    const briefSandboxGate = document.getElementById("brief-sandbox-gate");
+    const briefInteractiveShell = document.getElementById("brief-interactive-shell");
+    if (briefSandboxAck && briefInteractiveShell) {
+      briefSandboxAck.addEventListener("change", function () {
+        briefInteractiveShell.classList.toggle("is-locked", !briefSandboxAck.checked);
+        if (briefSandboxGate) {
+          briefSandboxGate.classList.toggle("is-acknowledged", briefSandboxAck.checked);
+        }
+      });
+    }
+
     const cookies = window.kasoCookies;
     const openAiCookieName = "kaso_key_openai";
     const siteOpenAiKey = ((window.KASO_CONFIG && window.KASO_CONFIG.openaiPublicApiKey) || "").trim();
@@ -1105,7 +1132,7 @@ description: Verification-first judicial opinion briefing anchored to uploaded p
     }
 
     function hasResultText() {
-      return Boolean(output.textContent && output.textContent.trim() && output.textContent.indexOf("Your FIRAC brief will appear here") !== 0);
+      return Boolean(output.textContent && output.textContent.trim() && output.textContent.indexOf("Your academic opinion study brief will appear here") !== 0);
     }
 
     async function getBriefTemplate() {

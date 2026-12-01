@@ -13,10 +13,23 @@ const params = new URLSearchParams(location.search);
 let state = readState(params);
 let camera = 'standard', mapBox, raf;
 const fields = new Map();
+
+const sandboxAck = byId('surface-sandbox-ack');
+const sandboxGate = byId('surface-sandbox-gate');
+const sandboxShell = byId('surface-interactive-shell');
+if (sandboxAck && sandboxShell) {
+  sandboxAck.addEventListener('change', () => {
+    sandboxShell.classList.toggle('is-locked', !sandboxAck.checked);
+    if (sandboxGate) sandboxGate.classList.toggle('is-acknowledged', sandboxAck.checked);
+    schedule();
+  });
+}
+
 const preset = {
-  before: {a: 0},
   invoice: {},
-  defend: {role: 'defend', j: 2600, exposure: 2600, a: .5, b: 900, t: .38, q: .45},
+  before: {a: 0},
+  partition: {role: 'claim', j: 6000, b: 800, a: .6, h: .35, t: .42, q: .35, limited: 1200, full: 4500},
+  defend: {role: 'defend', j: 2600, exposure: 2600, full: 7500, a: .5, b: 900, t: .38, q: .45},
   review: {a: 0, b: 1250},
   verification: {a: .84, ao: .64, b: 1450, verify: .9, reliability: .35}
 };
@@ -44,15 +57,22 @@ function element(tag, text, className) {
   if (className) result.className = className;
   return result;
 }
+function registerField(key, inputs) {
+  const existing = fields.get(key) || [];
+  fields.set(key, existing.concat(inputs));
+}
 function addControl(host, key, label, hint, options) {
+  const hostEl = byId(host);
+  if (!hostEl) return;
   const wrap = element('div', undefined, 'control');
   const caption = element('label', label);
-  caption.htmlFor = 'input-' + key;
+  const uid = host + '-input-' + key;
+  caption.htmlFor = uid;
   wrap.append(caption);
   let inputs;
   if (options) {
     const input = element('select');
-    input.id = caption.htmlFor;
+    input.id = uid;
     for (const [id, name] of options) {
       const option = element('option', name);
       option.value = id;
@@ -67,7 +87,7 @@ function addControl(host, key, label, hint, options) {
     const slider = element('input'), entry = element('input');
     slider.type = 'range';
     entry.type = 'number';
-    slider.id = caption.htmlFor;
+    slider.id = uid;
     entry.setAttribute('aria-label', label + ', exact number');
     for (const input of [slider, entry]) {
       input.min = min;
@@ -83,39 +103,61 @@ function addControl(host, key, label, hint, options) {
     inputs = [slider, entry];
   }
   if (hint) wrap.append(element('small', hint));
-  byId(host).append(wrap);
-  fields.set(key, inputs);
+  hostEl.append(wrap);
+  registerField(key, inputs);
 }
 
-addControl('core-controls', 'a', 'Usable AI', '0–1 index for this task');
-addControl('core-controls', 'b', 'Available cash ($)');
-addControl('core-controls', 'h', 'Pre-existing skill', '0–1 index for this task');
-addControl('core-controls', 'role', 'Perspective', null, [['claim','Choosing whether to file'],['defend','Already named as defendant']]);
-addControl('case-controls', 't', 'Readiness threshold');
-addControl('case-controls', 'j', 'Collectible award or exposure ($)');
-addControl('case-controls', 'q', 'Assumed favorable outcome weight', '0–1. In paper mode this is the assumed chance of the favorable outcome.');
-addControl('case-controls', 'exposure', 'Expected exposure without a defense ($)', 'Used in the defendant view.');
-addControl('case-controls', 'limited', 'Cash for limited review ($)');
+// 01. Capability Surface Calculator controls
+addControl('cap-controls', 'h', 'Baseline skill (H)', '0–1 index (claimant default 0.40)');
+addControl('cap-controls', 'a', 'Usable AI (A)', '0–1 index (default 0.50)');
+addControl('cap-controls', 'alpha', 'Skill weight (α)', 'Default 0.55');
+addControl('cap-controls', 'beta', 'AI substitution lift (β)', 'Default 0.25');
+addControl('cap-controls', 'gamma', 'Skill × AI interaction (γ)', '−0.20 substitution · 0 neutral · +0.20 complementarity');
+addControl('cap-controls', 't', 'Readiness threshold (T)', 'Default 0.45');
+
+// 02. Decision Surface Explorer controls
+addControl('core-controls', 'a', 'Usable AI (A)', '0–1 index for modeled task');
+addControl('core-controls', 'b', 'Available liquid cash B ($)');
+addControl('core-controls', 'h', 'Baseline skill (H)', '0–1 index for modeled task');
+addControl('core-controls', 'role', 'Modeled posture', null, [['claim','Prospective claimant'],['defend','Involuntary respondent / defendant']]);
+addControl('case-controls', 't', 'Readiness threshold (T)');
+addControl('case-controls', 'j', 'Modeled stakes J ($)');
+addControl('case-controls', 'q', 'Assumed collection belief (q)', '0–1 illustrative parameter (not an empirical win forecast).');
+addControl('case-controls', 'exposure', 'Default exposure without response ($)', 'Used in respondent posture.');
+addControl('case-controls', 'limited', 'Cash for limited-scope review ($)');
 addControl('case-controls', 'full', 'Cash for full representation ($)');
-addControl('advanced-controls', 'mode', 'How readiness enters case value', null, [['paper','Paper: readiness opens routes'],['ratio','Experiment: relative readiness ratio'],['difference','Experiment: readiness point difference']]);
-addControl('advanced-controls', 'gamma', 'Skill × AI interaction (γ)', 'Negative favors lower skill at equal use. Positive favors higher skill.');
-addControl('advanced-controls', 'r', 'Contest strength (r)', 'Zero restores the assumed baseline.');
-addControl('advanced-controls', 'verify', 'Verification burden');
+addControl('advanced-controls', 'mode', 'How readiness enters modeled value', null, [['paper','Paper: readiness opens routes'],['ratio','Experiment: relative readiness ratio'],['difference','Experiment: readiness point difference']]);
+addControl('advanced-controls', 'r', 'Contest strength (r)', 'Zero restores baseline q.');
+addControl('advanced-controls', 'verify', 'Verification friction weight (κ)');
 addControl('advanced-controls', 'reliability', 'Assumed tool reliability');
-addControl('opponent-controls', 'ao', 'Opponent’s usable AI');
-addControl('opponent-controls', 'ho', 'Opponent’s pre-existing skill');
-for (const [key, label] of [['sj','Collectible award in the settlement example ($)'], ['qp','Plaintiff belief about recovery'], ['qd','Defense belief about plaintiff recovery'], ['kp','Plaintiff remaining trial cost ($)'], ['kd','Defense remaining trial cost ($)'], ['sp','Plaintiff settlement cost ($)'], ['sd','Defense settlement cost ($)']]) addControl('settle-controls', key, label);
-for (const [key, label] of [['court','Court resource cost ($)'], ['error','Expected error cost ($)'], ['benefit','Enforcement benefit ($)']]) addControl('cost-controls', key, label);
-addControl('scale-controls', 'cases', 'Cases sharing the same setup');
-addControl('scale-controls', 'fixed', 'Fixed implementation cost ($)');
-addControl('game-controls', 'tactic', 'Leverage gained when only one side escalates');
+
+// 03. Bilateral Adoption controls
+addControl('opponent-controls', 'ao', 'Opponent usable AI (A_O)');
+addControl('opponent-controls', 'ho', 'Opponent baseline skill (H_O)');
+
+// 04. Settlement Range Simulator controls
+for (const [key, label] of [
+  ['sj','Modeled claim stakes J ($)'],
+  ['qp','Claimant belief (q_P)'],
+  ['qd','Defense belief (q_D)'],
+  ['kp','Claimant remaining trial cost K_P ($)'],
+  ['kd','Defense remaining trial cost K_D ($)'],
+  ['sp','Claimant separate settlement cost ($)'],
+  ['sd','Defense separate settlement cost ($)']
+]) addControl('settle-controls', key, label);
+
+// 06. System Costs & Extensions controls
+for (const [key, label] of [['court','Court administrative cost ($)'], ['error','Expected error cost ($)'], ['benefit','Public deterrence benefit ($)']]) addControl('cost-controls', key, label);
+addControl('scale-controls', 'cases', 'Cases sharing fixed setup');
+addControl('scale-controls', 'fixed', 'Fixed AI integration cost ($)');
+addControl('game-controls', 'tactic', 'Leverage gained from unilateral escalation');
 addControl('game-controls', 'escalation', 'Resource cost of escalating');
 addControl('behavior-controls', 'bias', 'Added optimism (σ)');
-addControl('behavior-controls', 'shortfall', 'Share of time cost overlooked');
-addControl('behavior-controls', 'risk', 'Risk penalty weight (λ)');
+addControl('behavior-controls', 'shortfall', 'Share of personal time overlooked');
+addControl('behavior-controls', 'risk', 'Risk-aversion weight (λ)');
 
 function routeLabel(id) {
-  return id === 'outside' && state.role === 'defend' ? 'No response' : ROUTES[id].label;
+  return id === 'outside' && state.role === 'defend' ? 'No response (default)' : ROUTES[id].label;
 }
 function describe(route) {
   return route.open ? 'Open' : route.gates.join(' and ') + ' gate';
@@ -149,21 +191,41 @@ function render() {
     for (const input of inputs) if (input.value !== String(state[key])) input.value = state[key];
   }
   const result = evaluate(state);
+  renderCapability(result);
   renderDecision(result);
   renderCompetition(result);
   renderBargaining();
   if (byId('stakeholders').open) renderStakeholders(result);
-  if (byId('math').open) renderMath(result);
   if (byId('evidence').open) filingBars(byId('filing-trend'));
-  for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera]')) {
-    const {preset: scene, adopt, settle: bargain, camera: view} = button.dataset;
+  for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera], [data-gamma]')) {
+    const {preset: scene, adopt, settle: bargain, camera: view, gamma: gVal} = button.dataset;
     let selected;
-    if (scene) selected = ['a','b','j','role','t','verify','ao'].every(k => state[k] === (preset[scene][k] ?? DEFAULTS[k]));
+    if (scene) selected = ['a','b','j','role','t','verify','ao','full','limited','h','q'].every(k => state[k] === (preset[scene][k] ?? DEFAULTS[k]));
     else if (adopt) selected = state.a === adoptions[adopt][0] && state.ao === adoptions[adopt][1];
     else if (bargain) selected = Object.entries(bargains[bargain]).every(([key, val]) => state[key] === val);
+    else if (gVal !== undefined) selected = Math.abs(state.gamma - Number(gVal)) < 1e-6;
     else selected = view === camera;
     button.setAttribute('aria-pressed', String(selected));
   }
+}
+
+function renderCapability(result) {
+  const {own, other, penalty} = result;
+  capabilityPlot(byId('capability-plot'), state, camera);
+  const optimum = peak(state.h, state.gamma, penalty, state.beta);
+  const minAi = firstThreshold(state.h, state.t, state.gamma, penalty, state.alpha, state.beta);
+  const equalOpp = readiness(state.ho, state.a, state.gamma, penalty, state.alpha, state.beta);
+  metricList('cap-metrics', [
+    ['Claimant index C(H, A)', score(own) + (own >= state.t ? ' (≥ T)' : ' (< T)')],
+    ['Opponent index C(H_O, A_O)', score(other)],
+    ['Equal-AI gap (C_C − C_O at A)', signed(own - equalOpp)],
+    ['Minimum AI to clear T (A*)', minAi === null ? 'Unreachable' : score(minAi)]
+  ]);
+  byId('capability-note').textContent = 'Illustrative normalized index — not a win probability or case evaluation. At H = ' + score(state.h) +
+    ', α = ' + state.alpha.toFixed(2) + ', β = ' + state.beta.toFixed(2) + ', γ = ' + signed(state.gamma).slice(0, 6) +
+    ', readiness peaks at A = ' + score(optimum) + '.';
+  makeTable('capability-table', 'Illustrative readiness indices across usable AI levels', ['Usable AI (A)','Modeled claimant','Modeled opponent'],
+    [0,.25,.5,.75,1].map(a => [a, score(readiness(state.h,a,state.gamma,penalty,state.alpha,state.beta)), score(readiness(state.ho,a,state.gamma,penalty,state.alpha,state.beta))]));
 }
 
 function renderDecision(result) {
@@ -176,8 +238,8 @@ function renderDecision(result) {
   badge.style.color = ROUTES[winner].ink;
   byId('winner').textContent = best.length > 1 ? 'Tie: ' + labels : labels;
   byId('best-value').textContent = money(best[0].value);
-  byId('winner-note').textContent = (ai.open ? 'The AI-assisted route clears both gates.' : 'AI-assisted route blocked by: ' + ai.gates.join(' and ').toLowerCase() + '.') +
-    (margin > 0 ? ' Lead over the next open route: ' + money(margin) + '.' : '');
+  byId('winner-note').textContent = (ai.open ? 'The AI-assisted route clears both cash and readiness gates.' : 'AI-assisted route blocked by: ' + ai.gates.join(' and ').toLowerCase() + '.') +
+    (margin > 0 ? ' Modeled margin over next open route: ' + money(margin) + '.' : '');
   const max = Math.max(3000, Math.ceil(state.b / 1000) * 1000);
   const plot = routeMap(byId('route-map'), state, {sensitivity: byId('sensitivity').checked, max});
   if (plot) {
@@ -192,12 +254,12 @@ function renderDecision(result) {
     });
     byId('route-legend').replaceChildren(...legend);
   }
-  const threshold = firstThreshold(state.h, state.t, state.gamma, penalty);
-  const gate = threshold === null ? 'At this skill level, AI alone cannot reach the readiness threshold.' :
-    threshold === 0 ? 'The readiness threshold is met without AI.' :
-    'The AI route first clears readiness at ' + threshold.toFixed(4) + ' usable assistance.';
-  byId('map-summary').textContent = 'Selected: AI ' + score(state.a) + ' and ' + money(state.b) + ' cash. ' + labels + '. ' + gate +
-    ' Dashed lines mark changes in availability. Solid lines mark changes in rank. Map edges are sampled.';
+  const threshold = firstThreshold(state.h, state.t, state.gamma, penalty, state.alpha, state.beta);
+  const gate = threshold === null ? 'At this baseline skill H, AI alone cannot reach readiness threshold T.' :
+    threshold === 0 ? 'Readiness threshold T is cleared without AI.' :
+    'The AI-assisted route first clears T at A* = ' + threshold.toFixed(4) + '.';
+  byId('map-summary').textContent = 'Selected coordinate: AI = ' + score(state.a) + ', Cash B = ' + money(state.b) + ' → ' + labels + '. ' + gate +
+    ' Dashed lines mark gate boundaries; solid lines mark rank switches.';
   const body = byId('route-table').tBodies[0];
   body.replaceChildren(...rows.map(row => {
     const tr = element('tr');
@@ -209,62 +271,67 @@ function renderDecision(result) {
   }));
   if (byId('map-table').parentElement.open) {
     const samples = [0, .25, .5, .75, 1];
-    makeTable('map-table', 'Sampled routes at five levels of usable AI', ['Cash', ...samples.map(String)],
+    makeTable('map-table', 'Sampled highest-value open routes across usable AI', ['Cash (B)', ...samples.map(String)],
       [...new Set([0, 700, state.b, 1250, max])].sort((a,b) => a-b).map(b =>
         [money(b), ...samples.map(a => evaluate({...state,a,b}).best.map(row => routeLabel(row.id)).join(' / '))]));
   }
 }
+
 function renderCompetition({own, other}) {
-  const oldOwn = readiness(state.h, 0, state.gamma), oldOpp = readiness(state.ho, 0, state.gamma);
-  gapBars(byId('gap-bars'), [['You before',oldOwn],['You now',own],['Other before',oldOpp],['Other now',other]]);
-  byId('gap-note').textContent = 'Modeled litigant: ' + score(oldOwn) + ' → ' + score(own) + '. Opponent: ' + score(oldOpp) + ' → ' + score(other) + '.';
+  const oldOwn = readiness(state.h, 0, state.gamma, 0, state.alpha, state.beta);
+  const oldOpp = readiness(state.ho, 0, state.gamma, 0, state.alpha, state.beta);
+  gapBars(byId('gap-bars'), [['Claimant pre-AI',oldOwn],['Claimant post-AI',own],['Opponent pre-AI',oldOpp],['Opponent post-AI',other]]);
+  byId('gap-note').textContent = 'Modeled claimant index: ' + score(oldOwn) + ' → ' + score(own) + '. Modeled opponent index: ' + score(oldOpp) + ' → ' + score(other) + '.';
   const contested = mode => pct(contestWeight(state.q, oldOwn, oldOpp, mode, state.r)) + ' → ' + pct(contestWeight(state.q, own, other, mode, state.r));
   const ratio = (a,b) => b > 0 ? (a / b).toFixed(2) + '×' : 'undefined';
-  metricList('gap-metrics', [['Your lead in points', signed(oldOwn-oldOpp) + ' → ' + signed(own-other)],
-    ['Opponent / your readiness', ratio(oldOpp,oldOwn) + ' → ' + ratio(other,own)], ['Ratio contest weight', contested('ratio')], ['Difference contest weight', contested('difference')]]);
+  metricList('gap-metrics', [
+    ['Claimant point gap', signed(oldOwn-oldOpp) + ' → ' + signed(own-other)],
+    ['Opponent / claimant ratio', ratio(oldOpp,oldOwn) + ' → ' + ratio(other,own)],
+    ['Ratio contest weight', contested('ratio')],
+    ['Difference contest weight', contested('difference')]
+  ]);
   const selected = byId('gap-mode').value;
   const baseline = contestWeight(state.q,oldOwn,oldOpp,selected,state.r);
   const now = contestWeight(state.q,own,other,selected,state.r);
   keepUpPlot(byId('keep-up'),state,selected,baseline);
-  byId('keep-up-note').textContent = 'Under this contest assumption, the selected pairing moves the individual from ' +
-    pct(baseline) + ' to ' + pct(now) + '. The dashed diagonal gives both sides the same usable AI.';
+  byId('keep-up-note').textContent = 'Under this illustrative contest function, the selected pairing moves the modeled claimant weight from ' +
+    pct(baseline) + ' to ' + pct(now) + '. Dashed diagonal denotes equal usable AI.';
 }
+
 function renderBargaining() {
   const result = settle(state);
   const {gap, floor, ceiling, midpoint} = result;
-  byId('settlement-result').textContent = gap === 0 ? 'One mutually acceptable price' : gap > 0 ? money(gap) + ' of settlement room' : money(-gap) + ' short of agreement';
-  byId('settlement-note').textContent = 'At an assumed award of ' + money(state.sj) + ', the claimant’s minimum is ' +
-    money(floor) + ' and the defense’s maximum is ' + money(ceiling) + '.' +
-    (midpoint === null ? '' : ' The midpoint is ' + money(midpoint) + '.');
+  byId('settlement-result').textContent = gap === 0 ? 'Single mutually acceptable point ($0 range)' : gap > 0 ? money(gap) + ' settlement range' : money(-gap) + ' bargaining impasse (negative range)';
+  byId('settlement-note').textContent = 'At fictional stakes J = ' + money(state.sj) + ', claimant floor = ' +
+    money(floor) + ' and defense ceiling = ' + money(ceiling) + '.' +
+    (midpoint === null ? ' Relative optimism exceeds combined trial costs saved.' : ' Illustrative midpoint = ' + money(midpoint) + '.');
   settlementPlot(byId('settlement-plot'), result);
 }
+
 function renderStakeholders(result) {
   const contested = result.rows.find(row => row.open && row.id !== 'outside' && result.best.includes(row))
     ?? result.rows.find(row => row.id === 'ai');
   const party = contested.cash + contested.time;
   const system = party + state.kd + state.court + state.error;
-  metricList('cost-ledger', [['Individual: ' + routeLabel(contested.id),money(party)],['Opposing resources (assumed)',money(state.kd)],
-    ['Court resources (assumed)',money(state.court)],['Expected error cost (assumed)',money(state.error)],
-    ['Sum of assumed costs',money(system)],['Cost minus enforcement benefit',money(system - state.benefit)]]);
-  byId('scale-note').textContent = money(state.fixed) + ' divided across ' + number.format(state.cases) + ' cases is ' +
-    money(state.fixed / state.cases) + ' of fixed cost per case, before review or other variable costs.';
+  metricList('cost-ledger', [
+    ['Claimant: ' + routeLabel(contested.id),money(party)],
+    ['Opposing resources (assumed)',money(state.kd)],
+    ['Court administration (assumed)',money(state.court)],
+    ['Expected error cost (assumed)',money(state.error)],
+    ['Total modeled system cost',money(system)],
+    ['System cost net of deterrence',money(system - state.benefit)]
+  ]);
+  byId('scale-note').textContent = money(state.fixed) + ' amortized across ' + number.format(state.cases) + ' dockets equals ' +
+    money(state.fixed / state.cases) + ' of fixed setup cost per case.';
   const cells = escalationGame(state.tactic,state.escalation).map(cell =>
     '(' + cell.payoff.map(n => number.format(n)).join(', ') + ')' + (cell.equilibrium ? ' · equilibrium' : ''));
-  makeTable('game-table', '', ['Your move','Opponent keeps','Opponent escalates'],
-    [['Keep',cells[0],cells[1]],['Escalate',cells[2],cells[3]]]);
-}
-function renderMath(result) {
-  capabilityPlot(byId('capability-plot'), state, camera);
-  const optimum = peak(state.h, state.gamma, result.penalty);
-  byId('capability-note').textContent = 'At skill ' + score(state.h) + ', readiness peaks at AI ' + score(optimum) +
-    ' under these assumptions. The highlighted dots show the two parties’ settings.';
-  makeTable('capability-table', 'Readiness at the selected skill levels', ['Usable AI','Modeled litigant','Opponent'],
-    [0,.25,.5,.75,1].map(a => [a, score(readiness(state.h,a,state.gamma,result.penalty)), score(readiness(state.ho,a,state.gamma,result.penalty))]));
+  makeTable('game-table', '', ['Claimant strategy','Opponent restrains','Opponent escalates'],
+    [['Restrain',cells[0],cells[1]],['Escalate',cells[2],cells[3]]]);
   const [outside, ...options] = result.rows;
   const switches = options.filter(row => row.open && row.perceived > outside.value && row.value < outside.value);
   byId('behavior-note').textContent = switches.length ?
-    'Looks better than the fallback using the perceived assumptions, but ranks lower in the main calculation: ' + switches.map(row => routeLabel(row.id)).join(', ') + '.' :
-    'At this point, no open contested option crosses that boundary.';
+    'Behavioral distortion flips perceived net value above no-filing for: ' + switches.map(row => routeLabel(row.id)).join(', ') + '.' :
+    'At current settings, no open contested route flips from negative to positive perceived value.';
 }
 
 function shareUrl() {
@@ -297,19 +364,20 @@ byId('reset').addEventListener('click', () => {
   history.replaceState({}, '', location.pathname + location.hash);
 });
 byId('download').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({version: VERSION, assumptions: state}, null, 2)], {type: 'application/json'});
+  const blob = new Blob([JSON.stringify({version: VERSION, simulationOnly: true, assumptions: state}, null, 2)], {type: 'application/json'});
   const link = element('a');
   link.href = URL.createObjectURL(blob);
-  link.download = 'kaso-decision-surface-v' + VERSION + '.json';
+  link.download = 'kaso-law-decision-surface-v' + VERSION + '.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
-for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera]')) {
+for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera], [data-gamma]')) {
   button.addEventListener('click', () => {
-    const {preset: scene, adopt, settle: bargain, camera: view} = button.dataset;
+    const {preset: scene, adopt, settle: bargain, camera: view, gamma: gVal} = button.dataset;
     if (scene) update(preset[scene], true);
     else if (adopt) update({a: adoptions[adopt][0], ao: adoptions[adopt][1]});
     else if (bargain) update(bargains[bargain]);
+    else if (gVal !== undefined) update({gamma: Number(gVal)});
     else {camera = view; schedule();}
   });
 }
@@ -338,4 +406,5 @@ for (const detail of document.querySelectorAll('details')) detail.addEventListen
 byId('sensitivity').addEventListener('change', schedule);
 byId('gap-mode').addEventListener('change', schedule);
 new ResizeObserver(schedule).observe(map);
+new ResizeObserver(schedule).observe(byId('capability-plot'));
 schedule();

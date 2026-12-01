@@ -1,52 +1,74 @@
-# KasO Law (`kaso.law`) — Empirical *Pro Se* Law & Economics
+# `kaso.law` — Academic Research Prototype & Law-and-Economics Simulation Sandbox
 
-Open-access legal scholarship, primary case law & empirical research archive, interactive Law & Economics simulations, and verification-first *pro se* briefing infrastructure.
+> **ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.** `kaso.law` is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.
 
-## Methodological Standard: “No PDF, No Cite”
+`kaso.law` is the interactive research companion and primary-source PDF archive accompanying the Fall 2026 Washburn University School of Law seminar paper:
 
-Every empirical statistic, formal economic theorem, court rule, standing order, and judicial opinion cited anywhere on `kaso.law` links directly to an archived primary PDF inside [`research/`](./research/) or [`econ/papers/`](./econ/papers/).
+- **Kas Osterbuhr**, *"Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation"* (Fall 2026) — [`econ/papers/beyond-access-to-justice.pdf`](./econ/papers/beyond-access-to-justice.pdf)
+- **Mathematical Supplement:** [`econ/papers/the-equations.pdf`](./econ/papers/the-equations.pdf)
+
+---
+
+## Core Research & Compliance Principles
+
+1. **Information & Economic Simulation Only (Zero Fact-to-Law Application):**
+   - All interactive models in [`econ/`](./econ/) operate **100% client-side in browser memory** on locked fictional scenarios and normalized economic parameters (`SIMULATION / FICTIONAL DATA ONLY`).
+   - Zero routes solicit real-world personal dispute facts, select statutes or legal claims for visitors, or generate court pleadings.
+2. **“No PDF, No Cite” Primary-Source Standard:**
+   - Every empirical dataset, formal law-and-economics paper, procedural rule, standing order, and judicial opinion cited on `kaso.law` links directly to an archived PDF in [`research/`](./research/) or [`econ/papers/`](./econ/papers/).
+3. **Published-Opinion Study Utilities:**
+   - [`brief.md`](./brief.md) (`/brief`), [`prompts.md`](./prompts.md) (`/prompts`), [`classroom.md`](./classroom.md) (`/classroom`), and [`server/`](./server/) provide agnostic law-school FIRAC case-briefing and syllabus packet utilities strictly scoped to **published judicial opinions** and classroom hypotheticals.
+4. **Strictly Lowercase Brand:**
+   - The project domain and identifier is always written in all lowercase as `kaso.law` (see [`AGENTS.md`](./AGENTS.md)).
+
+---
 
 ## Repository Structure
 
 ```text
-├── _config.yml                # Jekyll site configuration
-├── _layouts/default.html      # Unified scholarly masthead, navigation & local BYOK cookie vault
+├── AGENTS.md                  # Mandatory non-UPL, privacy & lowercase kaso.law guardrails
+├── _config.yml                # Jekyll configuration & optional /brief provider defaults
+├── _layouts/default.html      # Sticky Academic Prototype Banner, lowercase kaso.law header & footer
 ├── assets/
-│   ├── css/main.css           # Law-review design system (Source Serif 4, Source Sans 3, IBM Plex Mono)
-│   ├── downloads/             # BriefTemplate.txt & downloadable worksheets
-│   ├── library/               # Shared structured reasoning prompts (prompt-library.json)
-│   └── courses/               # Dynamic seminar packets for /classroom
-├── research/                  # Primary Authority & Empirical Scholarship Archive (136 PDFs + catalog)
-│   ├── index.html             # Interactive topic/posture/jurisdiction search & browser (/research/)
-│   ├── empirical-data/        # Official Fed SHED, DOJ BJS, and AOUSC Judicial Business PDFs
-│   ├── catalog.json           # Machine-readable metadata & citation index (135 authorities, 142 PDFs)
-│   ├── scholarship/           # Empirical legal studies, Law & Economics & AI benchmarks
-│   ├── rules-and-orders/      # FRCP, 2027 10th Cir. Rules, D. Kan. SO 26-01, K.S.A. 60-211, Kan. R. 115A
-│   └── cases/
-│       ├── pro-se-ai-filings/               # Pro se AI filings, hallucinations & verification duties
-│       ├── counsel-ai-sanctions/            # Licensed counsel AI Rule 11 sanctions & fee rulings
-│       ├── ai-procedure-privacy-and-liability/ # Protective orders, work product, privacy & AI agents
-│       ├── ghostwriting-unbundled-and-upl/  # Limited-scope representation, ghostwriting & UPL
-│       └── pro-se-pleading-standards/       # Liberal construction & pleading boundaries
-├── econ/                      # Law & Economics Working Papers & Interactive Models
-│   ├── index.html             # Overview & entry points (/econ/)
-│   ├── surface.html           # Interactive Litigation Decision Surface (/econ/surface.html)
-│   ├── play.html              # The Coase Engine — 100 civil dispute scenarios (/econ/play.html)
-│   ├── explorer.html          # Full Decision-Tree & Sensitivity Explorer (/econ/explorer.html)
-│   ├── surface-model.mjs      # Pure mathematical model (tested via surface-model.test.mjs)
+│   ├── css/main.css           # Scholarly design system, banner, simulation badges & sandbox gates
+│   ├── downloads/             # Law-school FIRAC BriefTemplate.txt
+│   ├── library/               # Agnostic case-briefing & classroom study prompts (prompt-library.json)
+│   └── courses/               # Seminar reading packets for /classroom
+├── econ/                      # Law-and-Economics Working Papers & Stateless Simulation Sandbox
+│   ├── index.html             # Research overview & model hub (/econ/)
+│   ├── surface.html           # Capability Surface, Decision Surface & Settlement Simulator (/econ/surface.html)
+│   ├── surface-model.mjs      # Pure mathematical functions (C(H,A), route EVs, settlement range)
+│   ├── surface-model.test.mjs # Node unit test suite for formal equations
+│   ├── play.html              # Coase Bargaining Sandbox — 100 fictional scenarios (/econ/play.html)
+│   ├── explorer.html          # Subgame Bargaining & Social-Welfare Tree (/econ/explorer.html)
 │   └── papers/                # Anchor working papers (beyond-access-to-justice.pdf, the-equations.pdf)
-├── index.md                   # Academic portal & empirical pro se overview (/)
-├── about.md                   # Thesis, Empirical Agenda & Institutional Critique (/about)
-├── tech-stack.md              # Open Legal Architecture, Discovery Hygiene & Verification (/tech-stack)
-├── brief.md                   # Source-Grounded FIRAC Lab (/brief)
-├── prompts.md                 # Structured Legal Reasoning Protocols (/prompts)
-├── classroom.md               # Open Legal Curriculum & Seminar Modules (/classroom)
-├── account.md                 # Client-Side API Key Vault (/account)
-└── privacy.md                 # Privacy Policy, Local Data Governance & A2P SMS Terms (/privacy)
+├── research/                  # Primary Authority & Empirical Scholarship Archive (142 PDFs)
+│   ├── index.html             # Filterable catalog of judicial opinions, rules & datasets (/research/)
+│   ├── catalog.json           # Machine-readable citation & PDF index
+│   ├── empirical-data/        # Federal Reserve SHED, DOJ BJS & AOUSC Judicial Business tables
+│   ├── scholarship/           # Law & Economics classics and empirical AI-in-courts studies
+│   ├── rules-and-orders/      # FRCP 11, K.S.A. § 60-211, D. Kan. SO 26-01, 10th Cir. R. 46.5, Kan. R. 115A
+│   └── cases/                 # Categorized judicial opinions on Rule 11, AI citations, UPL & pleading standards
+├── server/                    # Optional Node backend for published-opinion FIRAC briefing & classroom audio
+├── index.md                   # Research prototype overview, institutional case studies & public resource links (/)
+├── about.md                   # Seminar paper abstract, formal thesis & author background (/about)
+├── why.md                     # Institutional economics of self-represented litigation (/why)
+├── tech-stack.md              # Verification architecture & discovery/confidentiality case studies (/tech-stack)
+├── brief.md                   # Published Judicial Opinion FIRAC Study Lab (/brief)
+├── prompts.md                 # Law-school case briefing & exam hypothetical study prompts (/prompts)
+├── classroom.md               # Law-school seminar syllabus & reading packet browser (/classroom)
+├── account.md                 # Optional local browser API-key settings for /brief (/account)
+└── privacy.md                 # Zero Case-Fact Collection & Sandbox Privacy Notice (/privacy)
 ```
 
-## Running Model Tests
+---
+
+## Verification & Testing
+
+Run the formal model unit tests with Node.js (v18+):
 
 ```bash
 node --test econ/surface-model.test.mjs
 ```
+
+See [`AGENTS.md`](./AGENTS.md) before modifying copy, interactive controls, or server endpoints.

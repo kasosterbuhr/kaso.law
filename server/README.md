@@ -1,6 +1,8 @@
-# Kaso Server
+# kaso.law Server
 
-`server/` contains the optional backend for `kaso.law`.
+`server/` contains the optional backend for `kaso.law`, supporting agnostic law-school case briefing of **published judicial opinions** (`/brief`) and assigned **classroom reading packets** (`/classroom`).
+
+> **Academic Scope & Non-UPL Boundary:** These endpoints are strictly for summarizing public court opinions, reporter citations, and law-school syllabus materials. Never repurpose this server for personal dispute fact intake, confidential client file uploads, or automated court pleading generation. See [`../AGENTS.md`](../AGENTS.md).
 
 The public site is mostly static, but some features are better handled on a server:
 

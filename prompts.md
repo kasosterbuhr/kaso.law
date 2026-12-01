@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Structured Legal Reasoning Protocols
-description: Source-grounded prompting protocols engineered to constrain hallucinations and extract verifiable doctrinal structure from uploaded court opinions.
+title: Law-School Study Prompts & Frontier Methodology
+description: Source-anchored classroom study prompts and empirical jagged-frontier methodology accompanying kaso.law academic research.
 ---
 
 <style>
@@ -372,10 +372,13 @@ description: Source-grounded prompting protocols engineered to constrain halluci
 
 <div class="prompt-hub">
   <section class="prompt-hero">
-    <span class="prompt-kicker">Frontier-Constrained Prompt Engineering · Primary Text First</span>
-    <h1>Structured Legal Reasoning Protocols</h1>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="prompt-kicker" style="margin-bottom:0">Law-School Classroom Study · Jagged-Frontier Methodology</span>
+      <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+    </div>
+    <h1>Law-School Study Prompts &amp; Source-Anchoring Protocols</h1>
     <p class="prompt-lead">
-      Controlled trials demonstrate that structured AI workflows raise analytical speed and compress baseline skill gaps when tasks stay anchored to supplied documents <a class="cite-pill" href="/research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. 2024 · PDF</a>, whereas unanchored queries cross the jagged frontier into confident fabrication <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a> <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>. Always attach the primary opinion or statute PDF first, then deploy the protocol below.
+      Controlled experiments demonstrate that structured AI prompts raise speed and compress baseline variance when tasks stay anchored to supplied academic readings <a class="cite-pill" href="/research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. 2024 · PDF</a>, whereas open-ended legal queries cross the jagged frontier into hallucination <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a> <a class="cite-pill" href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. 2024 · PDF</a>. All templates below are strictly for law-school course readings and published opinions—not real-world dispute advice or court filings.
     </p>
     <a class="prompt-asset-link" href="/assets/library/prompt-library.json" target="_blank" rel="noreferrer">
       Inspect Machine-Readable Prompt Specification (<code>prompt-library.json</code>) ↗
@@ -488,10 +491,10 @@ description: Source-grounded prompting protocols engineered to constrain halluci
     </article>
 
     <article class="prompt-card">
-      <span class="prompt-tag">Evidence</span>
-      <h2>Evidence Class Analysis</h2>
+      <span class="prompt-tag">Evidence Hypo</span>
+      <h2>Evidence Course Hypothetical</h2>
       <p>
-        Use this when you want a concise but fully responsive Evidence answer that directly addresses every sub-issue and grounds the analysis in the Federal Rules of Evidence, Advisory Committee Notes, cases, and class principles.
+        Academic classroom template for analyzing an assigned law-school Evidence casebook hypothetical under the Federal Rules of Evidence and Advisory Committee Notes.
       </p>
       <div class="prompt-card-footer">
         <button class="prompt-secondary" type="button" data-copy-key="evidenceExpert">Copy Prompt</button>
@@ -499,13 +502,13 @@ description: Source-grounded prompting protocols engineered to constrain halluci
     </article>
 
     <article class="prompt-card">
-      <span class="prompt-tag">Live Tool</span>
-      <h2>AI FIRAC Builder</h2>
+      <span class="prompt-tag">Opinion Study</span>
+      <h2>Opinion FIRAC Study Lab</h2>
       <p>
-        Want the site to do the FIRAC itself instead of just copying a prompt? Open the upload tool, save your OpenAI key in a browser cookie on your device, and let it return a full clipboard-ready brief.
+        Summarize a published judicial opinion PDF or public reporter citation into a standard law-school FIRAC study brief using the interactive lab.
       </p>
       <div class="prompt-card-footer">
-        <a class="prompt-secondary" href="/brief">Open Tool</a>
+        <a class="prompt-secondary" href="/brief">Open Lab</a>
       </div>
     </article>
   </section>

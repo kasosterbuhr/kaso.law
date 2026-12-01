@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KasO Law — Scholarly Law-Review & Empirical Legal Studies Design System
+   kaso.law — Scholarly Law-Review & Empirical Legal Studies Design System
    Typography: Source Serif 4 (optical size), Source Sans 3, IBM Plex Mono
    Natural OpenType kerning, uncrushed tracking, archival warm-paper palette.
    ========================================================================== */
@@ -263,6 +263,109 @@ blockquote p:last-child {
   letter-spacing: -0.01em;
   line-height: 1.08;
   color: var(--ink);
+  text-transform: none;
+}
+
+/* ==========================================================================
+   Global Academic Prototype Banner, Sandbox Gate & Simulation Badges
+   ========================================================================== */
+
+.academic-prototype-banner {
+  background: #16181d;
+  color: #f8f5ee;
+  border-bottom: 2px solid #7c1d26;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.academic-prototype-banner-inner {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.academic-prototype-banner strong {
+  color: #ffd57e;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.academic-prototype-banner code {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.85em;
+  padding: 0.05rem 0.3rem;
+  text-transform: none;
+}
+
+.sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid #e2c598;
+}
+
+.sandbox-gate {
+  background: var(--amber-soft);
+  border: 1px solid #dfc08e;
+  border-left: 4px solid var(--amber);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  font-family: var(--sans);
+}
+
+.sandbox-gate label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.sandbox-gate input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sandbox-gate.is-acknowledged {
+  background: var(--forest-soft);
+  border-color: #b7dccb;
+  border-left-color: var(--forest);
+}
+
+.sandbox-gated {
+  position: relative;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+.sandbox-gated.is-locked {
+  opacity: 0.54;
+  filter: grayscale(0.2);
+  pointer-events: none;
+  user-select: none;
 }
 
 .brand-subtitle {

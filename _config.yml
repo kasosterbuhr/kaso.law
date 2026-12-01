@@ -1,5 +1,5 @@
-title: KasO Law
-description: Research and tools for law, economics, and self-represented litigation.
+title: kaso.law
+description: Academic research prototype, law-and-economics simulation sandbox, and law-school judicial opinion briefing companion developed at Washburn University School of Law.
 url: https://kaso.law
 baseurl: ""
 openai_public_api_key: ""

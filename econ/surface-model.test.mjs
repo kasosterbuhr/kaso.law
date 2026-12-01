@@ -19,6 +19,14 @@ test('reproduces the paper’s readiness values and exact threshold crossing', (
   assert.equal(run({a:crossing,b:700}).winner,'ai');
 });
 
+test('supports adjustable alpha, beta, and gamma parameters on the capability surface', () => {
+  // C(H, A) = alpha * H + (beta + gamma * H) * (2A - A^2)
+  near(readiness(.5, .5, -.2, 0, .6, .3), .6 * .5 + (.3 - .2 * .5) * .75);
+  near(readiness(.4, .5, 0, 0, .55, .25), .22 + .25 * .75);
+  const res = run({alpha: .6, beta: .3, gamma: -.2, h: .4, a: .5, b: 900});
+  near(res.own, .6 * .4 + (.3 - .08) * .75);
+});
+
 test('reproduces the paper’s cash gates, route payoffs, and tie', () => {
   assert.deepEqual(run({}).rows.map(route => route.value),[0,1100,950,500,-100]);
   assert.equal(run({a:0,b:900}).winner,'outside');
@@ -75,7 +83,7 @@ test('verification can create an interior peak, and escalation has an equilibriu
 });
 
 test('share URLs accept only supported settings and round-trip a scenario', () => {
-  const sample = {...DEFAULTS,a:.32,b:1500,mode:'ratio',role:'defend',sj:5000};
+  const sample = {...DEFAULTS,a:.32,b:1500,alpha:.6,beta:.3,mode:'ratio',role:'defend',sj:5000};
   assert.deepEqual(readState(writeState(sample)),sample);
   assert.deepEqual(readState(new URLSearchParams('v=100&a=.1')),DEFAULTS);
   assert.deepEqual(readState(new URLSearchParams('v=1&a=20&b=-4&t=&mode=bad&h=Infinity&unused=2')),

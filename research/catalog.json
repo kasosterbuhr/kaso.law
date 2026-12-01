@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-30",
-  "policy": "No PDF, No Cite — Every empirical statistic, economic theorem, court rule, and judicial opinion cited on KasO Law is backed by an archived PDF in this repository.",
+  "policy": "No PDF, No Cite — Every empirical statistic, economic theorem, court rule, and judicial opinion cited on kaso.law is backed by an archived PDF in this repository.",
   "counts": {
     "total_entries": 135,
     "total_pdf_files": 142,
@@ -182,7 +182,7 @@
       "folder": "/econ/papers/",
       "title": "Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation",
       "citation": "Working Paper (Fall 2026)",
-      "source": "Kas Osterbuhr · KasO Law",
+      "source": "Kas Osterbuhr · Washburn University School of Law · kaso.law",
       "year": 2026,
       "posture": "Scholarship",
       "jurisdiction": "Federal / Kansas",
@@ -205,7 +205,7 @@
       "folder": "/econ/papers/",
       "title": "The Equations: Formal Companion to the Litigation Decision Surface",
       "citation": "Technical Companion Note (2026)",
-      "source": "Kas Osterbuhr · KasO Law",
+      "source": "Kas Osterbuhr · Washburn University School of Law · kaso.law",
       "year": 2026,
       "posture": "Scholarship",
       "jurisdiction": "Theoretical / Empirical",

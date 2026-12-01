@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Behind the Scenes | Law &amp; Economics Decision Explorer — kaso.law</title>
+<title>Subgame Bargaining &amp; Welfare Tree | Academic Research Prototype — kaso.law</title>
+<meta name="description" content="Interactive law-and-economics subgame bargaining and social-welfare simulation sandbox accompanying Beyond Access to Justice by Kas Osterbuhr (J.D. Candidate, Washburn University School of Law). Simulation only — not legal advice.">
+<meta property="og:site_name" content="kaso.law">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subgame Bargaining &amp; Welfare Tree | Academic Research Prototype — kaso.law">
+<meta property="og:description" content="Interactive law-and-economics subgame bargaining and welfare simulation sandbox developed at Washburn University School of Law. Simulation / fictional data only.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -153,27 +160,82 @@
     background: #334155;
     border-radius: 4px;
   }
+  .academic-prototype-banner {
+    background: #fef3c7;
+    color: #1c1917;
+    border-bottom: 2px solid #b45309;
+    font-size: 0.78rem;
+    line-height: 1.42;
+    padding: 0.42rem 0.9rem;
+  }
+  .academic-prototype-banner-inner {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .academic-prototype-banner code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    text-transform: none;
+    background: rgba(180, 83, 9, 0.12);
+    padding: 0.05rem 0.28rem;
+    border-radius: 3px;
+  }
+  .sim-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 4px;
+    padding: 0.14rem 0.48rem;
+  }
+  .sandbox-gate {
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    background: rgba(120, 53, 15, 0.25);
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.9rem;
+  }
+  .sandbox-gate.is-acknowledged {
+    border-color: rgba(16, 185, 129, 0.5);
+    background: rgba(6, 78, 59, 0.22);
+  }
+  .sandbox-gated.is-locked {
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+  }
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-400 selection:text-slate-950">
 
   <!-- COMPACT STICKY NAVIGATION BAR -->
   <header class="bg-slate-950/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50">
+    <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
+      <div class="academic-prototype-banner-inner">
+        <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+        <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+      </div>
+    </div>
     <div class="border-b border-slate-800/80 bg-slate-950">
       <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-1 flex items-center justify-between gap-3 text-[11.5px] font-semibold text-slate-300 overflow-x-auto whitespace-nowrap">
         <div class="flex items-center gap-2.5">
-          <a href="/" class="text-white font-bold hover:text-sky-300">KasO Law</a>
+          <a href="/" class="text-white font-bold hover:text-sky-300" style="text-transform:none">kaso.law</a>
           <span class="text-slate-600">·</span>
           <a href="/research/" class="hover:text-sky-300">Research (142 PDFs)</a>
           <a href="/econ/" class="hover:text-sky-300">Law &amp; Econ</a>
           <a href="/econ/surface.html" class="hover:text-sky-300">Decision Surface</a>
-          <a href="/econ/play.html" class="hover:text-sky-300">Coase Engine</a>
+          <a href="/econ/play.html" class="hover:text-sky-300">Coase Sandbox</a>
           <a href="/brief" class="hover:text-sky-300">FIRAC Lab</a>
-          <a href="/prompts" class="hover:text-sky-300 hidden sm:inline">Protocols</a>
-          <a href="/classroom" class="hover:text-sky-300 hidden md:inline">Curriculum</a>
-          <a href="/about" class="hover:text-sky-300 hidden md:inline">Thesis</a>
+          <a href="/prompts" class="hover:text-sky-300 hidden sm:inline">Study Prompts</a>
+          <a href="/classroom" class="hover:text-sky-300 hidden md:inline">Syllabus</a>
+          <a href="/about" class="hover:text-sky-300 hidden md:inline">About &amp; Method</a>
         </div>
-        <span class="ocr-font text-[10px] text-emerald-400 hidden sm:inline">NO PDF, NO CITE</span>
+        <span class="ocr-font text-[10px] text-amber-300 hidden sm:inline">SIMULATION / FICTIONAL DATA ONLY</span>
       </div>
     </div>
     <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
@@ -197,7 +259,7 @@
 
       <div class="flex items-center gap-1.5">
         <a href="./play.html" class="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
-          ← Coase Engine
+          ← Coase Sandbox
         </a>
         <button id="resetBtn" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
           ↺ Reset
@@ -211,13 +273,23 @@
   <!-- ===================================================================== -->
   <main id="view-simulator" class="tab-view flex-grow max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-3 space-y-3.5">
 
+    <div id="explorer-sandbox-gate" class="sandbox-gate">
+      <label for="explorer-sandbox-ack" class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-amber-100 font-medium">
+        <input type="checkbox" id="explorer-sandbox-ack" class="mt-0.5 h-4 w-4 accent-amber-500 shrink-0">
+        <span>I understand this is an academic law-and-economics simulation built by a law student for research demonstration—not legal advice or a tool for real court filings.</span>
+      </label>
+    </div>
+
+    <div id="explorer-interactive-shell" class="sandbox-gated is-locked space-y-3.5">
+
     <!-- COMPACT PARAMETER DECK: SIDE + SCENARIO + 6 CALIBRATED CONTROLS -->
     <section class="bg-[#131c31] border border-slate-800 rounded-xl p-3 sm:p-3.5 shadow-xl space-y-2.5">
 
       <!-- Unified Row: Role Toggle + Scenario Selector + Active Case Title -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-800">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <div class="inline-grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 shrink-0" role="group" aria-label="Choose litigant side">
+          <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+          <div class="inline-grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 shrink-0" role="group" aria-label="Choose modeled litigant side">
             <button id="rolePlaintiffBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold border border-emerald-400 bg-emerald-500 text-slate-950 shadow transition flex items-center justify-center gap-1">
               <span>⚖️</span><span>Plaintiff</span>
             </button>
@@ -263,7 +335,7 @@
           <div>
             <div class="flex justify-between items-center mb-1 gap-2">
               <label for="aiSlider" class="text-xs sm:text-sm font-bold text-sky-300">
-                Your AI (<span class="math-symbol">α</span>)
+                Focal Party AI (<span class="math-symbol">α</span>)
               </label>
               <span id="aiLevelDisplay" class="ocr-font text-[11px] font-bold text-sky-200 bg-sky-950 px-2 py-0.5 rounded border border-sky-700/70">0% (No AI)</span>
             </div>
@@ -305,7 +377,7 @@
             </div>
             <select id="oppAiSelect" class="w-full bg-slate-900 border border-slate-700 rounded-md text-[11px] text-slate-100 px-2 py-1">
               <option value="symmetric">Both Use AI</option>
-              <option value="asymmetric_player">Only You Use AI</option>
+              <option value="asymmetric_player">Only Focal Party Uses AI</option>
               <option value="asymmetric_repeat">Only Opponent AI</option>
             </select>
           </div>
@@ -321,6 +393,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-400">Interactive Subgame Tree</span>
+            <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
             <span id="roleTreeBadge" class="ocr-font text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">PLAINTIFF VIEW</span>
             <span class="lg:hidden ocr-font text-[10.5px] text-sky-300">← Swipe tree stages →</span>
           </div>
@@ -365,7 +438,7 @@
           <div id="kpiSettle" class="font-bold text-emerald-400">$0</div>
         </div>
         <div class="col-span-2 sm:col-span-1 bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
-          <div class="text-[10px] uppercase text-slate-400">Your Expected Net</div>
+          <div class="text-[10px] uppercase text-slate-400">Modeled Expected Net</div>
           <div id="kpiEv" class="font-bold text-emerald-300">$0</div>
         </div>
       </div>
@@ -444,7 +517,7 @@
                     <span id="badgeSettle" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full active-badge">★ OPTIMAL</span>
                   </div>
                   <div class="text-sm font-black text-white ocr-font">Deal: <span id="nodeSettleVal" class="text-emerald-400">$0</span></div>
-                  <p class="text-[11px] text-slate-300 mt-0.5">Your Net: <span id="nodeSettleNet" class="ocr-font font-bold text-white">$0</span></p>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Focal Party Net: <span id="nodeSettleNet" class="ocr-font font-bold text-white">$0</span></p>
                 </div>
               </div>
 
@@ -489,7 +562,10 @@
       <div class="xl:col-span-5 bg-[#131c31] border border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
         <div class="flex items-baseline justify-between gap-2">
           <div>
-            <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400">System Welfare</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400">System Welfare</span>
+              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            </div>
             <h2 class="text-base font-extrabold text-white">Who Gains &amp; Who Pays?</h2>
           </div>
           <span class="text-xs text-slate-400 ocr-font">SC = c<sub>admin</sub> + c<sub>error</sub></span>
@@ -516,7 +592,10 @@
       <div class="xl:col-span-7 bg-[#131c31] border border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
         <div class="pb-2 border-b border-slate-800 flex items-baseline justify-between gap-2">
           <div>
-            <span class="text-[11px] uppercase tracking-wider font-extrabold text-indigo-400">Distributional Incidence</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider font-extrabold text-indigo-400">Distributional Incidence</span>
+              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            </div>
             <h2 class="text-base font-extrabold text-white">How Legal Help (<span class="math-symbol">λ</span>) &amp; AI (<span class="math-symbol">α</span>) Affect Every Group</h2>
           </div>
         </div>
@@ -524,6 +603,8 @@
         <div id="stakeholderCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 text-xs flex-grow"></div>
       </div>
     </section>
+
+    </div>
 
   </main>
 
@@ -617,16 +698,19 @@
   <!-- ===================================================================== -->
   <section id="view-qr" class="tab-view hidden flex-grow max-w-[1000px] w-full mx-auto px-4 py-5 flex flex-col items-center justify-center">
     <div class="bg-[#131c31] border-2 border-sky-500/40 rounded-2xl p-5 sm:p-7 shadow-2xl w-full max-w-xl text-center space-y-4">
-      <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs font-bold uppercase tracking-wider">
-        Live Interactive Companion · Scan With Phone Camera
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs font-bold uppercase tracking-wider">
+          Washburn Law Seminar Companion · Scan With Phone Camera
+        </div>
+        <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
       </div>
 
       <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight">
-        Try the Simulator Live
+        Open the Academic Simulation Sandbox
       </h1>
 
       <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-        Point your smartphone camera at the QR code below to open the interactive decision tree and Coase Engine on your phone.
+        Scan the QR code below during classroom presentations to explore the fictional subgame bargaining tree and Coase Sandbox on mobile.
       </p>
 
       <div class="flex justify-center">
@@ -653,12 +737,17 @@
 
   <!-- FOOTER -->
   <footer class="bg-slate-950 border-t border-slate-800 mt-5">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>
-        <span class="font-bold text-slate-200">kaso.law/econ</span> · Interactive Law &amp; Economics Decision Simulator &amp; Primary PDF Archive
+    <div class="max-w-[1600px] mx-auto px-4 py-4 text-xs text-slate-400 space-y-2">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-bold text-slate-200" style="text-transform:none">kaso.law/econ</span> · Academic Research Prototype by <strong>Kas Osterbuhr</strong> (J.D. Candidate, Washburn University School of Law — not admitted to practice law). Companion to <em>Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation</em> (Fall 2026).
+        </div>
+        <div class="ocr-font text-[11px] text-slate-500">
+          Coase · Shavell · Priest–Klein · Fed SHED · DOJ BJS · AOUSC · Kan. Rule 115A
+        </div>
       </div>
-      <div class="ocr-font text-[11px] text-slate-500">
-        Coase · Shavell · Priest–Klein · Fed SHED · DOJ BJS · AOUSC · Kan. Rule 115A
+      <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+        <strong class="text-slate-200">Zero Data Collection / Sandbox Privacy Note:</strong> This interactive explorer executes 100% client-side in browser memory using fictional parameters. No personal legal facts are solicited, transmitted, logged, or stored. Nothing on <code style="text-transform:none">kaso.law</code> is legal advice or a substitute for a licensed attorney.
       </div>
     </div>
   </footer>
@@ -1042,7 +1131,7 @@ const RESEARCH_DATA = {
   ],
   portals: [
     {
-      title: 'Full KasO Law Research Archive (138 PDFs)',
+      title: 'Full kaso.law Research Archive (142 PDFs)',
       desc: 'Browse all 100 categorized court opinions, 19 empirical & economic papers, and 12 rules/standing orders by topic.',
       url: '/research/',
       badge: 'Primary Archive'
@@ -1427,7 +1516,7 @@ function renderPlainBranchingTree(params) {
           <div class="bg-slate-900 border-2 ${!isAbandonOptimal ? 'border-emerald-400 shadow-lg shadow-emerald-500/15' : 'border-sky-500'} rounded-xl p-4 space-y-2">
             <div class="text-xs uppercase font-bold text-sky-400">[□] ${stage1Title}</div>
             <div class="flex justify-between items-center bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400">Your Sunk Cost:</span>
+              <span class="text-slate-400">Focal Party Sunk Cost:</span>
               <span class="text-rose-400 font-bold">${fmt(sunkStage1)}</span>
             </div>
             <div class="flex justify-between items-center bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
@@ -1581,8 +1670,8 @@ function recalculate() {
       : `Self-Represented + ${state.ai}% AI: AI drafts filings and organizes facts, though court fees and unverified citation risks remain at high α.`;
   } else if (lambda < 0.75) {
     narrative = alpha === 0
-      ? 'Unbundled Lawyer (Rule 115A): Lawyer handles key steps at lower cost than full representation.'
-      : `Hybrid Rule 115A + ${state.ai}% AI: AI prepares your timeline and draft motions; a lawyer reviews them for a predictable flat fee.`;
+      ? 'Unbundled Lawyer (Rule 115A): Lawyer handles discrete steps at lower cost than full representation.'
+      : `Hybrid Rule 115A + ${state.ai}% AI: AI organizes the modeled timeline and draft structure; a lawyer audits them for a predictable flat fee.`;
   } else {
     narrative = alpha === 0
       ? 'Traditional Full Lawyer: High hourly/retainer fee prices out small claims, but gives full legal representation.'
@@ -1678,12 +1767,12 @@ function recalculate() {
   // Update Game Tree Cards dynamically for Plaintiff vs Defense
   document.getElementById('caseContextBar').innerHTML = `
     <div><span class="text-sky-400 font-bold">${s.domain}:</span> ${s.context}</div>
-    <div class="ocr-font text-slate-400">Your Costs: <span class="text-slate-100">Fee ${fmt(filingFee)} + Time ${fmt(userTimeAndFrictionCost)} + Lawyer ${fmt(userAttorneyFeeCost)}</span></div>
+    <div class="ocr-font text-slate-400">Modeled Costs: <span class="text-slate-100">Fee ${fmt(filingFee)} + Time ${fmt(userTimeAndFrictionCost)} + Lawyer ${fmt(userAttorneyFeeCost)}</span></div>
   `;
 
   document.getElementById('node1Title').textContent = isDefense ? 'Defense Initial Posture' : 'Claimant Filing Choice';
   document.getElementById('node1Desc').textContent = isDefense
-    ? 'Evaluate Plaintiff’s filing threat and prepare your initial response.'
+    ? 'Evaluate Plaintiff’s filing threat and model the initial response.'
     : 'Compare expected return against upfront filing and prep cost.';
 
   const userExpectedNet = isDefense
@@ -1710,7 +1799,7 @@ function recalculate() {
   }
 
   document.getElementById('branch1ALabel').textContent = isDefense ? 'Path 1A · Claim Never Filed' : 'Path 1A · Walk Away';
-  document.getElementById('branch1APayoff').textContent = 'Your Net Outcome: $0';
+  document.getElementById('branch1APayoff').textContent = 'Modeled Net Outcome: $0';
   document.getElementById('branch1ADesc').textContent = isDefense
     ? 'Plaintiff’s legal costs exceed expected recovery, so no suit is brought.'
     : 'Legal & time costs exceed expected recovery ("Missing Middle" barrier).';
@@ -1750,15 +1839,15 @@ function recalculate() {
     document.getElementById('badgeAbandon').classList.remove('hidden');
     banner.innerHTML = isDefense
       ? `<strong class="text-emerald-400">★ OPTIMAL OUTCOME (FOR DEFENSE): NO CLAIM PURSUED.</strong> Plaintiff’s expected recovery (<span class="ocr-font">${fmt(pPlaintiffEff * V)}</span>) is lower than their filing and legal costs (<span class="ocr-font">${fmt(totalPlCost)}</span>), so the dispute never reaches court.`
-      : `<strong class="text-rose-400">★ CURRENT OUTCOME: CLAIM ABANDONED (Cost Barrier).</strong> Expected recovery (<span class="ocr-font">${fmt(pPlaintiffEff * V)}</span>) is exceeded by cash &amp; time costs (<span class="ocr-font">${fmt(totalPlCost)}</span>). Try increasing AI Assistance (<span class="math-symbol">α</span>) or selecting <strong>Hybrid 115A</strong> to make enforcing your right viable.`;
+      : `<strong class="text-rose-400">★ CURRENT OUTCOME: CLAIM ABANDONED (Cost Barrier).</strong> Expected recovery (<span class="ocr-font">${fmt(pPlaintiffEff * V)}</span>) is exceeded by cash &amp; time costs (<span class="ocr-font">${fmt(totalPlCost)}</span>). Adjust AI Assistance (<span class="math-symbol">α</span>) or select <strong>Hybrid 115A</strong> to test whether the claim crosses the entry threshold.`;
   } else if (equilibrium === 'settle') {
     elFileNode.classList.add('active-path');
     elSettle.classList.add('active-path');
     [elAbandon, elTrialNode, elWin, elLose].forEach(el => el.classList.add('inactive-path'));
     document.getElementById('badgeSettle').classList.remove('hidden');
     banner.innerHTML = isDefense
-      ? `<strong class="text-emerald-400">★ OPTIMAL PATH (DEFENSE): SETTLE EARLY AT ${fmt(settleAmount)}.</strong> Settling inside the bargaining zone (<span class="ocr-font">T<sub>P</sub> ${fmt(Tp)} &le; S* &le; T<sub>D</sub> ${fmt(Td)}</span>) caps your total outlay at <span class="ocr-font">${fmt(settleAmount + userCf)}</span> and avoids <span class="ocr-font">${fmt(userCt)}</span> in remaining trial fees.`
-      : `<strong class="text-emerald-400">★ OPTIMAL PATH (PLAINTIFF): FILE &amp; SETTLE AT ${fmt(settleAmount)}.</strong> Lower transaction costs (<span class="ocr-font">${fmt(totalPlCost)}</span>) give you a credible claim, producing a net gain of <span class="ocr-font">${fmt(settleAmount - userCf)}</span> without risking a full trial.`;
+      ? `<strong class="text-emerald-400">★ OPTIMAL PATH (DEFENSE): SETTLE EARLY AT ${fmt(settleAmount)}.</strong> Settling inside the bargaining zone (<span class="ocr-font">T<sub>P</sub> ${fmt(Tp)} &le; S* &le; T<sub>D</sub> ${fmt(Td)}</span>) caps total defense outlay at <span class="ocr-font">${fmt(settleAmount + userCf)}</span> and avoids <span class="ocr-font">${fmt(userCt)}</span> in remaining trial fees.`
+      : `<strong class="text-emerald-400">★ OPTIMAL PATH (PLAINTIFF): FILE &amp; SETTLE AT ${fmt(settleAmount)}.</strong> Lower transaction costs (<span class="ocr-font">${fmt(totalPlCost)}</span>) create a credible filing threat, producing an illustrative net gain of <span class="ocr-font">${fmt(settleAmount - userCf)}</span> without incurring trial costs.`;
   } else {
     elFileNode.classList.add('active-path');
     elTrialNode.classList.add('active-path');
@@ -1999,6 +2088,20 @@ document.getElementById('copyUrlBtn').addEventListener('click', () => {
   btn.textContent = '✓ Copied https://kaso.law/econ';
   setTimeout(() => { btn.textContent = '📋 Copy Site Link'; }, 2200);
 });
+
+// Research Sandbox Mode gate (stateless in-memory toggle)
+const explorerAck = document.getElementById('explorer-sandbox-ack');
+const explorerGate = document.getElementById('explorer-sandbox-gate');
+const explorerShell = document.getElementById('explorer-interactive-shell');
+if (explorerAck && explorerShell) {
+  const syncExplorerGate = () => {
+    const ok = !!explorerAck.checked;
+    explorerShell.classList.toggle('is-locked', !ok);
+    if (explorerGate) explorerGate.classList.toggle('is-acknowledged', ok);
+  };
+  explorerAck.addEventListener('change', syncExplorerGate);
+  syncExplorerGate();
+}
 
 // Boot
 initButtons();

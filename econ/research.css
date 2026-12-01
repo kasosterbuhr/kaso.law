@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KasO Law — Unified Law & Economics + Research Archive Stylesheet
+   kaso.law — Unified Law & Economics + Research Archive Stylesheet
    Typography: Source Serif 4, Source Sans 3, IBM Plex Mono
    Natural OpenType kerning & uncrushed academic proportions
    Supports both /research/index.html and /econ/{index,surface}.html
@@ -216,6 +216,108 @@ canvas:focus-visible {
   letter-spacing: -0.01em;
   line-height: 1.1;
   color: var(--ink);
+  text-transform: none;
+}
+
+.academic-prototype-banner {
+  background: #16181d;
+  color: #f8f5ee;
+  border-bottom: 2px solid #7c1d26;
+  font-family: var(--sans);
+  font-size: 0.77rem;
+  line-height: 1.42;
+}
+
+.academic-prototype-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.academic-prototype-banner strong {
+  color: #ffd57e;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.academic-prototype-banner code {
+  font-family: var(--mono);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 0.85em;
+  padding: 0.05rem 0.3rem;
+  text-transform: none;
+}
+
+.sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #fdf5e8;
+  color: #8a5311;
+  border: 1px solid #e2c598;
+}
+
+.sandbox-gate {
+  background: #fdf5e8;
+  border: 1px solid #dfc08e;
+  border-left: 4px solid #8a5311;
+  border-radius: 5px;
+  padding: 0.85rem 1.05rem;
+  margin: 0 0 1.35rem;
+  font-family: var(--sans);
+}
+
+.sandbox-gate label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.sandbox-gate input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sandbox-gate.is-acknowledged {
+  background: #eaf4f0;
+  border-color: #b7dccb;
+  border-left-color: #1b6548;
+}
+
+.sandbox-gated {
+  position: relative;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+.sandbox-gated.is-locked {
+  opacity: 0.54;
+  filter: grayscale(0.2);
+  pointer-events: none;
+  user-select: none;
 }
 
 .masthead .brand-sub {

@@ -1,26 +1,26 @@
 ---
 layout: default
-title: Empirical Law & Economics for Self-Represented Litigants
-description: Open-access empirical scholarship, archived primary case law, formal litigation models, and verification-first AI tools for pro se litigants.
+title: Interactive Companion & Economic Simulation Prototype
+description: Academic law-and-economics simulation sandbox and primary authority archive accompanying "Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation" (Washburn University School of Law, Fall 2026).
 ---
 
 <section style="padding-bottom: 24px; border-bottom: 2px solid var(--rule-strong);">
-  <span class="eyebrow">Open-Access Legal Scholarship · Primary Case Archive · Pro Se Infrastructure</span>
-  <h1>The Civil Courts Already Run on Self-Representation. The Question Is Whether Unrepresented Parties Enter Armed or Disarmed.</h1>
+  <span class="eyebrow">Washburn University School of Law · Fall 2026 Seminar Paper Companion</span>
+  <h1>Beyond Access to Justice: Modeling Capability and Decision Surfaces in Self-Represented Litigation</h1>
   <p class="lead-dek">
-    Across American state civil dockets, at least one party proceeds without a lawyer in <strong>76% of non-domestic cases</strong> <a class="cite-pill" href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. 2015 · PDF</a>, while low-income households receive inadequate or zero legal help for <strong>92% of substantial civil problems</strong> <a class="cite-pill" href="/research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC 2022 · PDF</a>. KasO Law studies the economics of that reality—and builds verification-first, source-grounded tools so ordinary litigants are not priced out of asserting their own legal rights.
+    Across American state civil dockets, at least one party proceeds without counsel in <strong>76% of non-domestic cases</strong> <a class="cite-pill" href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. 2015 · PDF</a>, while low-income households receive inadequate or no legal help for <strong>92% of substantial civil problems</strong> <a class="cite-pill" href="/research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC 2022 · PDF</a>. <code>kaso.law</code> is an academic research prototype and law-and-economics simulation sandbox illustrating how generative AI shifts task readiness, liquidity gates, bilateral contest weights, and Coasean settlement intervals when institutional adversaries adopt the same technology.
   </p>
   <div class="btn-row">
-    <a class="btn" href="/research/">Explore Research &amp; Case Archive (142 PDFs)</a>
+    <a class="btn" href="/econ/surface.html">Explore Capability &amp; Decision Surfaces</a>
     <a class="btn btn-outline" href="/econ/papers/beyond-access-to-justice.pdf">Read <em>Beyond Access to Justice</em> (PDF)</a>
-    <a class="btn btn-outline" href="/econ/play.html">Launch The Coase Engine</a>
-    <a class="btn btn-outline" href="/econ/surface.html">Open Decision Surface</a>
+    <a class="btn btn-outline" href="/econ/play.html">Open Coase Bargaining Sandbox</a>
+    <a class="btn btn-outline" href="/research/">Browse Primary Archive (142 PDFs)</a>
   </div>
 </section>
 
 <div class="policy-banner">
   <p>
-    <strong>Editorial &amp; Evidentiary Standard — “No PDF, No Cite”:</strong> Self-represented litigants are routinely sanctioned when generative AI invents authorities <a class="cite-pill" href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf">Lingle 2026 · PDF</a> <a class="cite-pill" href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. SO 26-01 · PDF</a>. We hold this website to the exact verification standard courts demand: every statistic, economic theorem, procedural rule, and judicial opinion cited anywhere on KasO Law links directly to a primary PDF archived in <a href="/research/"><code>/research/</code></a>.
+    <strong>Methodological Standard — “No PDF, No Cite”:</strong> Courts enforce non-delegable human verification duties when generative AI fabricates legal authorities <a class="cite-pill" href="/research/cases/pro-se-ai-filings/lingle_v._subaru_of_wichita.pdf">Lingle 2026 · PDF</a> <a class="cite-pill" href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. SO 26-01 · PDF</a>. Every empirical statistic, formal economic theorem, procedural rule, and judicial opinion cited anywhere on <code>kaso.law</code> links directly to an archived primary PDF in <a href="/research/"><code>/research/</code></a>.
   </p>
 </div>
 
@@ -31,8 +31,8 @@ description: Open-access empirical scholarship, archived primary case law, forma
     <span class="stat-source"><a href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">NCSC Landscape Study (2015) · PDF</a></span>
   </div>
   <div class="stat-cell">
-    <span class="stat-num">+36% to +50%</span>
-    <span class="stat-label">Post-ChatGPT surge in non-prisoner federal <em>pro se</em> civil filings—with zero gain in plaintiff win rates</span>
+    <span class="stat-num">+36% to +52%</span>
+    <span class="stat-label">Post-ChatGPT surge in non-prisoner federal <em>pro se</em> civil filings—without observed win-rate gains</span>
     <span class="stat-source"><a href="/research/scholarship/2605.29493v1.pdf">Cohen-Sasson (2026) · PDF</a> · <a href="/research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy (2026) · PDF</a></span>
   </div>
   <div class="stat-cell">
@@ -42,37 +42,40 @@ description: Open-access empirical scholarship, archived primary case law, forma
   </div>
   <div class="stat-cell">
     <span class="stat-num">58%–82%+</span>
-    <span class="stat-label">Raw LLM legal hallucination rate on verifiable court queries (17%–33% even in commercial RAG)</span>
+    <span class="stat-label">Raw LLM legal hallucination rate on verifiable court queries (17%–33% in commercial legal RAG)</span>
     <span class="stat-source"><a href="/research/scholarship/Hallucinations_JLA.pdf">Dahl et al. (2024) · PDF</a> · <a href="/research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. (2025) · PDF</a></span>
   </div>
 </section>
 
-## Why the *Pro Se* Agenda Is Structural, Not Remedial
+## Theoretical Framework: Capability Surfaces, Liquidity Gates &amp; Bilateral Adoption
 
-Traditional "access to justice" discourse treats self-representation as a temporary charity shortfall to be solved by marginally more legal aid or volunteer clinics. Law and economics proves otherwise. Corporate demand bids up the unified market for licensed legal labor until hourly rates exceed the entire expected value of household disputes over wages, security deposits, debt collection, consumer warranties, and municipal misconduct <a class="cite-pill" href="/research/scholarship/ARTICLE_%20THE%20PRICE%20OF%20LAW_%20HOW%20THE%20MARKET%20FOR%20LAWYERS%20DISTORTS%20THE%20JUSTICE%20SYSTEM_98%20Mich.%20L.%20Rev.%209.Pdf">Hadfield 2000 · PDF</a>. When transaction and representation costs exceed claim stakes, statutory rights become unenforceable on paper <a class="cite-pill" href="/research/scholarship/Coase%20(1960).pdf">Coase 1960 · PDF</a> <a class="cite-pill" href="/research/scholarship/w0741.pdf">Shavell 1981 · PDF</a>, allowing institutional "repeat players" to extract lopsided settlements or procedural defaults from unrepresented "one-shotters" <a class="cite-pill" href="/research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974 · PDF</a> <a class="cite-pill" href="/research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell 1985 · PDF</a>.
+Traditional access-to-justice scholarship often evaluates self-representation against an idealized baseline of universal bilateral counsel. Law-and-economics literature demonstrates why that equilibrium never existed for household claims: commercial demand bids up the unified market for licensed legal labor until retainers exceed the expected value of modest civil disputes <a class="cite-pill" href="/research/scholarship/ARTICLE_%20THE%20PRICE%20OF%20LAW_%20HOW%20THE%20MARKET%20FOR%20LAWYERS%20DISTORTS%20THE%20JUSTICE%20SYSTEM_98%20Mich.%20L.%20Rev.%209.Pdf">Hadfield 2000 · PDF</a>. When transaction and representation costs exceed claim stakes, legal entitlements go unenforced <a class="cite-pill" href="/research/scholarship/Coase%20(1960).pdf">Coase 1960 · PDF</a> <a class="cite-pill" href="/research/scholarship/w0741.pdf">Shavell 1982 · PDF</a>, while institutional repeat players amortize expertise across hundreds of dockets <a class="cite-pill" href="/research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter 1974 · PDF</a> <a class="cite-pill" href="/research/scholarship/5_Inter_Rev_Law_Econ_3.pdf">Rosenberg &amp; Shavell 1985 · PDF</a>.
 
-Generative AI lowers the cost of producing fluent legal prose, which explains why federal dockets have experienced a historic wave of new *pro se* filings <a class="cite-pill" href="/research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy 2026 · PDF</a>. Yet unguided chat interfaces fail *pro se* litigants at the exact points where cases are won or lost: **verified primary authority**, **jurisdictional procedure**, **evidentiary admissibility**, and **bilateral strategic bargaining** <a class="cite-pill" href="/econ/papers/beyond-access-to-justice.pdf">Osterbuhr 2026 · PDF</a>. Closing that gap requires pairing rigorous empirical law-and-economics models with source-anchored, locally controlled legal workflows.
+Generative AI lowers the private cost of producing legal text, helping explain the sharp post-2022 rise in federal *pro se* entry <a class="cite-pill" href="/research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy 2026 · PDF</a>. Yet lowering drafting friction is not equivalent to equalizing litigation outcomes: citation reliability, procedural thresholds, continuation traps, and bilateral opponent adoption govern whether relative readiness narrows or widens <a class="cite-pill" href="/econ/papers/beyond-access-to-justice.pdf">Osterbuhr 2026 · PDF</a>.
 
-## Primary Research, Formal Models &amp; *Pro Se* Workbench
+## Research Simulations, Primary Archive &amp; Academic Modules
 
 <div class="scholarly-grid">
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">1 · Primary Authority Archive</span>
-      <h3><a href="/research/">Topic-Indexed Research Repository</a></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="card-kicker">1 · Formal Model Showcase</span>
+        <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+      </div>
+      <h3><a href="/econ/surface.html">Capability, Decision &amp; Settlement Surfaces</a></h3>
       <p>
-        Navigate 142 archived PDFs organized into eight topical directories: official court &amp; household datasets, empirical scholarship, court rules and standing orders, <em>pro se</em> AI hallucination rulings, attorney Rule 11 sanctions, AI discovery/privacy orders, limited-scope/ghostwriting precedent, and liberal-construction standards.
+        Interactive client-side calculators for the paper's formal equations: the Capability Surface <code>C(H, A) = αH + [β + γH](2A − A²)</code>, the feasible Route Map across liquid cash <code>B</code> and usable AI <code>A</code>, and the Priest–Klein Settlement Range <code>K_P + K_D − (q_P − q_D)J</code>.
       </p>
     </div>
-    <div><a class="btn btn-sm" href="/research/">Browse Archive by Topic →</a></div>
+    <div><a class="btn btn-sm" href="/econ/surface.html">Open Model Calculators →</a></div>
   </article>
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">2 · Anchor Scholarship</span>
-      <h3><a href="/econ/">Law &amp; Economics of AI Litigation</a></h3>
+      <span class="card-kicker">2 · Anchor Seminar Paper</span>
+      <h3><a href="/econ/">Beyond Access to Justice (Fall 2026)</a></h3>
       <p>
-        Read <em>Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation</em> alongside its formal mathematical companion deriving bilateral cost shocks, contest-success weights, and Nash settlement shifts.
+        Read the full Washburn Law seminar paper alongside <em>The Equations in Plain English</em>, deriving skill complementarity (<code>γ</code>), threshold crossings, bilateral contest functions, and sequential sunk-cost continuation traps.
       </p>
     </div>
     <div><a class="btn btn-sm btn-outline" href="/econ/">Read Papers &amp; Overview →</a></div>
@@ -80,53 +83,56 @@ Generative AI lowers the cost of producing fluent legal prose, which explains wh
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">3 · Interactive Simulation</span>
-      <h3><a href="/econ/play.html">The Coase Engine (100 Civil Disputes)</a></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="card-kicker">3 · Preset Scenario Sandbox</span>
+        <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+      </div>
+      <h3><a href="/econ/play.html">Coase Bargaining &amp; Retainer Sandbox</a></h3>
       <p>
-        Step into 100 realistic household civil disputes across 11 legal domains under real liquidity constraints, opportunity costs, and repeat-player defense tactics—then audit the exact expected-value counterfactuals in the Decision-Tree Explorer.
+        Explore 100 preset, fictional dispute models calibrated to Federal Reserve SHED liquidity distributions, NCSC representation tables, and DOJ BJS trial baselines, coupled to an extensive-form subgame tree.
       </p>
     </div>
-    <div><a class="btn btn-sm btn-outline" href="/econ/play.html">Launch Coase Engine →</a></div>
+    <div><a class="btn btn-sm btn-outline" href="/econ/play.html">Open Fictional Sandbox →</a></div>
   </article>
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">4 · Quantitative Workbench</span>
-      <h3><a href="/econ/surface.html">Litigation Decision Surface</a></h3>
+      <span class="card-kicker">4 · Primary Authority Corpus</span>
+      <h3><a href="/research/">Topic-Indexed Research Repository</a></h3>
       <p>
-        Manipulate stakes, merit, hourly opportunity cost, representation mode, and AI verification multipliers in real time across four coupled economic figures and a two-stage Rosenberg–Shavell escalation game.
+        Inspect 142 archived primary PDFs across eight topical directories: federal and household statistical tables, empirical scholarship, court rules and standing orders, <em>pro se</em> AI rulings, counsel Rule 11 sanctions, protective orders, and limited-scope precedent.
       </p>
     </div>
-    <div><a class="btn btn-sm btn-outline" href="/econ/surface.html">Open Decision Surface →</a></div>
+    <div><a class="btn btn-sm btn-outline" href="/research/">Browse Archive by Topic →</a></div>
   </article>
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">5 · Verification-First Briefing</span>
-      <h3><a href="/brief">Source-Grounded FIRAC Lab</a></h3>
+      <span class="card-kicker">5 · Institutional Case Studies</span>
+      <h3><a href="/tech-stack">Procedural Rules &amp; Traceability Analysis</a></h3>
       <p>
-        Upload an actual court opinion PDF—including any opinion from our <a href="/research/">Research Archive</a>—to build a structured FIRAC brief anchored to the text on the page rather than open-ended model memory, using your own local browser API key.
+        Uniform static explainers comparing citation-verification rules (<a href="/research/rules-and-orders/USCS%20Fed%20Rules%20Civ%20Proc%20R%2011_%20Part%201%20of%204.Pdf">Fed. R. Civ. P. 11(b)</a>, <a href="/research/rules-and-orders/K.S.A.%20_%2060-211.Pdf">K.S.A. § 60-211(b)(2)</a>, <a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. SO 26-01</a>, <a href="/research/rules-and-orders/2027PublicRulesMemo.pdf">10th Cir. R. 46.5</a>) and limited-scope regimes (<a href="/research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Kan. Sup. Ct. R. 115A</a> vs. <a href="/research/rules-and-orders/D.%20Kan.%20R.%2083.5.8.Pdf">D. Kan. R. 83.5.8</a>).
       </p>
     </div>
-    <div><a class="btn btn-sm btn-outline" href="/brief">Open FIRAC Lab →</a></div>
+    <div><a class="btn btn-sm btn-outline" href="/tech-stack">Read Institutional Analysis →</a></div>
   </article>
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">6 · Reasoning &amp; Seminar Modules</span>
-      <h3><a href="/prompts">Protocols</a> &amp; <a href="/classroom">Open Curriculum</a></h3>
+      <span class="card-kicker">6 · Law-School Doctrinal Study</span>
+      <h3><a href="/brief">Opinion FIRAC Lab</a> &amp; <a href="/classroom">Seminar Syllabus</a></h3>
       <p>
-        Structured legal reasoning protocols engineered to keep LLMs inside the verifiable frontier <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a>, paired with open seminar reading packets on Kansas, Tenth Circuit, and federal <em>pro se</em> practice.
+        Agnostic law-school case-briefing utility for summarizing published judicial opinions, paired with source-anchored classroom study prompts <a class="cite-pill" href="/research/scholarship/SSRN-id4573321.pdf">Dell'Acqua et al. 2023 · PDF</a> and open seminar reading packets.
       </p>
     </div>
     <div class="btn-row" style="margin-top:0">
-      <a class="btn btn-sm btn-outline" href="/prompts">Protocols →</a>
-      <a class="btn btn-sm btn-outline" href="/classroom">Curriculum →</a>
+      <a class="btn btn-sm btn-outline" href="/brief">Opinion FIRAC Lab →</a>
+      <a class="btn btn-sm btn-outline" href="/classroom">Syllabus →</a>
     </div>
   </article>
 </div>
 
-## Browse the Case Law Archive Directly by Doctrinal Topic
+## Browse the Primary Authority Archive by Doctrinal Topic
 
 <div class="academic-table-wrap">
   <table class="academic-table">
@@ -150,10 +156,10 @@ Generative AI lowers the cost of producing fluent legal prose, which explains wh
       </tr>
       <tr>
         <td><a href="/research/?topic=rules-and-orders"><code>/research/rules-and-orders/</code></a></td>
-        <td>FRCP Rules 11 &amp; 55, 2027 10th Cir. Rules, D. Kan. Standing Order 26-01, K.S.A. § 60-211, Kan. Sup. Ct. R. 115A</td>
+        <td>FRCP Rules 11 &amp; 55, 10th Cir. R. 46.5, D. Kan. Standing Order 26-01, K.S.A. § 60-211, Kan. Sup. Ct. R. 115A, D. Kan. R. 83.5.8</td>
         <td>
           <a href="/research/rules-and-orders/Standing%20Order%2026-01%20Use%20of%20AI.pdf">D. Kan. SO 26-01</a> ·
-          <a href="/research/rules-and-orders/2027PublicRulesMemo.pdf">10th Cir. 2027 Memo</a> ·
+          <a href="/research/rules-and-orders/2027PublicRulesMemo.pdf">10th Cir. R. 46.5 Memo</a> ·
           <a href="/research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Kan. R. 115A</a> ·
           <a href="/research/rules-and-orders/D.%20Kan.%20R.%2083.5.8.Pdf">D. Kan. R. 83.5.8</a>
         </td>
@@ -187,7 +193,7 @@ Generative AI lowers the cost of producing fluent legal prose, which explains wh
       </tr>
       <tr>
         <td><a href="/research/?topic=ghostwriting-unbundled-and-upl"><code>/research/cases/ghostwriting-unbundled-and-upl/</code></a></td>
-        <td>Attorney ghostwriting disclosures, limited-scope appearances, nonprofit legal software (Upsolve), and UPL</td>
+        <td>Attorney ghostwriting disclosures, limited-scope appearances, nonprofit legal software, and UPL doctrine</td>
         <td>
           <a href="/research/cases/ghostwriting-unbundled-and-upl/Johnson%20v.%20Board%20of%20County%20Comm%27rs.pdf"><em>Johnson</em> (10th Cir.)</a> ·
           <a href="/research/cases/ghostwriting-unbundled-and-upl/Wesley%20v.%20Don%20Stein%20Buick%2C%20Inc.pdf"><em>Wesley</em> (D. Kan.)</a> ·

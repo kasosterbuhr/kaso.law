@@ -1,14 +1,15 @@
 export const VERSION = '1';
 export const DEFAULTS = Object.freeze({
   a: 0.5, b: 900, h: 0.4, ao: 0, ho: 0.7, t: 0.45, j: 4000, q: 0.5,
-  gamma: 0.2, role: 'claim', mode: 'paper', r: 1, verify: 0, reliability: 0.7,
+  alpha: 0.55, beta: 0.25, gamma: 0.2, role: 'claim', mode: 'paper', r: 1, verify: 0, reliability: 0.7,
   exposure: 2000, limited: 1250, full: 2000, sj: 4000, qp: 0.5, qd: 0.5, kp: 800, kd: 600,
   sp: 0, sd: 0, court: 300, error: 150, benefit: 0, cases: 15, fixed: 3000,
   tactic: 5, escalation: 2, bias: 0, shortfall: 0, risk: 0
 });
 export const RANGES = {
   a: [0, 1, .01], b: [0, 10000, 1], h: [0, 1, .01], ao: [0, 1, .01], ho: [0, 1, .01],
-  t: [0, 1, .01], j: [0, 100000, 1], q: [0, 1, .005], gamma: [-.2, .2, .01], r: [0, 4, .01],
+  t: [0, 1, .01], j: [0, 100000, 1], q: [0, 1, .005],
+  alpha: [0, 1, .01], beta: [0, 1, .01], gamma: [-.2, .2, .01], r: [0, 4, .01],
   verify: [0, 1, .01], reliability: [0, 1, .01], exposure: [0, 100000, 1], limited: [0, 10000, 1],
   full: [0, 25000, 1], sj: [0, 100000, 1], qp: [0, 1, .005], qd: [0, 1, .005], kp: [0, 10000, 1], kd: [0, 10000, 1],
   sp: [0, 10000, 1], sd: [0, 10000, 1], court: [0, 10000, 1], error: [0, 10000, 1], benefit: [0, 30000, 1],
@@ -17,9 +18,9 @@ export const RANGES = {
 };
 export const ROUTES = {
   outside: {label: 'No filing', short: 'NF', color: '#e6e8ee', ink: '#35435a'},
-  diy: {label: 'Do it yourself', short: 'DIY', color: '#acd4f5', ink: '#153c60'},
-  ai: {label: 'AI-assisted self-representation', short: 'AI', color: '#77dcca', ink: '#06433c'},
-  limited: {label: 'Limited legal review', short: 'LR', color: '#f7d780', ink: '#533b08'},
+  diy: {label: 'Unaided DIY', short: 'DIY', color: '#acd4f5', ink: '#153c60'},
+  ai: {label: 'AI-assisted route', short: 'AI', color: '#77dcca', ink: '#06433c'},
+  limited: {label: 'Limited-scope review', short: 'LR', color: '#f7d780', ink: '#533b08'},
   full: {label: 'Full representation', short: 'FR', color: '#c8b6ed', ink: '#452d72'},
   tie: {label: 'Tied routes', short: '=', color: '#353f51', ink: '#fff'}
 };
@@ -40,22 +41,23 @@ export function sanitize(input) {
   return s;
 }
 
-export function readiness(h, a, gamma = .2, penalty = 0) {
-  return range(.55 * h + (.25 + gamma * h) * g(a) - penalty * Math.max(0, a - h) ** 2, 0, 1);
+export function readiness(h, a, gamma = .2, penalty = 0, alpha = .55, beta = .25) {
+  return range(alpha * h + (beta + gamma * h) * g(a) - penalty * Math.max(0, a - h) ** 2, 0, 1);
 }
 
-export function peak(h, gamma, penalty) {
-  const lift = .25 + gamma * h;
-  return penalty === 0 ? 1 : (lift + penalty * h) / (lift + penalty);
+export function peak(h, gamma = .2, penalty = 0, beta = .25) {
+  const lift = beta + gamma * h;
+  if (lift <= 0 && penalty === 0) return 0;
+  return penalty === 0 ? 1 : range((lift + penalty * h) / (lift + penalty), 0, 1);
 }
 
-export function firstThreshold(h, threshold, gamma, penalty) {
-  if (readiness(h, 0, gamma, penalty) + EPS >= threshold) return 0;
-  let lo = 0, hi = peak(h, gamma, penalty);
-  if (readiness(h, hi, gamma, penalty) + EPS < threshold) return null;
+export function firstThreshold(h, threshold, gamma = .2, penalty = 0, alpha = .55, beta = .25) {
+  if (readiness(h, 0, gamma, penalty, alpha, beta) + EPS >= threshold) return 0;
+  let lo = 0, hi = peak(h, gamma, penalty, beta);
+  if (readiness(h, hi, gamma, penalty, alpha, beta) + EPS < threshold) return null;
   for (let i = 0; i < 45; i++) {
     const a = (lo + hi) / 2;
-    if (readiness(h, a, gamma, penalty) >= threshold) hi = a;
+    if (readiness(h, a, gamma, penalty, alpha, beta) >= threshold) hi = a;
     else lo = a;
   }
   return hi;
@@ -74,8 +76,10 @@ export function contestWeight(q, own, other, mode, r) {
 }
 
 export function evaluate(s) {
+  const alpha = s.alpha ?? .55;
+  const beta = s.beta ?? .25;
   const penalty = s.verify * (1 - s.reliability);
-  const ready = (h, a) => readiness(h, a, s.gamma, penalty);
+  const ready = (h, a) => readiness(h, a, s.gamma, penalty, alpha, beta);
   const own = ready(s.h, s.a);
   const other = ready(s.ho, s.ao);
   const outside = s.role === 'defend' ? -s.exposure : 0;
