@@ -19,6 +19,7 @@
   <script src="./leaving-game.js"></script>
   <noscript><style>.noscript-game{display:block!important}</style></noscript>
   <link rel="stylesheet" href="./research.css">
+  <script src="../assets/js/compliance-ui.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,13 +27,19 @@
 <header class="masthead">
   <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
     <div class="academic-prototype-banner-inner">
-      <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
-      <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+      <div class="academic-prototype-banner-copy">
+        <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+        <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+      </div>
+      <button type="button" class="prototype-banner-dismiss" data-banner-minimize aria-label="Minimize academic prototype notice into top menu">Minimize ×</button>
     </div>
   </div>
   <div class="masthead-utility">
     <div class="masthead-utility-inner">
-      <span class="masthead-utility-tag">Washburn University School of Law · Fall 2026 Research Companion</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="prototype-menu-pill" data-banner-expand hidden title="Show full academic research prototype and non-representation notice">Academic Prototype · Non-Attorney ▾</button>
+        <span class="masthead-utility-tag">Washburn University School of Law · Fall 2026 Research Companion</span>
+      </div>
       <div class="masthead-utility-links">
         <a href="/research/"><strong>No PDF, No Cite</strong> Archive (142 PDFs)</a>
         <span>·</span>

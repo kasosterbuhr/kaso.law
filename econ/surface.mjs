@@ -18,11 +18,15 @@ const sandboxAck = byId('surface-sandbox-ack');
 const sandboxGate = byId('surface-sandbox-gate');
 const sandboxShell = byId('surface-interactive-shell');
 if (sandboxAck && sandboxShell) {
-  sandboxAck.addEventListener('change', () => {
-    sandboxShell.classList.toggle('is-locked', !sandboxAck.checked);
-    if (sandboxGate) sandboxGate.classList.toggle('is-acknowledged', sandboxAck.checked);
+  const syncSurfaceGate = () => {
+    const ok = window.kasoCompliance ? window.kasoCompliance.isSandboxAcknowledged() || sandboxAck.checked : sandboxAck.checked;
+    sandboxAck.checked = ok;
+    sandboxShell.classList.toggle('is-locked', !ok);
+    if (sandboxGate) sandboxGate.classList.toggle('is-acknowledged', ok);
     schedule();
-  });
+  };
+  sandboxAck.addEventListener('change', syncSurfaceGate);
+  syncSurfaceGate();
 }
 
 const preset = {

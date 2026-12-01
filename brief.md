@@ -408,6 +408,10 @@ description: Agnostic law-school judicial opinion briefing anchored to published
       <input type="checkbox" id="brief-sandbox-ack">
       <span>I understand this is an academic law-and-economics simulation and law-school opinion-briefing demonstration built by a law student—not legal advice or a tool for real court filings, and I will only supply published judicial opinions.</span>
     </label>
+    <div class="sandbox-gate-ack-bar">
+      <span>✓ Academic Study &amp; Sandbox Notice Acknowledged — Published Judicial Opinions Only (Not Legal Advice)</span>
+      <button type="button" data-sandbox-reset>Review Notice</button>
+    </div>
   </div>
 
   <div id="brief-interactive-shell" class="sandbox-gated is-locked" style="display:grid;gap:20px">
@@ -500,12 +504,18 @@ description: Agnostic law-school judicial opinion briefing anchored to published
     const briefSandboxGate = document.getElementById("brief-sandbox-gate");
     const briefInteractiveShell = document.getElementById("brief-interactive-shell");
     if (briefSandboxAck && briefInteractiveShell) {
-      briefSandboxAck.addEventListener("change", function () {
-        briefInteractiveShell.classList.toggle("is-locked", !briefSandboxAck.checked);
+      const syncBriefGate = function () {
+        const ok = window.kasoCompliance
+          ? window.kasoCompliance.isSandboxAcknowledged() || briefSandboxAck.checked
+          : briefSandboxAck.checked;
+        briefSandboxAck.checked = ok;
+        briefInteractiveShell.classList.toggle("is-locked", !ok);
         if (briefSandboxGate) {
-          briefSandboxGate.classList.toggle("is-acknowledged", briefSandboxAck.checked);
+          briefSandboxGate.classList.toggle("is-acknowledged", ok);
         }
-      });
+      };
+      briefSandboxAck.addEventListener("change", syncBriefGate);
+      syncBriefGate();
     }
 
     const cookies = window.kasoCookies;

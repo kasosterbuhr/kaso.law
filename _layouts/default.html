@@ -16,20 +16,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script src="{{ '/assets/js/compliance-ui.js' | relative_url }}"></script>
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 
   <header class="academic-masthead">
     <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
       <div class="masthead-inner academic-prototype-banner-inner">
-        <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
-        <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+        <div class="academic-prototype-banner-copy">
+          <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+          <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+        </div>
+        <button type="button" class="prototype-banner-dismiss" data-banner-minimize aria-label="Minimize academic prototype notice into top menu">Minimize ×</button>
       </div>
     </div>
 
     <div class="masthead-utility">
       <div class="masthead-inner utility-row">
-        <span class="utility-tag">Companion Sandbox · <em>Beyond Access to Justice</em> (Fall 2026)</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="prototype-menu-pill" data-banner-expand hidden title="Show full academic research prototype and non-representation notice">Academic Prototype · Non-Attorney ▾</button>
+          <span class="utility-tag">Companion Sandbox · <em>Beyond Access to Justice</em> (Fall 2026)</span>
+        </div>
         <div class="utility-links">
           <a href="{{ '/research/' | relative_url }}"><strong>No PDF, No Cite</strong> Archive</a>
           <span class="utility-sep" aria-hidden="true">·</span>

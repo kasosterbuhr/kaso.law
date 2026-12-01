@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<script src="../assets/js/compliance-ui.js"></script>
 <style>
   :root {
     --bg-main: #0b1120;
@@ -168,9 +169,20 @@
     line-height: 1.42;
     padding: 0.42rem 0.9rem;
   }
+  html.banner-minimized .academic-prototype-banner {
+    display: none !important;
+  }
   .academic-prototype-banner-inner {
     max-width: 1600px;
     margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .academic-prototype-banner-copy {
+    flex: 1 1 auto;
+    min-width: 0;
   }
   .academic-prototype-banner code {
     font-family: 'IBM Plex Mono', monospace;
@@ -179,6 +191,45 @@
     background: rgba(180, 83, 9, 0.12);
     padding: 0.05rem 0.28rem;
     border-radius: 3px;
+  }
+  .prototype-banner-dismiss {
+    appearance: none;
+    flex-shrink: 0;
+    background: rgba(180, 83, 9, 0.14);
+    color: #78350f;
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    border-radius: 4px;
+    padding: 2px 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .prototype-banner-dismiss:hover {
+    background: rgba(180, 83, 9, 0.24);
+  }
+  .prototype-menu-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    appearance: none;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .prototype-menu-pill:hover {
+    background: rgba(245, 158, 11, 0.26);
+  }
+  html.banner-minimized .prototype-menu-pill {
+    display: inline-flex !important;
   }
   .sim-badge {
     display: inline-flex;
@@ -200,14 +251,50 @@
     border-radius: 0.75rem;
     padding: 0.65rem 0.9rem;
   }
-  .sandbox-gate.is-acknowledged {
+  .sandbox-gate.is-acknowledged,
+  html.sandbox-acknowledged .sandbox-gate {
     border-color: rgba(16, 185, 129, 0.5);
     background: rgba(6, 78, 59, 0.22);
+    padding: 0.4rem 0.8rem;
+  }
+  .sandbox-gate-ack-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: #6ee7b7;
+    font-weight: 600;
+  }
+  .sandbox-gate-ack-bar button {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 4px;
+    color: #6ee7b7;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    padding: 2px 7px;
+    cursor: pointer;
+  }
+  .sandbox-gate.is-acknowledged label,
+  html.sandbox-acknowledged .sandbox-gate label {
+    display: none !important;
+  }
+  .sandbox-gate.is-acknowledged .sandbox-gate-ack-bar,
+  html.sandbox-acknowledged .sandbox-gate .sandbox-gate-ack-bar {
+    display: flex;
   }
   .sandbox-gated.is-locked {
     opacity: 0.45;
     pointer-events: none;
     user-select: none;
+  }
+  html.sandbox-acknowledged .sandbox-gated.is-locked {
+    opacity: 1;
+    pointer-events: auto;
+    user-select: auto;
   }
 </style>
 </head>
@@ -217,14 +304,18 @@
   <header class="bg-slate-950/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50">
     <div class="academic-prototype-banner" role="region" aria-label="Academic research prototype and non-representation notice">
       <div class="academic-prototype-banner-inner">
-        <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
-        <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+        <div class="academic-prototype-banner-copy">
+          <strong>ACADEMIC RESEARCH PROTOTYPE — NOT A LAW FIRM OR LEGAL SERVICE.</strong>
+          <span><code>kaso.law</code> is a student law-and-economics research sandbox developed at Washburn University School of Law by Kas Osterbuhr (J.D. Candidate, not admitted to practice law). Nothing on this site is legal advice, document preparation, or a substitute for a licensed attorney.</span>
+        </div>
+        <button type="button" class="prototype-banner-dismiss" data-banner-minimize aria-label="Minimize academic prototype notice into top menu">Minimize ×</button>
       </div>
     </div>
     <div class="border-b border-slate-800/80 bg-slate-950">
       <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-1 flex items-center justify-between gap-3 text-[11.5px] font-semibold text-slate-300 overflow-x-auto whitespace-nowrap">
         <div class="flex items-center gap-2.5">
           <a href="/" class="text-white font-bold hover:text-sky-300" style="text-transform:none">kaso.law</a>
+          <button type="button" class="prototype-menu-pill" data-banner-expand hidden title="Show full academic research prototype and non-representation notice">Academic Prototype · Non-Attorney ▾</button>
           <span class="text-slate-600">·</span>
           <a href="/research/" class="hover:text-sky-300">Research (142 PDFs)</a>
           <a href="/econ/" class="hover:text-sky-300">Law &amp; Econ</a>
