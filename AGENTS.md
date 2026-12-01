@@ -12,7 +12,7 @@ This file establishes mandatory architectural, ethical, and branding rules for a
    - Write the human author's name normally as **Kas Osterbuhr**.
 2. **Non-Attorney / Law Student Attribution:**
    - The creator of `kaso.law` is **Kas Osterbuhr, J.D. Candidate at Washburn University School of Law (not admitted to practice law)**.
-   - Because `.law` is a restricted top-level domain commonly associated with licensed practitioners, **every route and standalone HTML page** must display the persistent top **Academic Research Prototype Banner** stating that `kaso.law` is NOT a law firm, lawyer, or legal service, and that nothing on the site is legal advice, document preparation, or a substitute for a licensed attorney.
+   - Because `.law` is a restricted top-level domain commonly associated with licensed practitioners, **every route and standalone HTML page** must include the top **Academic Research Prototype Banner** stating that `kaso.law` is NOT a law firm, lawyer, or legal service, and that nothing on the site is legal advice, document preparation, or a substitute for a licensed attorney. Visitors may dismiss the full banner manually (`Minimize ×`) or allow it to auto-minimize after 30 seconds into a persistent top-menu pill (`Academic Prototype · Non-Attorney ▾`) controlled by [`assets/js/compliance-ui.js`](./assets/js/compliance-ui.js) (`kaso_banner_minimized`).
    - Never misidentify the author's institution (always attribute to **Washburn University School of Law**, accompanying the Fall 2026 seminar paper *"Beyond Access to Justice: Artificial Intelligence and the Evolving Economics of Pro Se Litigation"*).
 
 ---
@@ -33,12 +33,12 @@ Courts hold that disclaimers alone **do not cure** the Unauthorized Practice of 
 ## 3. Permitted Surfaces & Required Safeguards
 
 ### A. Law-and-Economics Simulations (`/econ/`)
-- All calculators and interactive trees (`/econ/surface.html`, `/econ/play.html`, `/econ/explorer.html`) must remain **100% stateless and client-side** in browser memory (zero cookies, zero `localStorage`, zero network transmission of simulation inputs).
+- All calculators and interactive trees (`/econ/surface.html`, `/econ/play.html`, `/econ/explorer.html`) must remain **100% client-side** in browser memory for all simulation calculations (zero network transmission and zero storage of simulation inputs or dispute details; only non-personal boolean UI flags `kaso_banner_minimized` and `kaso_sandbox_ack` may be stored locally via [`assets/js/compliance-ui.js`](./assets/js/compliance-ui.js) so a visitor only needs to acknowledge the notice once across routes).
 - Inputs must be restricted to **locked fictional scenarios**, numeric sliders, dropdowns, and preset parameter toggles grounded in the formal models from *Beyond Access to Justice*:
   - Capability Surface: `C(H, A) = αH + [β + γH](2A − A²)` (explicitly labeled *"Illustrative normalized index — not a win probability or case evaluation"*).
   - Decision Surface Explorer across liquid budget `B` and usable AI `A`.
   - Settlement Range Simulator: `Range = K_P + K_D − (q_P − q_D)J`.
-- Every interactive demo must remain gated behind an inline **Research Sandbox Mode** acknowledgment checkbox and display hardcoded `SIMULATION / FICTIONAL DATA ONLY` badges.
+- Every interactive demo must remain gated behind the shared **Research Sandbox Mode** acknowledgment (`kaso_sandbox_ack`) and display hardcoded `SIMULATION / FICTIONAL DATA ONLY` badges.
 
 ### B. Static Educational Explainers & Public Archive (`/`, `/about`, `/why`, `/tech-stack`, `/research/`)
 - Procedural and doctrinal discussions (e.g., `Fed. R. Civ. P. 11(b)`, `K.S.A. § 60-211(b)(2)`, `D. Kan. Standing Order No. 26-01`, `10th Cir. R. 46.5`, `Kan. Sup. Ct. R. 115A` vs. `D. Kan. R. 83.5.8`) must present **identical, static educational analysis** to all visitors.

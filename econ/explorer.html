@@ -369,6 +369,10 @@
         <input type="checkbox" id="explorer-sandbox-ack" class="mt-0.5 h-4 w-4 accent-amber-500 shrink-0">
         <span>I understand this is an academic law-and-economics simulation built by a law student for research demonstration—not legal advice or a tool for real court filings.</span>
       </label>
+      <div class="sandbox-gate-ack-bar">
+        <span>✓ Research Sandbox Mode Acknowledged — Academic Simulation Only (Not Legal Advice)</span>
+        <button type="button" data-sandbox-reset>Review Notice</button>
+      </div>
     </div>
 
     <div id="explorer-interactive-shell" class="sandbox-gated is-locked space-y-3.5">
@@ -2180,13 +2184,14 @@ document.getElementById('copyUrlBtn').addEventListener('click', () => {
   setTimeout(() => { btn.textContent = '📋 Copy Site Link'; }, 2200);
 });
 
-// Research Sandbox Mode gate (stateless in-memory toggle)
+// Research Sandbox Mode gate (shared one-time acknowledgment across pages)
 const explorerAck = document.getElementById('explorer-sandbox-ack');
 const explorerGate = document.getElementById('explorer-sandbox-gate');
 const explorerShell = document.getElementById('explorer-interactive-shell');
 if (explorerAck && explorerShell) {
   const syncExplorerGate = () => {
-    const ok = !!explorerAck.checked;
+    const ok = window.kasoCompliance ? window.kasoCompliance.isSandboxAcknowledged() || !!explorerAck.checked : !!explorerAck.checked;
+    explorerAck.checked = ok;
     explorerShell.classList.toggle('is-locked', !ok);
     if (explorerGate) explorerGate.classList.toggle('is-acknowledged', ok);
   };
