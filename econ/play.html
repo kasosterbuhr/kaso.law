@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1726">
-<meta name="description" content="The Coase Engine: 100 civil and regulatory disputes, five sequential litigation decisions under liquidity constraints, Monte Carlo resolution, and interactive counterfactual analysis.">
-<title>The Coase Engine — Interactive Bargaining &amp; Pro Se Litigation Lab | KasO Law</title>
+<meta name="description" content="The Coase Engine: 100 civil and regulatory disputes, household liquidity retainer lockouts (Fed SHED), DIY Manual vs. DIY + AI pro se choices, and documented empirical court outcome rolls.">
+<title>The Coase Engine — Pro Se Reality, AI Verification &amp; Empirical Dice Lab | KasO Law</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
   --line:#2d4059;
   --line-strong:#46607f;
   --red:#f28b94;
+  --red-bg:rgba(122,33,46,.34);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -40,12 +41,12 @@ body{
   font-kerning:normal;
   font-feature-settings:"kern" 1,"liga" 1;
   letter-spacing:0;
-  line-height:1.5;
+  line-height:1.48;
   min-height:100vh;
 }
 button,select,input{font:inherit;letter-spacing:0}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a{color:var(--mint);text-underline-offset:.18em}
 a:hover{color:#9ef0de}
 h1,h2,h3,h4{
@@ -57,7 +58,7 @@ h1,h2,h3,h4{
   margin:0;
 }
 
-/* Unified Academic Masthead */
+/* Compact Sticky Masthead */
 .site-masthead{
   background:rgba(11,18,30,.96);
   border-bottom:1px solid var(--line);
@@ -69,44 +70,43 @@ h1,h2,h3,h4{
 .site-masthead-inner{
   max-width:1320px;
   margin:0 auto;
-  padding:9px 22px;
+  padding:7px 18px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:10px 20px;
+  gap:8px 16px;
 }
 .site-brand{
   display:flex;
   align-items:baseline;
-  gap:10px;
+  gap:9px;
   text-decoration:none;
   color:var(--white);
 }
 .site-brand-name{
   font-family:var(--serif);
   font-weight:700;
-  font-size:1.25rem;
-  letter-spacing:-.01em;
+  font-size:1.18rem;
   color:var(--white);
 }
 .site-brand-sub{
-  font-size:.76rem;
+  font-size:.74rem;
   color:var(--muted);
   font-weight:500;
 }
 .site-nav{
   display:flex;
   flex-wrap:wrap;
-  gap:3px;
+  gap:2px;
   align-items:center;
 }
 .site-nav a{
   text-decoration:none;
   color:var(--sub);
-  font-size:.84rem;
+  font-size:.82rem;
   font-weight:600;
-  padding:5px 9px;
+  padding:4px 8px;
   border-radius:4px;
   border-bottom:2px solid transparent;
 }
@@ -117,39 +117,40 @@ h1,h2,h3,h4{
   border-bottom-color:var(--mint);
 }
 
-.wrap{max-width:1320px;margin:0 auto;padding:16px 22px 44px}
+.wrap{max-width:1320px;margin:0 auto;padding:12px 18px 36px}
 .subbar{
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:10px;
-  padding-bottom:11px;
-  margin-bottom:15px;
+  gap:8px;
+  padding-bottom:9px;
+  margin-bottom:12px;
   border-bottom:1px solid rgba(70,96,127,.45);
 }
 .subbar-title{
   display:flex;
   align-items:center;
-  gap:10px;
-  font-size:.82rem;
+  gap:8px;
+  font-size:.8rem;
   color:var(--sub);
+  flex-wrap:wrap;
 }
 .subbar-title strong{
   font-family:var(--mono);
-  font-size:.75rem;
+  font-size:.73rem;
   letter-spacing:.06em;
   text-transform:uppercase;
   color:var(--mint);
 }
-.globalnav{display:flex;gap:6px;flex-wrap:wrap}
+.globalnav{display:flex;gap:5px;flex-wrap:wrap}
 .navlink{
-  padding:6px 12px;
+  padding:5px 10px;
   background:var(--well);
   color:var(--sub);
   border:1px solid var(--line);
   border-radius:5px;
-  font-size:.81rem;
+  font-size:.79rem;
   font-weight:600;
   transition:border-color .14s,background .14s,color .14s;
 }
@@ -158,105 +159,104 @@ h1,h2,h3,h4{
 
 .eyebrow{
   font-family:var(--mono);
-  letter-spacing:.08em;
+  letter-spacing:.07em;
   color:var(--mint);
-  font-size:.71rem;
+  font-size:.69rem;
   text-transform:uppercase;
   font-weight:600;
 }
-.little{color:var(--sub);font-size:.78rem}
+.little{color:var(--sub);font-size:.76rem}
 .muted{color:var(--sub)}
-.smallnote{font-size:.78rem;color:var(--sub);line-height:1.48}
+.smallnote{font-size:.77rem;color:var(--sub);line-height:1.45}
 .hidden{display:none!important}
 .good{color:var(--mint)}
 .bad{color:var(--red)}
 .gold{color:var(--gold)}
 
 .panel{
-  background:rgba(22,36,58,.94);
+  background:rgba(22,36,58,.95);
   border:1px solid var(--line);
   border-radius:8px;
-  padding:18px 20px;
+  padding:15px 18px;
 }
 .bigbutton{
   background:var(--mint);
   color:#07222c;
   border:1px solid var(--mint);
   border-radius:6px;
-  padding:11px 18px;
+  padding:10px 16px;
   font-weight:700;
-  font-size:.95rem;
-  min-height:44px;
+  font-size:.93rem;
+  min-height:42px;
   width:100%;
   transition:background .14s,transform .1s;
 }
 .bigbutton:hover{background:#82e8d2;transform:translateY(-1px)}
 .outline{
-  background:rgba(16,28,46,.7);
+  background:rgba(16,28,46,.75);
   color:var(--white);
   border:1px solid var(--line-strong);
   border-radius:6px;
-  padding:9px 14px;
-  min-height:40px;
-  font-size:.85rem;
+  padding:8px 13px;
+  min-height:38px;
+  font-size:.83rem;
   font-weight:600;
   transition:border-color .14s,background .14s;
 }
 .outline:hover{border-color:var(--mint);background:rgba(90,216,190,.09)}
 
 /* ==========================================================================
-   LANDING VIEW: Tightened 2-Column Desktop Cockpit + Scenario Browser
+   LANDING VIEW: Tight 2-Column Cockpit + Empirical Dice Transparency
    ========================================================================== */
 .landing-grid{
   display:grid;
-  grid-template-columns:minmax(0,1.42fr) minmax(320px,.88fr);
-  gap:20px;
+  grid-template-columns:minmax(0,1.38fr) minmax(310px,.92fr);
+  gap:16px;
   align-items:start;
 }
 .landing-main{
-  background:rgba(22,36,58,.95);
+  background:rgba(22,36,58,.96);
   border:1px solid var(--line);
   border-top:3px solid var(--mint);
   border-radius:8px;
-  padding:20px 22px;
+  padding:16px 18px;
 }
 .landing-main h1{
-  font-size:clamp(1.95rem,3vw,2.6rem);
+  font-size:clamp(1.75rem,2.7vw,2.35rem);
   line-height:1.12;
   font-weight:600;
-  margin:5px 0 8px;
+  margin:4px 0 7px;
 }
 .landing-sub{
-  font-size:1rem;
+  font-size:.95rem;
   color:#d7e2ef;
-  line-height:1.5;
-  margin:0 0 14px;
+  line-height:1.46;
+  margin:0 0 12px;
   max-width:68ch;
 }
 .landing-cta-row{
   display:grid;
   grid-template-columns:1.15fr 1fr;
-  gap:10px;
-  margin-bottom:16px;
+  gap:8px;
+  margin-bottom:13px;
 }
-
 .browser-box{
   background:var(--well);
   border:1px solid var(--line);
   border-radius:6px;
-  padding:13px 15px;
+  padding:11px 13px;
 }
 .browser-head{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
-  margin-bottom:8px;
+  margin-bottom:7px;
 }
 .browser-head h2{
   font-family:var(--sans);
-  font-size:.84rem;
+  font-size:.81rem;
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.05em;
@@ -265,12 +265,12 @@ h1,h2,h3,h4{
 .cat-pills{
   display:flex;
   flex-wrap:wrap;
-  gap:5px;
-  margin-bottom:9px;
+  gap:4px;
+  margin-bottom:8px;
 }
 .cat-pill{
-  padding:3px 8px;
-  font-size:.74rem;
+  padding:2px 7px;
+  font-size:.72rem;
   font-weight:600;
   border-radius:4px;
   border:1px solid var(--line);
@@ -286,8 +286,8 @@ h1,h2,h3,h4{
 .picker-row{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
-  gap:8px;
-  margin-bottom:9px;
+  gap:7px;
+  margin-bottom:8px;
 }
 .case-select{
   width:100%;
@@ -295,14 +295,14 @@ h1,h2,h3,h4{
   color:var(--white);
   border:1px solid var(--line-strong);
   border-radius:5px;
-  padding:7px 10px;
-  font-size:.87rem;
+  padding:6px 9px;
+  font-size:.85rem;
 }
 .preview-card{
   background:rgba(22,36,58,.9);
   border:1px solid var(--line);
   border-radius:5px;
-  padding:11px 13px;
+  padding:10px 12px;
 }
 .preview-top{
   display:flex;
@@ -310,23 +310,23 @@ h1,h2,h3,h4{
   align-items:baseline;
   gap:8px;
   flex-wrap:wrap;
-  margin-bottom:4px;
+  margin-bottom:3px;
 }
 .preview-top strong{
   font-family:var(--serif);
-  font-size:1.05rem;
+  font-size:1.02rem;
   color:var(--white);
 }
 .preview-top span{
   font-family:var(--mono);
-  font-size:.72rem;
+  font-size:.71rem;
   color:var(--gold);
 }
 .preview-desc{
-  font-size:.85rem;
+  font-size:.83rem;
   color:var(--sub);
-  margin:0 0 9px;
-  line-height:1.42;
+  margin:0 0 8px;
+  line-height:1.4;
 }
 .preview-metrics{
   display:grid;
@@ -337,68 +337,70 @@ h1,h2,h3,h4{
   background:var(--well);
   border:1px solid rgba(70,96,127,.45);
   border-radius:4px;
-  padding:5px 8px;
+  padding:5px 7px;
 }
-.p-stat small{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.p-stat strong{font-family:var(--mono);font-size:.84rem;color:var(--white)}
+.p-stat small{display:block;font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.p-stat strong{font-family:var(--mono);font-size:.82rem;color:var(--white)}
 
-.landing-side{display:grid;gap:14px}
+.landing-side{display:grid;gap:12px}
 .stages-card,.qr-compact-card{
-  background:rgba(22,36,58,.95);
+  background:rgba(22,36,58,.96);
   border:1px solid var(--line);
   border-radius:8px;
-  padding:16px 18px;
+  padding:14px 16px;
 }
-.stages-card h2,.qr-compact-card h2{font-size:1.12rem;margin:4px 0 8px}
-.stage-list{list-style:none;padding:0;margin:8px 0 11px;display:grid;gap:6px}
+.stages-card h2{font-size:1.08rem;margin:3px 0 7px}
+.stage-list{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:7px}
 .stage-list li{
   display:grid;
   grid-template-columns:22px 1fr;
   gap:8px;
-  font-size:.83rem;
+  font-size:.82rem;
   color:#d4e0ed;
   line-height:1.38;
 }
-.stage-list li span.idx{font-family:var(--mono);font-size:.73rem;color:var(--mint);font-weight:600}
+.stage-list li span.idx{font-family:var(--mono);font-size:.73rem;color:var(--mint);font-weight:700}
 .cite-strip{
   border-top:1px solid var(--line);
-  padding-top:9px;
-  font-size:.76rem;
+  padding-top:8px;
+  font-size:.75rem;
   color:var(--sub);
   line-height:1.48;
 }
-.qr-row{display:grid;grid-template-columns:104px 1fr;gap:13px;align-items:center}
-.homeQR{background:#fff;border-radius:6px;padding:6px;width:104px;height:104px}
+.qr-row{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+.homeQR{background:#fff;border-radius:6px;padding:5px;width:92px;height:92px}
 .homeQR svg{display:block;width:100%;height:auto}
-.homeURL{font-family:var(--mono);font-size:.81rem;font-weight:600;color:var(--mint);margin:3px 0;word-break:break-all}
+.homeURL{font-family:var(--mono);font-size:.79rem;font-weight:600;color:var(--mint);margin:2px 0;word-break:break-all}
 
 /* ==========================================================================
-   GAME VIEW: 2-Column Live Litigation Cockpit on Desktop
+   GAME VIEW: 3-Decision Live Litigation Cockpit
    ========================================================================== */
 .game-cockpit{
   display:grid;
-  grid-template-columns:410px minmax(0,1fr);
-  gap:22px;
+  grid-template-columns:385px minmax(0,1fr);
+  gap:16px;
   align-items:start;
 }
-.dossier-col{position:sticky;top:62px;display:grid;gap:12px}
+.dossier-col{position:sticky;top:54px;display:grid;gap:10px}
 .scene{
-  padding:16px 18px;
+  padding:14px 16px;
   border-radius:8px;
   background:var(--panel);
   border:1px solid var(--line-strong);
 }
 .scene-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.scenename{font-family:var(--serif);font-size:1.3rem;font-weight:600;margin:5px 0 6px;line-height:1.22}
-.scene p{color:#d7e3f0;font-size:.9rem;line-height:1.46;margin:0 0 10px}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
-.fact{padding:8px 10px;background:var(--well);border:1px solid rgba(70,96,127,.5);border-radius:5px}
-.fact small{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
-.fact strong{display:block;font-family:var(--mono);font-size:.96rem;margin-top:1px;color:var(--white)}
+.scenename{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:4px 0 5px;line-height:1.2}
+.scene p{color:#d7e3f0;font-size:.86rem;line-height:1.42;margin:0 0 8px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.fact{padding:7px 9px;background:var(--well);border:1px solid rgba(70,96,127,.5);border-radius:5px}
+.fact small{display:block;color:var(--muted);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em}
+.fact strong{display:block;font-family:var(--mono);font-size:.92rem;margin-top:1px;color:var(--white)}
+.fact.cash-short{border-color:rgba(242,139,148,.65);background:rgba(122,33,46,.22)}
+.fact.cash-short strong{color:var(--red)}
 
 .telemetry-card{
-  padding:13px 15px;
-  background:rgba(16,28,46,.92);
+  padding:11px 13px;
+  background:rgba(16,28,46,.94);
   border:1px solid var(--line);
   border-radius:8px;
 }
@@ -407,77 +409,91 @@ h1,h2,h3,h4{
   justify-content:space-between;
   align-items:center;
   font-family:var(--mono);
-  font-size:.71rem;
+  font-size:.69rem;
   text-transform:uppercase;
   letter-spacing:.06em;
   color:var(--muted);
-  margin-bottom:8px;
+  margin-bottom:7px;
 }
-.step-trail{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.step-trail{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
 .trail-btn{
-  padding:5px 4px;
+  padding:5px 6px;
   border-radius:4px;
   border:1px solid var(--line);
   background:var(--panel);
   color:var(--muted);
   font-size:.7rem;
-  text-align:center;
-  line-height:1.2;
+  text-align:left;
+  line-height:1.22;
 }
-.trail-btn strong{display:block;font-family:var(--mono);font-size:.71rem;color:var(--white)}
-.trail-btn span{display:block;font-size:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail-btn strong{display:block;font-family:var(--mono);font-size:.69rem;color:var(--white)}
+.trail-btn span{display:block;font-size:.67rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trail-btn.done{border-color:#3f7f77;background:rgba(90,216,190,.1);color:var(--mint)}
 .trail-btn.current{border-color:var(--gold);background:rgba(243,198,119,.14);color:var(--gold)}
 .trail-btn:disabled{cursor:default;opacity:.55}
 
-.tele-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.tele-item{background:var(--panel);border:1px solid rgba(70,96,127,.4);border-radius:4px;padding:6px 8px}
-.tele-item small{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase}
-.tele-item strong{font-family:var(--mono);font-size:.84rem;color:var(--white)}
-.meter-row{margin-top:8px}
-.meter-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-bottom:3px}
+.tele-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tele-item{background:var(--panel);border:1px solid rgba(70,96,127,.4);border-radius:4px;padding:5px 8px}
+.tele-item small{display:block;font-size:.64rem;color:var(--muted);text-transform:uppercase}
+.tele-item strong{font-family:var(--mono);font-size:.82rem;color:var(--white)}
+.meter-row{margin-top:7px}
+.meter-label{display:flex;justify-content:space-between;font-size:.71rem;color:var(--sub);margin-bottom:3px}
 .meter-track{height:6px;background:#22344d;border-radius:99px;overflow:hidden}
 .meter-fill{height:100%;background:var(--mint);transition:width .2s}
 .meter-fill.over{background:var(--red)}
 
 .decision-col{
-  background:rgba(22,36,58,.95);
+  background:rgba(22,36,58,.96);
   border:1px solid var(--line);
   border-radius:8px;
-  padding:18px 22px;
+  padding:15px 18px;
 }
 .meta{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
-  margin-bottom:7px;
+  gap:10px;
+  margin-bottom:6px;
   color:var(--sub);
   font-family:var(--mono);
-  font-size:.76rem;
+  font-size:.75rem;
 }
-.progress{height:6px;background:#243750;border-radius:99px;overflow:hidden;margin-bottom:13px}
+.progress{height:5px;background:#243750;border-radius:99px;overflow:hidden;margin-bottom:11px}
 .bar{height:100%;width:0;background:var(--mint);transition:width .22s}
-.prompt{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.6rem);font-weight:600;line-height:1.2;margin:8px 0 12px}
-.choiceReality{
-  border:1px solid #8c6a43;
-  background:linear-gradient(110deg,#33292d,#212f41);
+.prompt{font-family:var(--serif);font-size:clamp(1.22rem,2vw,1.5rem);font-weight:600;line-height:1.2;margin:6px 0 10px}
+
+.lockoutBanner{
   border-radius:6px;
   padding:10px 13px;
-  margin-bottom:12px;
+  margin-bottom:11px;
+  border:1px solid rgba(242,139,148,.65);
+  background:linear-gradient(110deg,rgba(116,28,42,.48),rgba(26,39,58,.92));
 }
-.constraintCompact{
+.lockoutBanner.affordable{
+  border-color:rgba(243,198,119,.55);
+  background:linear-gradient(110deg,rgba(78,59,28,.42),rgba(22,36,58,.92));
+}
+.lockoutHead{
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:baseline;
   flex-wrap:wrap;
   gap:6px;
-  font-size:.78rem;
+  font-family:var(--mono);
+  font-size:.74rem;
   font-weight:700;
   letter-spacing:.04em;
+  color:var(--red);
 }
-.constraintCompact strong{font-family:var(--mono);color:var(--gold);font-size:1.02rem}
-.choices{display:grid;gap:9px}
+.lockoutBanner.affordable .lockoutHead{color:var(--gold)}
+.lockoutBody{
+  font-size:.82rem;
+  color:#e7eff8;
+  margin-top:4px;
+  line-height:1.42;
+}
+
+.choices{display:grid;gap:8px}
 .choice{
   display:block;
   width:100%;
@@ -486,159 +502,210 @@ h1,h2,h3,h4{
   color:var(--white);
   border:1px solid var(--line-strong);
   border-radius:6px;
-  padding:13px 16px;
+  padding:11px 14px;
   transition:background .12s,border-color .12s,transform .1s;
 }
-.choice:hover{border-color:var(--mint);background:#233956;transform:translateY(-1px)}
-.choice strong{display:block;font-size:.99rem;font-weight:700;color:var(--white)}
-.choice small{display:block;font-size:.84rem;color:#cbd8e6;margin-top:3px;line-height:1.38}
+.choice:hover:not(:disabled){border-color:var(--mint);background:#233956;transform:translateY(-1px)}
+.choice strong{display:block;font-size:.96rem;font-weight:700;color:var(--white)}
+.choice small{display:block;font-size:.82rem;color:#cbd8e6;margin-top:3px;line-height:1.38}
+
+.choice.lockedChoice{
+  background:rgba(20,29,44,.75);
+  border:1px dashed rgba(242,139,148,.55);
+  border-left:4px solid var(--red);
+  opacity:.82;
+  cursor:not-allowed;
+}
+.choice.lockedChoice strong{color:#d2dce8;text-decoration:line-through;text-decoration-color:rgba(242,139,148,.8)}
 
 .strategyChoice{border-left:4px solid #718498}
 .strategyChoice.attorneyRoute{border-left-color:var(--gold)}
-.strategyChoice.guidedRoute{border-left-color:var(--mint)}
-.strategyChoice.soloRoute{border-left-color:#93b4ff}
-.strategyChoice .strategyTop{display:flex;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:3px}
-.strategyChoice .strategyTag{font-family:var(--mono);font-size:.71rem;color:#aec6d8;letter-spacing:.08em;font-weight:600}
-.strategyChoice .strategyPrice{font-family:var(--mono);font-size:1.04rem;font-weight:600;color:var(--gold);white-space:nowrap}
-.strategyChoice .strategyConsequence{font-size:.78rem;color:#a8cde0;margin-top:5px;font-weight:600}
-
-.caseBudgetLead{
-  padding:10px 13px;
-  background:var(--well);
-  border:1px solid #4d7386;
-  border-radius:6px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
+.strategyChoice.diyManualRoute{border-left-color:#8cb4ff}
+.strategyChoice.diyAiRoute{border-left-color:var(--mint)}
+.strategyTop{display:flex;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:2px;flex-wrap:wrap}
+.strategyTag{font-family:var(--mono);font-size:.7rem;color:#aec6d8;letter-spacing:.06em;font-weight:600}
+.strategyPrice{font-family:var(--mono);font-size:.98rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.lockedBadge{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:.68rem;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:4px;
+  background:rgba(242,139,148,.18);
+  border:1px solid rgba(242,139,148,.55);
+  color:var(--red);
+  letter-spacing:.04em;
 }
-.caseBudgetHeadline{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;font-weight:600;color:var(--mint)}
-.caseBudgetMeta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.82rem;color:#c7d9e8}
-.caseBudgetMeta strong{font-family:var(--mono);font-size:.95rem;color:var(--gold)}
+.strategyConsequence{font-size:.77rem;color:#a8cde0;margin-top:5px;font-weight:600}
+.lockedChoice .strategyConsequence{color:var(--red)}
 
-.investmentChoice{border-left:4px solid #536c82}
-.investmentChoice.investment0{border-left-color:#94b4cf}
-.investmentChoice.investment1{border-left-color:var(--mint)}
-.investmentChoice.investment2{border-left-color:var(--gold)}
-.investmentTop{display:flex;gap:12px;justify-content:space-between;align-items:baseline;margin-bottom:3px}
-.investmentKicker{font-family:var(--mono);color:#b9cada;font-size:.71rem;font-weight:600;letter-spacing:.06em}
-.investmentPrice{font-family:var(--mono);font-size:1.18rem;line-height:1;font-weight:600;color:var(--gold);white-space:nowrap}
-.investmentBottom{font-family:var(--mono);font-size:.74rem;color:var(--mint);font-weight:600;margin-top:6px}
-.investmentShortfall{color:#ffada6}
-.caseworkTruth{color:var(--sub);line-height:1.42;font-size:.79rem;margin:3px 2px 0}
-.caseworkTruth strong{color:var(--white)}
-
-.footnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.footnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
 .warn{
-  padding:10px 13px;
+  padding:9px 12px;
   border-left:3px solid var(--gold);
   background:rgba(43,49,65,.9);
-  font-size:.8rem;
-  line-height:1.45;
+  font-size:.78rem;
+  line-height:1.42;
   border-radius:0 6px 6px 0;
-  margin-top:12px;
+  margin-top:10px;
   color:#e8eef6;
 }
 
 /* ==========================================================================
-   ROLL & REPORT VIEWS: 2-Column Verdict + Live Counterfactual Sandbox
+   EMPIRICAL ROLL & REPORT VIEWS + PROBABILITY BAND BAR
    ========================================================================== */
-.roll-shell{max-width:620px;margin:16px auto}
-.dicezone{text-align:center;padding:26px 22px}
-.dicezone h2{font-size:1.75rem;margin:6px 0 8px}
-.die{font-size:76px;line-height:1.1;display:block;margin:12px auto;filter:drop-shadow(0 8px 12px #0006)}
+.roll-shell{max-width:680px;margin:10px auto}
+.dicezone{text-align:center;padding:20px 18px}
+.dicezone h2{font-size:1.55rem;margin:5px 0 6px}
+.die{font-size:64px;line-height:1.05;display:block;margin:8px auto;filter:drop-shadow(0 8px 12px #0006)}
 .rolling{animation:spin .14s infinite linear}
 @keyframes spin{0%{transform:rotate(-12deg) scale(.95)}50%{transform:rotate(12deg) scale(1.08)}100%{transform:rotate(-12deg) scale(.95)}}
 
-.report-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}
-.resulthead{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:13px}
-.resultstatus{font-family:var(--serif);font-size:clamp(1.55rem,2.7vw,2.1rem);font-weight:700;line-height:1.15;margin:4px 0 6px}
-.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
-.metric{padding:11px 13px;background:var(--well);border:1px solid var(--line);border-radius:6px}
-.metric .num{font-family:var(--mono);font-weight:600;font-size:1.36rem;font-variant-numeric:tabular-nums;margin:3px 0 0}
-.metric small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.band-box{
+  background:var(--well);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:11px 13px;
+  margin:12px 0;
+  text-align:left;
+}
+.band-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:.75rem;
+  color:var(--sub);
+  margin-bottom:6px;
+}
+.band-head strong{color:var(--white);font-family:var(--mono);font-size:.74rem}
+.band-bar-wrap{position:relative;padding:6px 0 4px}
+.band-bar{
+  display:flex;
+  height:18px;
+  border-radius:5px;
+  overflow:hidden;
+  background:#1c2d44;
+  border:1px solid rgba(255,255,255,.12);
+}
+.band-seg{height:100%;transition:width .2s}
+.roll-needle{
+  position:absolute;
+  top:1px;
+  bottom:0;
+  width:3px;
+  background:#fff;
+  box-shadow:0 0 0 2px #0e1726,0 0 8px var(--gold);
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.band-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  margin-top:7px;
+  font-size:.72rem;
+  color:var(--sub);
+}
+.band-legend span{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono)}
+.band-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
 
-.cost-comp{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin:12px 0}
-.cost-comp-head{display:flex;justify-content:space-between;font-size:.76rem;color:var(--sub);margin-bottom:6px}
-.cost-stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#1c2d44;gap:1px}
+.report-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:16px;align-items:start}
+.resulthead{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:11px}
+.resultstatus{font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.95rem);font-weight:700;line-height:1.15;margin:3px 0 5px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.metric{padding:9px 11px;background:var(--well);border:1px solid var(--line);border-radius:6px}
+.metric .num{font-family:var(--mono);font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums;margin:2px 0 0}
+.metric small{color:var(--muted);font-size:.69rem;text-transform:uppercase;letter-spacing:.04em}
+
+.cost-comp{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0}
+.cost-comp-head{display:flex;justify-content:space-between;font-size:.75rem;color:var(--sub);margin-bottom:5px}
+.cost-stack{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#1c2d44;gap:1px}
 .cost-seg{height:100%}
-.cost-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:7px;font-size:.73rem;color:var(--sub)}
+.cost-legend{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:6px;font-size:.72rem;color:var(--sub)}
 .cost-legend span{display:inline-flex;align-items:center;gap:5px}
 .cost-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
 
-.callout{padding:12px 14px;border-radius:6px;background:rgba(28,58,74,.75);border:1px solid #447483;font-size:.87rem;line-height:1.5;margin:12px 0}
-.compare{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
-.compare th,.compare td{border-bottom:1px solid var(--line);text-align:right;padding:8px 6px;font-variant-numeric:tabular-nums}
+.callout{padding:10px 13px;border-radius:6px;background:rgba(28,58,74,.75);border:1px solid #447483;font-size:.84rem;line-height:1.46;margin:10px 0}
+.compare{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:5px}
+.compare th,.compare td{border-bottom:1px solid var(--line);text-align:right;padding:7px 5px;font-variant-numeric:tabular-nums}
 .compare th:first-child,.compare td:first-child{text-align:left}
-.compare th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
-.compare td:last-child,.compare td:nth-child(2),.compare td:nth-child(3){font-family:var(--mono);font-size:.82rem}
+.compare th{color:var(--muted);font-size:.69rem;text-transform:uppercase;letter-spacing:.05em}
+.compare td:last-child,.compare td:nth-child(2),.compare td:nth-child(3){font-family:var(--mono);font-size:.8rem}
 
-.whatif-box{background:var(--well);border:1px solid var(--line-strong);border-radius:6px;padding:13px 15px;margin:14px 0}
-.whatif-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.whatif-head h4{font-family:var(--sans);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mint)}
-.whatif-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.whatif-field label{display:block;font-size:.69rem;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
-.whatif-field select{width:100%;background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:4px;padding:5px 7px;font-size:.8rem}
-.whatif-readout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px;border-top:1px solid var(--line)}
-.whatif-stat small{display:block;font-size:.65rem;color:var(--muted);text-transform:uppercase}
-.whatif-stat strong{font-family:var(--mono);font-size:.86rem}
+.whatif-box{background:var(--well);border:1px solid var(--line-strong);border-radius:6px;padding:11px 13px;margin:12px 0}
+.whatif-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+.whatif-head h4{font-family:var(--sans);font-size:.79rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mint)}
+.whatif-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+.whatif-field label{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.whatif-field select{width:100%;background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:4px;padding:5px 6px;font-size:.78rem}
+.whatif-readout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:7px;border-top:1px solid var(--line)}
+.whatif-stat small{display:block;font-size:.63rem;color:var(--muted);text-transform:uppercase}
+.whatif-stat strong{font-family:var(--mono);font-size:.84rem}
 
-.launchcard{background:linear-gradient(140deg,#163247,#14253b);border:1px solid #528f87;padding:15px 17px;border-radius:8px;margin:14px 0 0}
-.launchcard h3{color:#c9fcee;font-size:1.1rem;margin:3px 0 6px}
-.launchcard p{font-size:.84rem;line-height:1.48;color:#d2e3ec;margin:0 0 10px}
+.launchcard{background:linear-gradient(140deg,#163247,#14253b);border:1px solid #528f87;padding:13px 15px;border-radius:8px;margin:12px 0 0}
+.launchcard h3{color:#c9fcee;font-size:1.05rem;margin:2px 0 5px}
+.launchcard p{font-size:.82rem;line-height:1.45;color:#d2e3ec;margin:0 0 9px}
 
-.detailbox{border:1px solid var(--line);border-radius:6px;margin:12px 0;color:var(--sub);font-size:.8rem;padding:9px 13px;background:var(--well)}
-.detailbox summary{font-weight:600;cursor:pointer;color:var(--white)}
-.notefoot{margin-top:9px;border-top:1px solid var(--line);padding-top:9px;color:var(--sub);font-size:.78rem;line-height:1.52}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1 1 130px}
+.detailbox{border:1px solid var(--line);border-radius:6px;margin:10px 0;color:var(--sub);font-size:.79rem;padding:8px 12px;background:var(--well)}
+.detailbox summary{font-weight:600;cursor:pointer;color:var(--white);font-size:.82rem}
+.notefoot{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;color:var(--sub);font-size:.77rem;line-height:1.5}
+.notefoot ul{margin:6px 0;padding-left:18px;display:grid;gap:5px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{flex:1 1 120px}
 
-.presenterQR{max-width:350px;width:100%;padding:14px;margin:16px auto 8px;border-radius:12px;background:#fff;box-shadow:0 14px 40px #0007}
+.presenterQR{max-width:320px;width:100%;padding:12px;margin:14px auto 8px;border-radius:10px;background:#fff;box-shadow:0 14px 40px #0007}
 .presenterQR svg{width:100%;height:auto;display:block}
-.presenterURL{font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.3rem);font-weight:600;color:var(--mint);margin:10px 0 4px}
+.presenterURL{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.25rem);font-weight:600;color:var(--mint);margin:8px 0 4px}
 
 .explorewrap{max-width:1320px;margin:0 auto}
-.explorerBanner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.explorerBadge{border:1px solid #528f87;background:#153345;border-radius:6px;padding:10px 14px;font-size:.83rem;color:#d6f7ef;line-height:1.45}
+.explorerBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.explorerBadge{border:1px solid #528f87;background:#153345;border-radius:6px;padding:8px 12px;font-size:.8rem;color:#d6f7ef;line-height:1.42}
 .explorerControls{display:flex;gap:8px;flex-wrap:wrap}
 .frameShell{border-radius:8px;border:1px solid var(--line-strong);overflow:hidden;background:#0b1120}
-.explorerFrame{width:100%;height:1450px;border:0;display:block;background:#0b1120}
-.expProgress{display:flex;justify-content:center;align-items:center;gap:10px;padding:20px;color:#a5ccca}
-.helptext{font-size:.85rem;color:#a4b9c9;margin:4px 0 0}
+.explorerFrame{width:100%;height:1350px;border:0;display:block;background:#0b1120}
+.expProgress{display:flex;justify-content:center;align-items:center;gap:10px;padding:18px;color:#a5ccca}
+.helptext{font-size:.83rem;color:#a4b9c9;margin:3px 0 0}
 .footer{
-  margin-top:26px;
-  padding-top:14px;
+  margin-top:22px;
+  padding-top:12px;
   border-top:1px solid var(--line);
   color:#93a4b9;
-  font-size:.78rem;
-  line-height:1.55;
+  font-size:.76rem;
+  line-height:1.5;
   display:flex;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:8px 18px;
+  gap:6px 16px;
 }
 
 @media(max-width:960px){
   .landing-grid,.game-cockpit,.report-grid{grid-template-columns:1fr}
   .dossier-col{position:static}
   .preview-metrics,.whatif-readout{grid-template-columns:repeat(2,1fr)}
+  .whatif-controls{grid-template-columns:1fr}
 }
 @media(max-width:720px){
-  .site-masthead-inner{padding:8px 14px}
+  .site-masthead-inner{padding:6px 12px}
   .site-brand-sub{display:none}
-  .site-nav{gap:2px}
-  .site-nav a{font-size:.76rem;padding:4px 6px}
-  .wrap{padding:12px 14px 36px}
-  .landing-cta-row,.picker-row,.whatif-controls{grid-template-columns:1fr}
-  .qr-row{grid-template-columns:1fr;text-align:center}
-  .homeQR{margin:0 auto}
+  .site-nav{gap:2px;overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}
+  .site-nav a{font-size:.74rem;padding:4px 6px;white-space:nowrap}
+  .wrap{padding:10px 12px 28px}
+  .panel,.landing-main,.decision-col,.scene{padding:12px 13px}
+  .landing-cta-row,.picker-row{grid-template-columns:1fr}
+  .qr-row{grid-template-columns:76px 1fr;text-align:left}
+  .homeQR{width:76px;height:76px}
   body.inFlow .site-masthead{display:none}
-  body.inFlow .subbar{margin-bottom:8px;padding-bottom:6px}
-  body.inFlow .telemetry-card{display:none}
-  body.inFlow .scene.shortscene{padding:11px 13px}
-  body.inFlow .scene.shortscene #caseDesc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
-  body.inFlow .scene.shortscene #opponentFact,body.inFlow .scene.shortscene .dossier-footnote{display:none}
+  body.inFlow .subbar{margin-bottom:7px;padding-bottom:6px}
+  body.inFlow .subbar-title span{display:none}
+  body.inFlow .telemetry-card{padding:9px 10px}
+  body.inFlow .tele-grid,body.inFlow .meter-row{display:none}
+  body.inFlow .step-trail{margin-bottom:0}
+  body.inFlow .scene.shortscene{padding:10px 12px}
+  body.inFlow .scene.shortscene #caseDesc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:5px}
+  body.inFlow .scene.shortscene .dossier-footnote{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
 </style>
@@ -667,28 +734,28 @@ h1,h2,h3,h4{
 <main class="wrap">
   <div class="subbar">
     <div class="subbar-title">
-      <strong>Coase Engine · Model 4</strong>
-      <span>100 Disputes · Constrained Bargaining &amp; Self-Representation Simulator</span>
+      <strong>Coase Engine · Empirical Pro Se Edition</strong>
+      <span>100 Disputes · SHED Retainer Lockout · 3 Concrete Choices · Documented Court Dice Roll</span>
     </div>
     <nav class="globalnav" aria-label="Coase Engine views">
       <button id="navHome" class="navlink active" type="button">Scenario Cockpit</button>
       <button id="navPlay" class="navlink" type="button">Active Dispute</button>
-      <button id="navExplore" class="navlink" type="button">Multi-Stage Decision Tree ↗</button>
+      <button id="navExplore" class="navlink" type="button">Decision Tree ↗</button>
       <button id="navPresent" class="navlink" type="button">Classroom QR</button>
     </nav>
   </div>
 
-  <section id="presenter" class="hidden" style="max-width:760px;margin:10px auto;text-align:center">
+  <section id="presenter" class="hidden" style="max-width:720px;margin:8px auto;text-align:center">
     <div class="panel">
       <div class="eyebrow">LIVE SEMINAR &amp; CLASSROOM EXPERIMENT</div>
-      <h2 style="font-size:clamp(1.75rem,3.6vw,2.5rem);margin:8px 0">Scan, Litigate Five Choices, Roll.<br><span class="gold">Then Inspect the Bargaining Tree.</span></h2>
-      <p class="muted" style="max-width:56ch;margin:8px auto 14px">Each participant draws a civil or regulatory dispute, a randomized cash liquidity constraint, an opportunity cost of time, and an opposing party posture.</p>
+      <h2 style="font-size:clamp(1.65rem,3.4vw,2.35rem);margin:6px 0">Deal a Dispute, Face the Retainer Gate, Roll.<br><span class="gold">Then Inspect the Bargaining Tree.</span></h2>
+      <p class="muted" style="max-width:56ch;margin:6px auto 12px">Each student draws a household savings bracket from the Federal Reserve SHED survey, an opponent representation posture from NCSC court tables, and three concrete litigation decisions.</p>
       <div class="presenterQR" role="img" aria-label="QR code opening the Coase Engine scenario simulator on kaso.law/econ/">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" aria-label="QR code linking to the Coase Engine" role="img"><rect width="33" height="33" fill="white"/><path d="M2 2h7v1h-7zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM21 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h5v1h-5zM18 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM18 6h1v1h-1zM21 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h4v1h-4zM21 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h2v1h-2zM14 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM14 10h1v1h-1zM18 10h2v1h-2zM21 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM22 11h4v1h-4zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM13 12h1v1h-1zM16 12h3v1h-3zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h3v1h-3zM2 13h1v1h-1zM11 13h6v1h-6zM18 13h2v1h-2zM22 13h3v1h-3zM26 13h1v1h-1zM29 13h1v1h-1zM5 14h1v1h-1zM8 14h5v1h-5zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h4v1h-4zM27 14h1v1h-1zM29 14h2v1h-2zM3 15h2v1h-2zM7 15h1v1h-1zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM9 17h2v1h-2zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h2v1h-2zM6 18h3v1h-3zM11 18h1v1h-1zM13 18h2v1h-2zM18 18h2v1h-2zM22 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h5v1h-5zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h3v1h-3zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM7 20h2v1h-2zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h2v1h-2zM10 21h2v1h-2zM15 21h2v1h-2zM18 21h5v1h-5zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM6 22h4v1h-4zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h5v1h-5zM10 23h2v1h-2zM16 23h2v1h-2zM20 23h3v1h-3zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM11 24h3v1h-3zM15 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM12 25h2v1h-2zM17 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h3v1h-3zM18 26h3v1h-3zM22 26h5v1h-5zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM17 27h4v1h-4zM22 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h3v1h-3zM20 28h2v1h-2zM23 28h1v1h-1zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM18 29h5v1h-5zM26 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h4v1h-4zM17 30h2v1h-2zM20 30h1v1h-1zM22 30h2v1h-2zM29 30h2v1h-2z" fill="black"/></svg>
       </div>
       <div class="presenterURL">kaso.law/econ/?play=1</div>
-      <p class="smallnote">Zero tracking · Client-side execution · Runs in ~60 seconds on mobile or desktop</p>
-      <div class="actions" style="max-width:460px;margin:16px auto 0">
+      <p class="smallnote">Zero tracking · Client-side Web Crypto CSPRNG · Runs in ~45 seconds on mobile or desktop</p>
+      <div class="actions" style="max-width:440px;margin:14px auto 0">
         <button id="presentPlay" class="bigbutton" type="button">Deal Random Dispute →</button>
         <button id="presentHome" class="outline" type="button">Back to Scenario Cockpit</button>
       </div>
@@ -698,15 +765,15 @@ h1,h2,h3,h4{
   <section id="landing">
     <div class="landing-grid">
       <div class="landing-main">
-        <div class="eyebrow">TRANSACTION COSTS, LIQUIDITY GATES &amp; SELF-REPRESENTATION</div>
+        <div class="eyebrow">YOU CAN’T AFFORD COUNSEL · DIY MANUAL VS. DIY + AI</div>
         <h1>The Coase Engine</h1>
         <p class="landing-sub">
-          When attorney retainers exceed liquid household savings—or consume most of a claim’s face value—how do ordinary litigants navigate representation, AI casework, preparation intensity, and settlement bargaining? Deal a randomized dispute or select any of the <strong>100 modeled scenarios</strong> below.
+          Half of U.S. adults hold under <strong>$2,000</strong> in liquid savings (<a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED 2026 [PDF]</a>), pricing them out of private civil retainers before a single motion is filed. When you are forced <em>pro se</em>—whether manually or with AI—how do verification, unbundled review, and settlement bargaining play out against real court odds?
         </p>
 
         <div class="landing-cta-row">
-          <button class="bigbutton" id="start" type="button">🎲 Deal Random Dispute &amp; Budget →</button>
-          <button class="outline" id="startSelected" type="button">Play Highlighted Scenario (#001) →</button>
+          <button class="bigbutton" id="start" type="button">🎲 Deal Dispute &amp; Real Savings Draw →</button>
+          <button class="outline" id="startSelected" type="button">Play Scenario #001 →</button>
         </div>
 
         <div class="browser-box" aria-label="Interactive Scenario Browser">
@@ -727,9 +794,9 @@ h1,h2,h3,h4{
             <p class="preview-desc" id="prevDesc">Your landlord retains your deposit for disputed cleaning and damage charges.</p>
             <div class="preview-metrics">
               <div class="p-stat"><small>Modeled Stakes</small><strong id="prevStakes">$2,400</strong></div>
-              <div class="p-stat"><small>Counsel Quote</small><strong id="prevLawyer">$1,500</strong></div>
-              <div class="p-stat"><small>Baseline Merit</small><strong id="prevBase">64%</strong></div>
-              <div class="p-stat"><small>AI Task Fit</small><strong id="prevFit">HIGH (1.00)</strong></div>
+              <div class="p-stat"><small>Upfront Retainer</small><strong id="prevLawyer">$1,500</strong></div>
+              <div class="p-stat"><small>BJS Trial Base</small><strong id="prevBase">63%</strong></div>
+              <div class="p-stat"><small>Priced Out Rate</small><strong id="prevLockout">50% of U.S.</strong></div>
             </div>
           </div>
         </div>
@@ -737,26 +804,23 @@ h1,h2,h3,h4{
 
       <aside class="landing-side">
         <div class="stages-card">
-          <div class="eyebrow">FIVE SEQUENTIAL DECISIONS</div>
-          <h2>What the Engine Models</h2>
+          <div class="eyebrow">SIMPLIFIED 3-DECISION ENGINE + REAL DATA</div>
+          <h2>How the Machine Works</h2>
           <ol class="stage-list">
-            <li><span class="idx">01</span><div><strong>Representation Route:</strong> Retain full counsel, remain <em>pro se</em> with guided AI + review, or proceed solo DIY under a hard cash constraint.</div></li>
-            <li><span class="idx">02</span><div><strong>Casework &amp; Verification Capital:</strong> Fund records, investigation, and human verification—where reliability matters more than raw token compute.</div></li>
-            <li><span class="idx">03</span><div><strong>Preparation Labor:</strong> Commit 5 to 38+ personal hours priced at your randomized opportunity wage.</div></li>
-            <li><span class="idx">04</span><div><strong>Bargaining Posture:</strong> Trade off settlement probability against settlement share against an unassisted, AI-enabled, or lawyer-represented opponent.</div></li>
-            <li><span class="idx">05</span><div><strong>Exit, Settlement, or Hearing:</strong> Lock in expected net value before a Monte Carlo percentile draw resolves the realized verdict.</div></li>
+            <li><span class="idx">01</span><div><strong>The Retainer Gate &amp; DIY Route:</strong> Your cash is drawn from <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED Table 26 [PDF]</a>. If cash &lt; retainer, hiring counsel is <strong>locked out</strong>—leaving two honest <em>pro se</em> choices: <strong>DIY Manual</strong> vs. <strong>DIY + AI</strong>.</div></li>
+            <li><span class="idx">02</span><div><strong>Verification &amp; Rule 115A Check:</strong> Decide whether to file fast (risking <a href="../research/scholarship/Legal_RAG_Hallucinations.pdf">17%–33% AI citation defects [PDF]</a>), verify every PDF yourself, or add a $500 2-hour <a href="../research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf">Rule 115A lawyer audit [PDF]</a>.</div></li>
+            <li><span class="idx">03</span><div><strong>Bargain, Hearing, or Walk Away:</strong> Push for an early compromise, hold firm, go straight to a judge, or concede—resolved via Web Crypto CSPRNG against <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">DOJ BJS trial win tables [PDF]</a> and <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">NCSC disposition rates [PDF]</a>.</div></li>
           </ol>
           <div class="cite-strip">
-            <strong>Archived Primary Foundations (“No PDF, No Cite”):</strong>
-            <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960) [PDF]</a> ·
-            <a href="../research/scholarship/why-the-haves-come-out-ahead-speculations-on-the-limits-of-legal-change.pdf">Galanter (1974) [PDF]</a> ·
-            <a href="../research/scholarship/w0741.pdf">Shavell (1982) [PDF]</a> ·
-            <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984) [PDF]</a> ·
+            <strong>Archived Primary Datasets (“No PDF, No Cite”):</strong>
+            <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED (2026) [PDF]</a> ·
             <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">NCSC Landscape (2015) [PDF]</a> ·
-            <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026) [PDF]</a>.
+            <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">BJS Trials [PDF]</a> ·
+            <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">AOUSC C-4 [PDF]</a> ·
+            <a href="../research/empirical-data/USCourts_Table_C13_Pro_Se_Civil_Filings_FY2025.pdf">AOUSC C-13 [PDF]</a>.
           </div>
-          <div style="margin-top:9px">
-            <a href="./explorer.html" style="font-size:.83rem;font-weight:600">Inspect the multi-stage structural decision-tree explorer →</a>
+          <div style="margin-top:8px">
+            <a href="./explorer.html" style="font-size:.81rem;font-weight:600">Open the Multi-Stage Bargaining &amp; Welfare Tree →</a>
           </div>
         </div>
 
@@ -768,7 +832,7 @@ h1,h2,h3,h4{
             <div>
               <div class="eyebrow">CLASSROOM &amp; MOBILE SYNC</div>
               <div class="homeURL">kaso.law/econ/?play=1</div>
-              <p class="smallnote" style="margin:4px 0 0">Running a seminar? Project the full-screen QR view or scan to deal independent cases on student phones.</p>
+              <p class="smallnote" style="margin:3px 0 0">Scan in class to deal independent household savings draws and compare realized <em>pro se</em> outcomes.</p>
             </div>
           </div>
         </div>
@@ -787,30 +851,31 @@ h1,h2,h3,h4{
           <div class="scenename" id="caseTitle"></div>
           <p id="caseDesc"></p>
           <div class="facts">
-            <div class="fact"><small>Monetary Stakes*</small><strong id="stakes"></strong></div>
-            <div class="fact"><small>Counsel Quote*</small><strong id="quote"></strong></div>
-            <div class="fact"><small>Available Cash*</small><strong id="cash"></strong></div>
+            <div class="fact"><small>Amount at Stake*</small><strong id="stakes"></strong></div>
+            <div class="fact"><small>Attorney Retainer*</small><strong id="quote"></strong></div>
+            <div class="fact" id="cashFactCard"><small>Your Liquid Savings</small><strong id="cash"></strong></div>
             <div class="fact"><small>Your Time Value</small><strong id="wage"></strong></div>
           </div>
-          <div id="caseAiFit" class="smallnote" style="margin-top:9px;color:#b8f7e6;font-weight:600"></div>
-          <div id="opponentFact" class="smallnote" style="margin-top:6px;font-weight:600;color:var(--gold)"></div>
-          <div class="smallnote dossier-footnote" style="margin-top:8px;font-size:.73rem">*Illustrative monetary proxies and fixed-equivalent counsel quotes, not fee predictions. Family, criminal, and serious-injury matters carry major nonfinancial stakes.</div>
+          <div id="shedBracketNote" class="smallnote" style="margin-top:7px;color:#cbd8e8"></div>
+          <div id="opponentFact" class="smallnote" style="margin-top:5px;font-weight:600;color:var(--gold)"></div>
+          <div id="caseAiFit" class="smallnote" style="margin-top:5px;color:#b8f7e6;font-weight:600"></div>
+          <div class="smallnote dossier-footnote" style="margin-top:7px;font-size:.71rem">*Savings drawn from Fed SHED Table 26; opponent counsel drawn from NCSC Table 11. Family, criminal, and injury matters carry major nonfinancial stakes.</div>
         </div>
 
         <div class="telemetry-card">
           <div class="telemetry-head">
-            <span>Decision Trail (Click to Revise)</span>
+            <span>3-Step Decision Trail</span>
             <span id="teleComplexity">Complexity 1/5</span>
           </div>
           <div class="step-trail" id="stepTrail"></div>
           <div class="tele-grid">
-            <div class="tele-item"><small>Committed Cash</small><strong id="teleCash">$0</strong></div>
-            <div class="tele-item"><small>Est. Personal Time</small><strong id="teleTime">—</strong></div>
-            <div class="tele-item"><small>Baseline Merit (p₀)</small><strong id="teleMerit">—</strong></div>
-            <div class="tele-item"><small>Opening Settle Ratio</small><strong id="teleOffer">—</strong></div>
+            <div class="tele-item"><small>Out-of-Pocket Cash</small><strong id="teleCash">$0</strong></div>
+            <div class="tele-item"><small>Your Time Cost</small><strong id="teleTime">—</strong></div>
+            <div class="tele-item"><small>BJS Merits Base</small><strong id="teleMerit">—</strong></div>
+            <div class="tele-item"><small>Rule 11 Strike Risk</small><strong id="teleStrike">—</strong></div>
           </div>
           <div class="meter-row">
-            <div class="meter-label"><span>Cash Outlay vs. Liquid Budget</span><span id="teleBudgetPct">0%</span></div>
+            <div class="meter-label"><span>Cash Committed vs. Liquid Savings</span><span id="teleBudgetPct">0%</span></div>
             <div class="meter-track"><div class="meter-fill" id="teleBudgetBar" style="width:0%"></div></div>
           </div>
         </div>
@@ -818,16 +883,16 @@ h1,h2,h3,h4{
 
       <div class="decision-col">
         <div class="meta">
-          <span id="stepLabel">Decision 1 of 5</span>
-          <button type="button" id="rerollCaseBtn" class="navlink" style="padding:3px 9px;font-size:.74rem">Deal Different Case ↻</button>
+          <span id="stepLabel">Decision 1 of 3</span>
+          <button type="button" id="rerollCaseBtn" class="navlink" style="padding:3px 9px;font-size:.73rem">Deal Different Case ↻</button>
         </div>
         <div class="progress"><div id="progress" class="bar"></div></div>
-        <div id="choiceReality" class="choiceReality hidden"></div>
+        <div id="choiceReality" class="lockoutBanner hidden"></div>
         <h2 class="prompt" id="prompt"></h2>
         <div class="choices" id="choices"></div>
         <div class="footnav">
           <button id="back" class="outline" type="button">← Previous</button>
-          <span id="hint" class="little">Select one option to advance</span>
+          <span id="hint" class="little">Select one option to continue</span>
         </div>
         <div id="caseCaution" class="warn hidden"></div>
       </div>
@@ -836,13 +901,16 @@ h1,h2,h3,h4{
 
   <section id="roll" class="roll-shell hidden">
     <div class="panel dicezone">
-      <div class="eyebrow">EX ANTE RATIONALITY VS. EX POST VARIANCE</div>
-      <h2>Your five litigation decisions are locked in.</h2>
-      <p class="muted" style="max-width:48ch;margin:0 auto">Your expected net value and settlement/hearing probabilities are already determined by your choices. Draw a uniform percentile roll to realize what happens in this run.</p>
+      <div class="eyebrow">WEB CRYPTO CSPRNG · EMPIRICALLY CALIBRATED COURT BANDS</div>
+      <h2>Your 3 decisions are locked in. Ready to roll.</h2>
+      <p class="muted" style="max-width:54ch;margin:0 auto;font-size:.88rem">Below is your exact <strong>[0–100]</strong> court disposition bar built from NCSC, AOUSC, DOJ BJS, and AI hallucination tables. Click roll to draw a cryptographic uniform percentile.</p>
+
+      <div class="band-box" id="preRollBands"></div>
+
       <span id="die" class="die" aria-hidden="true">⚄</span>
-      <button class="bigbutton" id="rollButton" type="button" style="max-width:340px;margin:0 auto">🎲 Draw Realized Outcome</button>
-      <p class="smallnote" style="margin:12px 0">Rationality is evaluated before the draw; luck governs the realized draw.</p>
-      <button id="edit" class="outline" type="button">← Revise Final Strategy</button>
+      <button class="bigbutton" id="rollButton" type="button" style="max-width:340px;margin:0 auto">🎲 Roll Cryptographic Percentile (0–100)</button>
+      <p class="smallnote" style="margin:10px 0 8px">Draws <code>crypto.getRandomValues(Uint32Array)</code> and maps directly onto the empirical bands above.</p>
+      <button id="edit" class="outline" type="button">← Change Decision 3</button>
     </div>
   </section>
 
@@ -850,21 +918,23 @@ h1,h2,h3,h4{
     <div class="report-grid">
       <div class="panel">
         <div class="resulthead">
-          <div class="eyebrow">REALIZED LITIGATION OUTCOME</div>
+          <div class="eyebrow">REALIZED COURT DISPOSITION</div>
           <div id="outcomeStatus" class="resultstatus"></div>
-          <p id="outcomeDesc" class="muted" style="margin:0;font-size:.9rem"></p>
+          <p id="outcomeDesc" class="muted" style="margin:0;font-size:.86rem"></p>
         </div>
+
+        <div class="band-box" id="postRollBands"></div>
 
         <div class="metrics">
           <div class="metric"><small>Realized Net Result</small><div id="actual" class="num"></div></div>
           <div class="metric"><small>Ex Ante Expected Net</small><div id="expected" class="num"></div></div>
-          <div class="metric"><small>Total Resource Cost</small><div id="totalcost" class="num"></div></div>
-          <div class="metric"><small>Modeled Hearing Win Odds</small><div id="chance" class="num"></div></div>
+          <div class="metric"><small>Cash + Time Spent</small><div id="totalcost" class="num"></div></div>
+          <div class="metric"><small>Merits Win Odds (If Heard)</small><div id="chance" class="num"></div></div>
         </div>
 
         <div class="cost-comp" id="costCompBox">
           <div class="cost-comp-head">
-            <strong>Transaction &amp; Preparation Cost Composition</strong>
+            <strong>Cash &amp; Personal Labor Breakdown</strong>
             <span id="costCompTotal" style="font-family:var(--mono)"></span>
           </div>
           <div class="cost-stack" id="costStack"></div>
@@ -873,13 +943,18 @@ h1,h2,h3,h4{
 
         <div class="callout" id="takeaway"></div>
 
+        <details class="detailbox" open>
+          <summary>How We Rolled the Dice — Empirical Data Sources &amp; Exact Formula</summary>
+          <div class="notefoot" id="diceMethodology"></div>
+        </details>
+
         <details class="detailbox">
-          <summary>Inspect Full Economic Ledger &amp; Parameter Assumptions</summary>
+          <summary>Full Economic Ledger &amp; Parameter Audit</summary>
           <div class="notefoot" id="breakdown"></div>
         </details>
 
         <div class="actions">
-          <button class="outline" id="again" type="button">Deal Random Case ↻</button>
+          <button class="outline" id="again" type="button">Deal New Case ↻</button>
           <button class="outline" id="replaySame" type="button">Replay Same Case</button>
           <button class="outline" id="share" type="button">Copy Summary</button>
           <button class="outline" id="present" type="button">Classroom QR</button>
@@ -887,72 +962,61 @@ h1,h2,h3,h4{
       </div>
 
       <div class="panel">
-        <div class="eyebrow">COUNTERFACTUAL &amp; STRUCTURAL COMPARISON</div>
-        <h3 style="font-size:1.22rem;margin:4px 0 4px">Expected Net Across Representation Routes</h3>
-        <p class="smallnote" style="margin:0 0 8px">Holding your preparation hours, bargaining posture, and final strategy constant:</p>
+        <div class="eyebrow">THE PRO SE &amp; RETAINER COUNTERFACTUAL</div>
+        <h3 style="font-size:1.18rem;margin:3px 0 4px">DIY Manual vs. DIY + AI vs. Full Counsel</h3>
+        <p class="smallnote" style="margin:0 0 7px">Comparing all pathways on this exact dispute (including hypothetical counsel if priced out):</p>
         <table class="compare">
           <thead>
-            <tr><th>Representation Pathway</th><th>Win Odds</th><th>Expected Cost</th><th>Expected Net</th></tr>
+            <tr><th>Pathway</th><th>Merits Win</th><th>Expected Cost</th><th>Expected Net</th></tr>
           </thead>
           <tbody id="comparisons"></tbody>
         </table>
 
         <div class="whatif-box" aria-label="Interactive Counterfactual Sensitivity Sandbox">
           <div class="whatif-head">
-            <h4>Interactive “What-If” Counterfactual Lab</h4>
-            <button type="button" id="resetWhatIf" class="navlink" style="padding:2px 8px;font-size:.7rem">Reset to My Choices</button>
+            <h4>Interactive “What-If” Sandbox</h4>
+            <button type="button" id="resetWhatIf" class="navlink" style="padding:2px 8px;font-size:.69rem">Reset to Mine</button>
           </div>
           <div class="whatif-controls">
             <div class="whatif-field">
-              <label for="wiRep">Representation</label>
+              <label for="wiRep">1. Route</label>
               <select id="wiRep">
-                <option value="attorney">Full Attorney</option>
-                <option value="ai">Guided AI + Pro Se</option>
-                <option value="solo">DIY Self-Rep</option>
+                <option value="solo">DIY Pro Se (Manual)</option>
+                <option value="ai">DIY Pro Se + AI</option>
+                <option value="attorney">Full Counsel (If Funded)</option>
               </select>
             </div>
             <div class="whatif-field">
-              <label for="wiUnits">Casework Capital Tier</label>
-              <select id="wiUnits">
-                <option value="0">$0 / Minimal (0)</option>
-                <option value="20">Intake Tier (20)</option>
-                <option value="55">Standard Build (55)</option>
-                <option value="60">Guided Build (60)</option>
-                <option value="100">Deep + Review (100)</option>
+              <label for="wiVerify">2. Verification / Prep</label>
+              <select id="wiVerify">
+                <option value="fast">Fast / Unverified</option>
+                <option value="verified">Self-Verified &amp; Indexed</option>
+                <option value="rule115a">+ Rule 115A Lawyer Check ($500)</option>
               </select>
             </div>
             <div class="whatif-field">
-              <label for="wiPrep">Preparation Labor</label>
-              <select id="wiPrep">
-                <option value="light">Minimum (4–7h)</option>
-                <option value="normal">Methodical (12–20h)</option>
-                <option value="deep">Extensive (28–40h)</option>
-              </select>
-            </div>
-            <div class="whatif-field">
-              <label for="wiBargain">Bargaining &amp; Exit</label>
-              <select id="wiBargain">
-                <option value="cooperate:settle">Flexible + Try to Settle</option>
-                <option value="counter:settle">Counteroffer + Settle</option>
-                <option value="hard:settle">Hold Firm + Settle</option>
-                <option value="counter:hearing">Reject Deal → Hearing</option>
-                <option value="counter:walk">Walk Away / Concede</option>
+              <label for="wiExit">3. Bargain / Exit</label>
+              <select id="wiExit">
+                <option value="settle_flex">Settle Early (Flexible)</option>
+                <option value="settle_firm">Push Firm Settlement</option>
+                <option value="hearing">Straight to Hearing</option>
+                <option value="walk">Walk Away / Concede</option>
               </select>
             </div>
           </div>
           <div class="whatif-readout">
-            <div class="whatif-stat"><small>What-If Expected</small><strong id="wiExpected">—</strong></div>
-            <div class="whatif-stat"><small>Delta vs. Yours</small><strong id="wiDelta">—</strong></div>
-            <div class="whatif-stat"><small>Hearing Win p</small><strong id="wiWin">—</strong></div>
-            <div class="whatif-stat"><small>Settle Chance</small><strong id="wiSettle">—</strong></div>
+            <div class="whatif-stat"><small>What-If EV</small><strong id="wiExpected">—</strong></div>
+            <div class="whatif-stat"><small>vs. Your EV</small><strong id="wiDelta">—</strong></div>
+            <div class="whatif-stat"><small>Merits Win p</small><strong id="wiWin">—</strong></div>
+            <div class="whatif-stat"><small>Strike Risk</small><strong id="wiSettle">—</strong></div>
           </div>
         </div>
 
         <div class="launchcard">
           <div class="eyebrow">NEXT: STRUCTURAL TWO-PARTY TREE</div>
-          <h3>Open Preloaded Multi-Stage Decision Tree</h3>
-          <p>Pass this exact scenario, representation share (λ), AI intensity (α), stakes (V), counsel cost (C), and win probability (p) directly into the full two-party bargaining and social-welfare tree.</p>
-          <button id="exploreCase" class="bigbutton" type="button">Explore My Decision Tree →</button>
+          <h3>Inspect Your Dispute on the Bargaining Tree</h3>
+          <p>Send this exact case, representation status (λ), AI intensity (α), stakes (V), counsel retainer (C), and win odds (p) directly into the two-party subgame tree.</p>
+          <button id="exploreCase" class="bigbutton" type="button">Open My Decision Tree →</button>
         </div>
       </div>
     </div>
@@ -961,8 +1025,8 @@ h1,h2,h3,h4{
   <section id="explore" class="explorewrap hidden" aria-label="Your preloaded decision-tree explorer">
     <div class="panel explorerBanner">
       <div>
-        <div class="eyebrow">STEP 2 · STRUCTURAL DECISION-TREE LAB</div>
-        <h2 style="font-size:1.5rem;margin-bottom:2px">Multi-Stage Bargaining &amp; Social Welfare</h2>
+        <div class="eyebrow">STRUCTURAL DECISION-TREE LAB</div>
+        <h2 style="font-size:1.38rem;margin-bottom:2px">Multi-Stage Bargaining &amp; Social Welfare</h2>
         <p id="exploreIntro" class="helptext">Your dispute opens with your actual decisions preloaded.</p>
       </div>
       <div class="explorerControls">
@@ -970,14 +1034,14 @@ h1,h2,h3,h4{
         <button type="button" id="freshCase" class="outline">Deal Another Case</button>
       </div>
     </div>
-    <div class="explorerBadge" id="exploreSettings">Adjust representation (λ), AI assistance (α), claim value (V), win odds (p), attorney fees (C), and the opposing party’s AI (β).</div>
+    <div class="explorerBadge" id="exploreSettings">Adjust representation (λ), AI assistance (α), claim value (V), win odds (p), attorney fees (C), and opposing AI (β).</div>
     <div id="explorerLoader" class="expProgress" role="status">Loading structural decision tree…</div>
     <div class="frameShell"><iframe id="explorerFrame" class="explorerFrame" title="KasO Law and Economics decision tree" loading="lazy"></iframe></div>
   </section>
 
   <footer class="footer">
-    <span><strong>The Coase Engine</strong> · Grounded in <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960)</a>, <a href="../research/scholarship/w0741.pdf">Shavell (1982)</a>, <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984)</a> &amp; <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026)</a>.</span>
-    <span>Illustrative Law &amp; Economics simulation · Not legal advice · Zero server telemetry.</span>
+    <span><strong>The Coase Engine</strong> · Calibrated to <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED (2026)</a>, <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">NCSC (2015)</a>, <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">DOJ BJS</a>, <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">AOUSC FY2025</a> &amp; <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026)</a>.</span>
+    <span>Academic Law &amp; Economics simulation · Not legal advice · Zero server telemetry.</span>
   </footer>
 </main>
 <script>
@@ -987,32 +1051,119 @@ const $=id=>document.getElementById(id);
 const money=n=>`${n<0?'−':''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
 const pct=n=>`${Math.round(100*n)}%`;
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-const randint=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const getRandom=()=>{if(globalThis.crypto?.getRandomValues){let v=new Uint32Array(1);crypto.getRandomValues(v);return v[0]/4294967296;}return Math.random()};
+const getRandom=()=>{if(globalThis.crypto?.getRandomValues){const v=new Uint32Array(1);crypto.getRandomValues(v);return v[0]/4294967296;}return Math.random();};
+const randint=(a,b)=>Math.floor(getRandom()*(b-a+1))+a;
 const chooseRandom=a=>a[Math.floor(getRandom()*a.length)];
-let state=null, choice=0, animating=false, activeCat='All';
-const labels={attorney:'Full attorney',ai:'Guided AI + pro se',solo:'DIY self-representation'};
-const shortStepNames=['Route','Capital','Prep','Bargain','Exit'];
-const fitBand=fit=>fit>=.75?'HIGH':fit>=.40?'MODERATE':'LIMITED';
-const options=[
- {title:'Who takes responsibility for this case?',values:[
-  ['attorney','Hire an attorney','Pay the lawyer quote. AI casework is optional, separate, and may not help.'],
-  ['ai','Guided AI + limited review','A hypothetical guided casework workflow; you remain pro se. Review can become expensive.'],
-  ['solo','DIY self-representation','Do the work yourself; optional generic AI costs less but lacks a guided review process.']]},
- {title:'How much can you invest in building the case?',values:[]},
- {title:'How thoroughly will you prepare?',values:[
-  ['light','Minimum viable preparation','4–7 hours: gather core records and file required documents.'],
-  ['normal','Methodical preparation','12–20 hours: check rules and organize evidence.'],
-  ['deep','Extensive preparation','28–40 hours: investigate, revise, and test arguments.']]},
- {title:'How will you bargain?',values:[
-  ['cooperate','Be flexible','Prefer an early deal; better odds of reaching one.'],
-  ['counter','Make a reasonable counteroffer','Pursue a better price but risk losing the deal.'],
-  ['hard','Hold firm','Demand much better terms; highest risk of impasse.']]},
- {title:'What is your final strategy?',values:[
-  ['settle','Try to settle','Propose a deal; if talks fail, a hearing follows.'],
-  ['hearing','Take it to a hearing','Reject a negotiated resolution and accept litigation risk.'],
-  ['walk','Walk away / concede','End your participation where permitted; model assumes exposure is conceded if defending.']]}
+
+/* ==========================================================================
+   EMPIRICAL CALIBRATION TABLES (ALL ARCHIVED IN /research/)
+   ==========================================================================
+   1. Household Liquid Emergency Savings — Federal Reserve SHED (May 2026),
+      Table 26 (p. 46), N = 12,934 U.S. adults:
+      < $100: 18% | $100–$499: 12% | $500–$999: 9% | $1,000–$1,999: 11% |
+      $2,000–$4,999: 12% | $5,000+: 38% (sub-split across $5.5k, $9.5k, $18.5k).
+   ========================================================================== */
+const SHED_BRACKETS=[
+  {cum:.18, cash:75,    label:'Under $100 savings bracket (18% of U.S. adults)'},
+  {cum:.30, cash:300,   label:'$100–$499 savings bracket (12% of U.S. adults)'},
+  {cum:.39, cash:750,   label:'$500–$999 savings bracket (9% of U.S. adults)'},
+  {cum:.50, cash:1400,  label:'$1,000–$1,999 savings bracket (bottom 50% cumulative)'},
+  {cum:.62, cash:3200,  label:'$2,000–$4,999 savings bracket (12% of U.S. adults)'},
+  {cum:.82, cash:5500,  label:'$5,000+ lower tier (38% top savings group)'},
+  {cum:.93, cash:9500,  label:'$5,000+ middle tier (38% top savings group)'},
+  {cum:1.0, cash:18500, label:'$5,000+ upper tier (38% top savings group)'}
 ];
+
+function drawShedSavings(){
+  const u=getRandom();
+  const row=SHED_BRACKETS.find(b=>u<b.cum)||SHED_BRACKETS[SHED_BRACKETS.length-1];
+  return {u, cash:row.cash, label:row.label};
+}
+
+function sharePricedOut(retainerPlusFiling){
+  let prev=0, locked=0;
+  for(const b of SHED_BRACKETS){
+    const weight=b.cum-prev;
+    if(b.cash<retainerPlusFiling) locked+=weight;
+    prev=b.cum;
+  }
+  return locked;
+}
+
+/* 2. Opposing Representation Asymmetry — NCSC Civil Justice Initiative (2015),
+      Table 11 (p. 32), N = 649,811 cases; unrepresented AI share informed by
+      Arifov et al. (2026) (Santa Clara complaint study). */
+function drawEmpiricalOpponent(s){
+  const u=getRandom();
+  let lawyerProb;
+  if(s.flag==='criminal'||s.category==='Criminal / traffic'||s.category==='Traffic / misdemeanor'){
+    lawyerProb = s.side==='defend' ? 0.94 : 0.82;
+  } else if(s.stakes < 5000){
+    lawyerProb = s.side==='defend' ? 0.76 : 0.13; // NCSC Table 11 small claims
+  } else if(['Tort','Aviation','Environmental'].includes(s.category)){
+    lawyerProb = s.side==='defend' ? 0.96 : 0.67; // NCSC Table 11 tort
+  } else if(['Property','Business','Probate','Technology'].includes(s.category)){
+    lawyerProb = s.side==='defend' ? 0.95 : 0.45; // NCSC Table 11 real property / commercial
+  } else if(['Housing','Consumer','Contract'].includes(s.category)){
+    lawyerProb = s.side==='defend' ? 0.95 : 0.23; // NCSC Table 11 contract / landlord-tenant
+  } else {
+    lawyerProb = s.side==='defend' ? 0.78 : 0.36; // NCSC Table 11 other civil / admin / family
+  }
+  if(u < lawyerProb) return {posture:'lawyer', lawyerProb, u};
+  const rem=(u-lawyerProb)/Math.max(0.01,1-lawyerProb);
+  return {posture: rem < 0.48 ? 'ai' : 'unassisted', lawyerProb, u};
+}
+
+/* 3. Category Trial Win Rates — DOJ Bureau of Justice Statistics (BJS),
+      Civil Bench and Jury Trials in State Courts (cbjtsc05.pdf, Tables 2 & 5, N=26,948):
+      Overall plaintiff win = 56.4% (65.7% bench, 53.2% jury). */
+function bjsPlaintiffWinRate(s){
+  const t=s.title.toLowerCase();
+  if(t.includes('malpractice')) return 0.227;          // BJS Table 5: medical malpractice 22.7%
+  if(t.includes('product liability')||t.includes('battery fire')) return 0.196; // BJS Table 5: product liability 19.6%
+  if(t.includes('slip and fall')||t.includes('premises')) return 0.384;         // BJS Table 5: premises liability 38.4%
+  if(t.includes('defamation')) return 0.394;           // BJS Table 5: slander/libel/defamation 39.4%
+  if(t.includes('dog bite')) return 0.752;             // BJS Table 5: animal attack 75.2%
+  if(t.includes('collision')||t.includes('pedestrian')) return 0.643;           // BJS Table 5: motor vehicle tort 64.3%
+  if(s.category==='Housing') return 0.625;             // BJS Table 5: lease / rental agreement 62.5%
+  if(s.category==='Consumer') return 0.623;            // BJS Table 5: buyer plaintiff contract 62.3%
+  if(s.category==='Contract') return t.includes('unpaid')||t.includes('invoice') ? 0.746 : 0.656; // BJS Table 5: seller 74.6%, contract 65.6%
+  if(s.category==='Employment') return t.includes('discrimination') ? 0.609 : 0.545; // BJS Table 5: employment
+  if(s.category==='Business') return 0.657;            // BJS Table 5: partnership / commercial 65.7%
+  if(s.category==='Property'||s.category==='Probate') return 0.616;             // BJS Table 5: title / real property 61.6%
+  if(s.category==='Tort'||s.category==='Aviation') return 0.516;                // BJS Table 5: tort overall 51.6%
+  return 0.564;                                        // BJS Table 2: all civil trials 56.4%
+}
+
+function empiricalBaseMerit(s){
+  const bjsP = bjsPlaintiffWinRate(s);
+  const sideAdjustedBjs = s.side==='claim' ? bjsP : (1 - bjsP);
+  // 50/50 blend of BJS category trial base rate and case-specific factual posture
+  return clamp(0.50*sideAdjustedBjs + 0.50*s.base, 0.14, 0.84);
+}
+
+let state=null, choice=0, animating=false, activeCat='All';
+const labels={
+  solo:'DIY Pro Se (Manual)',
+  ai:'DIY Pro Se + AI',
+  attorney:'Full Attorney'
+};
+const verifyLabels={
+  fast:'Fast / Unverified',
+  verified:'Self-Verified & Indexed',
+  rule115a:'Rule 115A Lawyer Check ($500)'
+};
+const exitLabels={
+  settle_flex:'Settle Early',
+  settle_firm:'Firm Settlement',
+  hearing:'Straight to Hearing',
+  walk:'Walk Away / Concede'
+};
+const fitBand=fit=>fit>=.75?'HIGH':fit>=.40?'MODERATE':'LIMITED';
+
+function filingFeeFor(s){
+  return s.side==='claim'?Math.round(75+34*s.complexity):Math.round(40+18*s.complexity);
+}
 
 /* Interactive Scenario Browser on Landing */
 function initBrowser(){
@@ -1025,10 +1176,7 @@ function initBrowser(){
     btn.type='button';
     btn.className='cat-pill'+(cat===activeCat?' active':'');
     btn.textContent=`${cat} (${count})`;
-    btn.addEventListener('click',()=>{
-      activeCat=cat;
-      initBrowser();
-    });
+    btn.addEventListener('click',()=>{activeCat=cat;initBrowser();});
     pills.appendChild(btn);
   });
   const list=activeCat==='All'?CASES:CASES.filter(c=>c.category===activeCat);
@@ -1045,432 +1193,875 @@ function initBrowser(){
   if(list.some(c=>c.id===prevVal))sel.value=String(prevVal);
   updatePreview();
 }
+
 function updatePreview(){
   const id=Number($('casePicker').value)||1;
   const s=CASES.find(c=>c.id===id)||CASES[0];
+  const req=s.lawyer+filingFeeFor(s);
   $('prevTitle').textContent=s.title;
   $('prevMeta').textContent=`${s.category} · ${s.side==='claim'?'CLAIMANT':'RESPONDENT'} · Complexity ${s.complexity}/5`;
   $('prevDesc').textContent=s.description;
   $('prevStakes').textContent=money(s.stakes);
   $('prevLawyer').textContent=money(s.lawyer);
-  $('prevBase').textContent=pct(s.base);
-  $('prevFit').textContent=`${fitBand(s.aiFit)} (${s.aiFit.toFixed(2)})`;
+  $('prevBase').textContent=pct(empiricalBaseMerit(s));
+  $('prevLockout').textContent=pct(sharePricedOut(req))+' of U.S.';
   $('startSelected').textContent=`Play Scenario #${String(s.id).padStart(3,'0')} →`;
 }
 
 function newCase(forcedCase){
- const s=structuredClone(Number.isInteger(forcedCase)&&forcedCase>=1&&forcedCase<=CASES.length?CASES[forcedCase-1]:chooseRandom(CASES));
- const budgets=[250,500,900,1500,2500,4000,8000,15000,25000];
- const budget=chooseRandom(budgets),hourly=chooseRandom([12,18,24,35,50,75,110]);
- state={case:s,budget,hourly,answers:[],intensity:0,noise:null,opponent:chooseRandom(['unassisted','ai','lawyer'])};choice=0;
- $('category').textContent=s.category+'  ·  '+(s.side==='claim'?'CLAIMANT':'RESPONDENT');
- $('caseTitle').textContent=s.title;$('caseDesc').textContent=s.description;
- $('caseAiFit').textContent='AI task fit: '+fitBand(s.aiFit)+' — concentrated in '+s.aiTask+'.';
- $('stakes').textContent=money(s.stakes);$('quote').textContent=money(s.lawyer);$('cash').textContent=money(budget);$('wage').textContent=money(hourly)+'/hr';
- $('opponentFact').textContent='Opposing side: '+({unassisted:'unassisted litigant',ai:'AI-assisted litigant',lawyer:'lawyer-represented party'}[state.opponent])+'.';
- const caution=['Family','Traffic / misdemeanor','Criminal / traffic','Aviation','Tort'].includes(s.category)||!!s.flag;
- $('caseCaution').classList.toggle('hidden',!caution);
- if(caution)$('caseCaution').textContent=s.flag==='criminal'||s.category==='Traffic / misdemeanor'||s.category==='Criminal / traffic'?'Court-appointed counsel may be available for qualifying criminal defendants. AI is not counsel. Conviction, liberty and licensing consequences cannot be converted to dollars in this model; the choice to concede is not legal advice.':s.flag==='high'?'Safety, liberty, family relationships, disability, reputation and loss of life cannot be priced by this experiment. Monetary outcomes are limited proxies.':s.category==='Aviation'?'Federal aviation rules, insurance, expert evidence, and certificate consequences may matter. Simplified monetary assumptions do not reflect actual FAA or tort procedure.':'This illustrative monetary model omits significant legal and nonfinancial issues and jurisdiction-specific remedies.';
- show('game');renderStep();
+  const s=structuredClone(Number.isInteger(forcedCase)&&forcedCase>=1&&forcedCase<=CASES.length?CASES[forcedCase-1]:chooseRandom(CASES));
+  const shed=drawShedSavings();
+  const oppDraw=drawEmpiricalOpponent(s);
+  const hourly=chooseRandom([15,20,26,34,46,65,95]);
+  const filing=filingFeeFor(s);
+  const canAffordCounsel=shed.cash >= (s.lawyer + filing);
+
+  state={
+    case:s,
+    budget:shed.cash,
+    shedRoll:shed.u,
+    shedLabel:shed.label,
+    hourly,
+    opponent:oppDraw.posture,
+    oppLawyerProb:oppDraw.lawyerProb,
+    oppRoll:oppDraw.u,
+    canAffordCounsel,
+    answers:[], // [rep ('solo'|'ai'|'attorney'), verify ('fast'|'verified'|'rule115a'), exit ('settle_flex'|'settle_firm'|'hearing'|'walk')]
+    noise:null
+  };
+  choice=0;
+
+  $('category').textContent=s.category+'  ·  '+(s.side==='claim'?'CLAIMANT':'RESPONDENT');
+  $('caseTitle').textContent=s.title;
+  $('caseDesc').textContent=s.description;
+  $('stakes').textContent=money(s.stakes);
+  $('quote').textContent=money(s.lawyer);
+  $('cash').textContent=money(state.budget);
+  $('cashFactCard').classList.toggle('cash-short', !canAffordCounsel);
+  $('wage').textContent=money(hourly)+'/hr';
+  $('shedBracketNote').textContent=`Fed SHED draw (${(shed.u*100).toFixed(1)}th pct): ${shed.label}.`;
+  $('opponentFact').textContent=`Opposing side (NCSC Table 11 ${pct(oppDraw.lawyerProb)} counsel base): `+({
+    lawyer:'Represented by licensed counsel',
+    ai:'Self-represented using AI tools',
+    unassisted:'Self-represented (manual)'
+  }[state.opponent])+'.';
+  $('caseAiFit').textContent=`AI task fit: ${fitBand(s.aiFit)} (${s.aiTask}).`;
+
+  const caution=['Family','Traffic / misdemeanor','Criminal / traffic','Aviation','Tort'].includes(s.category)||!!s.flag;
+  $('caseCaution').classList.toggle('hidden',!caution);
+  if(caution){
+    $('caseCaution').textContent=s.flag==='criminal'||s.category==='Traffic / misdemeanor'||s.category==='Criminal / traffic'
+      ?'Court-appointed counsel may be available for qualifying criminal defendants. AI is not counsel. Liberty, conviction, and licensing stakes cannot be priced in dollars.'
+      :s.flag==='high'
+      ?'Safety, family custody, disability, and human life cannot be reduced to monetary expected value.'
+      :'Illustrative Law & Economics model; omits nonmonetary remedies and jurisdiction-specific procedure.';
+  }
+  show('game');
+  renderStep();
 }
 
 function show(id){
- document.body.classList.toggle('inFlow',id==='game'||id==='roll');
- for(const v of ['landing','game','roll','report','explore','presenter'])$(v).classList.toggle('hidden',v!==id);
- $('navHome').classList.toggle('active',id==='landing');
- $('navPlay').classList.toggle('active',id==='game'||id==='roll'||id==='report');
- $('navExplore').classList.toggle('active',id==='explore');
- $('navPresent').classList.toggle('active',id==='presenter');
- window.scrollTo({top:0,behavior:'instant'});
+  document.body.classList.toggle('inFlow',id==='game'||id==='roll');
+  for(const v of ['landing','game','roll','report','explore','presenter'])$(v).classList.toggle('hidden',v!==id);
+  $('navHome').classList.toggle('active',id==='landing');
+  $('navPlay').classList.toggle('active',id==='game'||id==='roll'||id==='report');
+  $('navExplore').classList.toggle('active',id==='explore');
+  $('navPresent').classList.toggle('active',id==='presenter');
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
-function caseworkQuote(s,rep,units){
- const u=clamp(Number(units)||0,0,100),x=u/100,complexity=s.complexity;
- if(!u)return {units:u,total:0,platform:0,guidance:0,review:0,evidence:0,power:0,humanReview:false};
- const power=(1-Math.exp(-3*x))/(1-Math.exp(-3));
- const platform=Math.round(10+90*Math.pow(x,1.2)*(1+.12*complexity));
- const guidance=rep==='ai'?Math.round((60+610*Math.pow(x,1.35))*(.67+.13*complexity)):0;
- const humanReview=rep==='ai'&&u>=65;
- const review=humanReview?Math.round((130+1180*Math.pow((u-65)/35,1.1))*(.75+.1*complexity)):0;
- const stakesFactor=clamp(Math.pow(Math.max(s.stakes,500)/10000,.70)*(.70+.15*complexity),.30,65);
- const weight=rep==='ai'?.95:rep==='attorney'?.73:.53;
- const evidence=Math.round(650*stakesFactor*Math.pow(x,1.6)*weight);
- return {units:u,total:platform+guidance+review+evidence,platform,guidance,review,evidence,power,humanReview};
-}
+/* ==========================================================================
+   CORE EMPIRICAL LITIGATION & DICE MODEL
+   ========================================================================== */
+function evaluateScenario(s, rep, verify, exitMode, hourly){
+  const isAttorney = rep==='attorney';
+  const isAi = rep==='ai';
+  const has115a = !isAttorney && verify==='rule115a';
+  const fit = s.aiFit ?? 0.6;
+  const filing = filingFeeFor(s);
 
-function updateLiveTelemetry(){
- if(!state)return;
- const s=state.case;
- $('teleComplexity').textContent=`Complexity ${s.complexity}/5`;
- $('teleMerit').textContent=pct(s.base);
- $('teleOffer').textContent=pct(s.offer)+' of stakes';
- const rep=state.answers[0]||null;
- const units=state.answers.length>=2?Number(state.answers[1])||0:(rep==='ai'?60:0);
- const prep=state.answers[2]||'normal';
- const filing=s.side==='claim'?Math.round(75+34*s.complexity):Math.round(40+18*s.complexity);
- const attCost=rep==='attorney'?s.lawyer:0;
- const aiCost=rep?caseworkQuote(s,rep,units).total:0;
- const committed=rep?(attCost+aiCost+filing):filing;
- $('teleCash').textContent=rep?money(committed):money(filing)+' (filing)';
- if(rep){
-  const mPreview=lawyerScenario(s,rep,units,prep,state.answers[3]||'counter',state.answers[4]||'settle',state.hourly);
-  $('teleTime').textContent=`${mPreview.timeHours}h (${money(mPreview.timeCost)})`;
- }else{
-  $('teleTime').textContent='Select route →';
- }
- const ratio=state.budget>0?committed/state.budget:1;
- $('teleBudgetPct').textContent=committed>state.budget?`${money(committed-state.budget)} OVER`:`${Math.round(ratio*100)}% of cash`;
- const bar=$('teleBudgetBar');
- bar.style.width=clamp(ratio*100,0,100)+'%';
- bar.classList.toggle('over',committed>state.budget);
+  // Cash outlays: concrete, transparent items (no abstract "casework units")
+  const attorneyCost = isAttorney ? s.lawyer : 0;
+  const aiToolCost = isAi ? 20 : 0;
+  const recordsCost = (!isAttorney && (verify==='verified' || verify==='rule115a')) ? 45 : 0;
+  const unbundledCost = has115a ? 500 : 0;
+  const aiCash = aiToolCost + recordsCost + unbundledCost;
+  const prepCash = attorneyCost + aiCash + filing;
 
- const trail=$('stepTrail');
- trail.replaceChildren();
- const shortAns=[
-  state.answers[0]?({attorney:'Lawyer',ai:'Guided AI',solo:'DIY'}[state.answers[0]]):'—',
-  state.answers[1]!==undefined?`Tier ${state.answers[1]}`:'—',
-  state.answers[2]?state.answers[2]:'—',
-  state.answers[3]?state.answers[3]:'—',
-  state.answers[4]?state.answers[4]:'—'
- ];
- for(let i=0;i<5;i++){
-  const b=document.createElement('button');
-  b.type='button';
-  b.className='trail-btn'+(i<choice?' done':i===choice?' current':'');
-  b.disabled=i>choice;
-  b.innerHTML=`<strong>0${i+1} ${shortStepNames[i]}</strong><span>${shortAns[i]}</span>`;
-  b.addEventListener('click',()=>{
-   if(i<choice){
-    choice=i;
-    state.answers.length=i;
-    renderStep();
-   }
-  });
-  trail.appendChild(b);
- }
-}
+  // Personal preparation & verification hours
+  let baseHours;
+  if(isAttorney){
+    baseHours = verify==='fast' ? 3 : 8;
+  } else if(isAi){
+    // AI cuts drafting hours ~45-55% (Schwarcz et al. 2026; Choi et al. 2024),
+    // but manual citation/record checking restores necessary verification labor.
+    baseHours = verify==='fast' ? 4 : verify==='rule115a' ? 9 : 14;
+    baseHours = Math.round(baseHours * (1.12 - 0.30*fit) + s.complexity * 1.4);
+  } else {
+    baseHours = verify==='fast' ? 6 : verify==='rule115a' ? 15 : 24;
+    baseHours = Math.round(baseHours + s.complexity * 2.4);
+  }
+  const timeHours = Math.max(2, baseHours);
+  const timeCost = timeHours * hourly;
 
-function renderCasework(){
- const s=state.case,rep=state.answers[0],container=$('choices');
- const header=document.createElement('div');header.className='caseBudgetLead';
- const lead=document.createElement('div');lead.className='caseBudgetHeadline';lead.textContent='CASE DEVELOPMENT CAPITAL';
- const info=document.createElement('div');info.className='caseBudgetMeta';
- const cash=document.createElement('strong');cash.textContent=money(state.budget)+' liquid cash';
- const caution=document.createElement('span');caution.textContent='Counsel quote: '+money(s.lawyer)+'. Select one casework tier.';
- info.append(cash,caution);header.append(lead,info);container.append(header);
- const tiers=rep==='attorney'?
-   [{u:0,kicker:'01  /  COUNSEL ONLY',name:'Use the lawyer, no extras',summary:'The attorney handles the case. No additional evidence or AI budget.'},
-    {u:55,kicker:'02  /  PREPARE THE FILE',name:'Organize records and evidence',summary:'Add document intake, AI organization and basic verification to counsel.'},
-    {u:100,kicker:'03  /  FULL INVESTIGATION',name:'Invest in deep case development',summary:'Expert investigation, verification, and additional evidence support.'}]:
- rep==='ai'?
-   [{u:20,kicker:'01  /  GUIDED INTAKE',name:'Get oriented and organized',summary:'Guided AI issue spotting, instructions and preliminary case file. You remain pro se.'},
-    {u:60,kicker:'02  /  BUILD A CASE',name:'Prepare evidence and filings',summary:'Deeper AI-assisted drafting, records development and guided verification.'},
-    {u:100,kicker:'03  /  INTENSIVE REVIEW',name:'Fund investigation and review',summary:'Broad case development plus modeled limited human review; not full representation.'}]:
-   [{u:0,kicker:'01  /  NO PURCHASE',name:'Go it alone',summary:'No purchased assistance. Your time, research and verification are the investment.'},
-    {u:55,kicker:'02  /  SELF-SERVICE',name:'Pay for tools and records',summary:'Generic AI, records, document preparation and evidence verification. You direct it.'},
-    {u:100,kicker:'03  /  DEEP SELF-SERVICE',name:'Fund your own investigation',summary:'More documents, verification and independent expert work. Still no legal counsel.'}];
- tiers.forEach((t,i)=>{
-   const q=caseworkQuote(s,rep,t.u),btn=document.createElement('button');
-   btn.type='button';btn.className='choice investmentChoice investment'+i;
-   const top=document.createElement('div');top.className='investmentTop';
-   const tag=document.createElement('span');tag.className='investmentKicker';tag.textContent=t.kicker;
-   const price=document.createElement('span');price.className='investmentPrice';price.textContent=money(q.total);
-   top.append(tag,price);
-   const name=document.createElement('strong');name.textContent=t.name;
-   const desc=document.createElement('small');desc.textContent=t.summary;
-   const bottom=document.createElement('div');bottom.className='investmentBottom';
-   const totalNeeded=q.total+(rep==='attorney'?s.lawyer:0);
-   bottom.textContent=q.total===0?'No additional casework cash':totalNeeded>state.budget?'SHORTFALL '+money(totalNeeded-state.budget)+' beyond liquid cash':'Within your '+money(state.budget)+' liquid cash';
-   if(totalNeeded>state.budget)bottom.classList.add('investmentShortfall');
-   btn.append(top,name,desc,bottom);
-   btn.addEventListener('click',()=>{state.intensity=t.u;state.answers[1]=String(t.u);state.answers.length=2;choice=2;renderStep();});
-   container.appendChild(btn);
- });
- const note=document.createElement('p');note.className='caseworkTruth';
- note.innerHTML='<strong>What are you funding?</strong> Raw LLM inference is inexpensive; certified records, factual investigation, and human Rule 11 verification drive real casework costs.';
- container.appendChild(note);
- $('back').disabled=false;$('back').style.opacity=1;
- $('hint').textContent='One click selects your tier and advances.';
-}
+  const trialFee = Math.round(90 + 95*s.complexity + (isAttorney ? s.lawyer*0.24 : 50));
 
-function renderRepresentationChoices(){
- const s=state.case, liquid=state.budget, gap=Math.max(0,s.lawyer-liquid);
- const x=$('choices');
- const summary=$('choiceReality');summary.classList.remove('hidden');
- summary.replaceChildren();
- const headline=document.createElement('div');headline.className='constraintCompact';
- const head=document.createElement('span');head.textContent='LIQUIDITY GATE: ';head.style.color='#f9d6ac';
- const amount=document.createElement('strong');amount.textContent=gap?money(gap)+' SHORT OF COUNSEL QUOTE':'COUNSEL QUOTE WITHIN LIQUID CASH';
- headline.append(head,amount);summary.replaceChildren(headline);
- const fit=s.aiFit??.6;
- const guided=caseworkQuote(s,'ai',60).total;
- const diyHours=Math.round(15*1.12+3*s.complexity);
- const offerings=[
-  {key:'attorney',cls:'attorneyRoute',tag:'01  /  FULL COUNSEL',name:'Retain the lawyer',price:money(s.lawyer),detail:'Professional legal strategy, pleadings, and courtroom advocacy. Lowest personal labor.',cost:gap?'Requires '+money(gap)+' beyond liquid cash (modeled financing penalty if obtainable).':'Covered by your '+money(liquid)+' liquid cash.'},
-  {key:'ai',cls:'guidedRoute',tag:'02  /  GUIDED AI + PRO SE',name:'Guided AI + limited review workflow',price:'~'+money(guided),detail:'You remain self-represented with structured AI drafting, records intake, and optional review.',cost:'Select exact casework tier next. Task AI suitability: '+fitBand(fit)+'.'},
-  {key:'solo',cls:'soloRoute',tag:'03  /  DIY SELF-REPRESENTATION',name:'Litigate solo without counsel',price:'$0 retainer',detail:'You manage rules, filing deadlines, and evidence directly; optional self-service tools.',cost:'Approx. '+diyHours+' personal hours ('+money(diyHours*state.hourly)+' time value) before court fees.'}
- ];
- for(const offer of offerings){
-  const btn=document.createElement('button');btn.type='button';btn.className='choice strategyChoice '+offer.cls;
-  const top=document.createElement('div');top.className='strategyTop';const tag=document.createElement('span');tag.className='strategyTag';tag.textContent=offer.tag;const price=document.createElement('span');price.className='strategyPrice';price.textContent=offer.price;top.append(tag,price);
-  const name=document.createElement('strong');name.textContent=offer.name;const detail=document.createElement('small');detail.textContent=offer.detail;const consequence=document.createElement('div');consequence.className='strategyConsequence';consequence.textContent=offer.cost;
-  btn.append(top,name,detail,consequence);
-  btn.addEventListener('click',()=>{state.answers[0]=offer.key;state.answers.length=1;state.intensity=offer.key==='ai'?50:offer.key==='solo'?10:0;choice=1;renderStep()});
-  x.appendChild(btn);
- }
- $('back').disabled=true;$('back').style.opacity=.4;
- $('hint').textContent='Cash retainers, personal hours, and procedural error risk all carry economic cost.';
-}
+  // Procedural / Rule 11 Strike Risk (Shah & Levy 2026; Magesh et al. 2025 [17-33%]; Dahl et al. 2024)
+  let strikeProb = 0.015;
+  if(isAttorney){
+    strikeProb = 0.01;
+  } else if(isAi && verify==='fast'){
+    // Unverified AI filings carry severe citation/procedural dismissal risk
+    strikeProb = clamp(0.16 + 0.03*s.complexity + (1 - fit)*0.08 + (state.opponent==='lawyer'?0.04:0), 0.17, 0.36);
+  } else if(!isAi && verify==='fast'){
+    // Bare-bones manual form against procedural rules
+    strikeProb = clamp(0.08 + 0.028*s.complexity + (state.opponent==='lawyer'?0.035:0), 0.08, 0.24);
+  } else if(has115a){
+    // 2-hour Kan. Sup. Ct. Rule 115A attorney audit catches fatal pleading/citation defects
+    strikeProb = clamp(0.02 + 0.006*s.complexity, 0.02, 0.055);
+  } else {
+    // Self-verified pro se (manual binder or PDF-checked AI)
+    strikeProb = clamp(0.035 + 0.012*s.complexity + (state.opponent==='lawyer'?0.015:0), 0.04, 0.12);
+  }
 
-function renderStep(){
- const op=options[choice];
- document.querySelector('.scene').classList.toggle('shortscene',choice>0);
- $('choiceReality').classList.toggle('hidden',choice!==0);
- $('caseAiFit').textContent=choice>=2?'ACTIVE PLAN: '+labels[state.answers[0]]+' · '+money(caseworkQuote(state.case,state.answers[0],Number(state.answers[1])).total)+' casework · '+money(state.budget)+' cash':'AI task fit: '+fitBand(state.case.aiFit)+' ('+state.case.aiTask+').';
- $('back').textContent=choice===1?'← Change route':'← Previous';
- $('stepLabel').textContent='Decision '+(choice+1)+' of 5';
- $('caseId').textContent='Scenario #'+String(state.case.id).padStart(3,'0')+' / '+CASES.length;
- $('progress').style.width=(choice/5*100)+'%';
- $('prompt').textContent=op.title;
- updateLiveTelemetry();
- $('choices').replaceChildren();
- if(choice===0){renderRepresentationChoices();return;}
- if(choice===1){renderCasework();$('back').disabled=false;$('back').style.opacity=1;return;}
- let vals=op.values;
- if(choice===4&&(state.case.flag==='criminal'||state.case.category==='Criminal / traffic'||(state.case.category==='Traffic / misdemeanor'&&/charge|misdemeanor/i.test(state.case.title)))){
-  vals=[['settle','Seek a negotiated disposition','A prosecutor must agree; otherwise a hearing proceeds.'],['hearing','Contest the charge at a hearing','Accept trial risk, cost and possible nonfinancial consequences.'],['walk','Accept an offered disposition','Modeled as an adverse negotiated transfer; a charged person cannot ignore court.']];
- }
- vals.forEach(([v,label,detail])=>{let b=document.createElement('button');b.className='choice';b.type='button';let strong=document.createElement('strong');strong.textContent=label;let small=document.createElement('small');small.textContent=detail;b.append(strong,small);b.addEventListener('click',()=>{
-  state.answers[choice]=v;state.answers.length=choice+1;
-  if(choice===0){state.intensity=v==='ai'?50:v==='solo'?10:0;}
-  choice++;if(choice===5){show('roll');return;}renderStep();
- });$('choices').appendChild(b)});
- $('back').disabled=choice===0;$('back').style.opacity=choice===0?.4:1;
- $('hint').textContent=choice===2?'Preparation labor raises reliability but consumes valued hours.':'Every choice shifts expected net payoff and bargaining leverage.';
-}
+  // Conditional Merits Win Probability (if hearing reached & not procedurally dismissed)
+  // Anchored to DOJ BJS cbjtsc05 Table 5 + Greiner et al. (2013) representation gap
+  const p0 = empiricalBaseMerit(s);
+  const oppAdv = {unassisted:0, ai:0.03, lawyer:0.075}[state.opponent] || 0;
+  let repShift;
+  if(isAttorney){
+    repShift = 0.11 + 0.018*s.complexity + (verify!=='fast'?0.025:0);
+  } else if(isAi){
+    const aiDraftGain = 0.055 * fit;
+    const verBonus = verify==='rule115a' ? 0.075 : verify==='verified' ? 0.035 : -0.045;
+    repShift = -0.055 + aiDraftGain + verBonus - 0.012*(s.complexity-2);
+  } else {
+    const verBonus = verify==='rule115a' ? 0.07 : verify==='verified' ? 0.03 : -0.05;
+    repShift = -0.065 + verBonus - 0.015*(s.complexity-2);
+  }
+  const pMerits = clamp(p0 + repShift - oppAdv, 0.10, 0.89);
+  // Effective unconditional hearing win rate accounting for procedural dismissal risk
+  const pEffective = clamp((1 - strikeProb) * pMerits, 0.06, 0.88);
 
-function lawyerScenario(s,rep,units,prep,bargain,final,hourly){
- const isAttorney=rep==='attorney',isGuided=rep==='ai';
- const q=caseworkQuote(s,rep,units),usesAI=q.units>0;
- const fit=s.aiFit??.6,aiPower=q.power;
- const prepHours={light:5,normal:15,deep:34}[prep];
- const skillAI=usesAI?fit*aiPower*(isGuided?.065:isAttorney?.014:.024):0;
- const verified=usesAI&&q.humanReview?.028*fit:0;
- const timeFactor=isAttorney?.42:(isGuided?1.12-.52*fit*aiPower:1.12-.22*fit*aiPower);
- const timeHours=Math.round(prepHours*timeFactor+s.complexity*(isAttorney?1.3:3-(isGuided?.9:.4)*fit*aiPower));
- const timeCost=timeHours*hourly,aiCash=q.total,attorneyCost=isAttorney?s.lawyer:0;
- const filing=s.side==='claim'?Math.round(75+34*s.complexity):Math.round(40+18*s.complexity);
- const prepCash=attorneyCost+aiCash+filing;
- const cashGap=Math.max(0,prepCash-state.budget);
- const financing=Math.round(cashGap*.09);
- const trialFee=Math.round(100+120*s.complexity+(isAttorney?s.lawyer*.28:60));
- const oppAdvantage={unassisted:0,ai:.025,lawyer:.055}[state.opponent]||0;
- const repEffect=isAttorney?.12:-.055+(isGuided?.025*fit:0);
- const unverifiedRisk=usesAI&&!isAttorney&&prep==='light'?(isGuided?.012:.038)*(1-fit)*aiPower:0;
- const p=clamp(s.base+repEffect+skillAI+verified+({light:-.045,normal:.025,deep:.07})[prep]-.010*(s.complexity-2)-oppAdvantage-unverifiedRisk,.10,.89);
- const fractions={cooperate:-.08,counter:.04,hard:.17};
- const settlementRatio=clamp(s.offer+fractions[bargain],.15,.85);
- const preparedAiBargaining=usesAI&&prep!=='light'?(isGuided?.04:.014)*fit*aiPower:0;
- const unverifiedAiBargaining=usesAI&&prep==='light'?.016*(1-fit)*aiPower:0;
- const settleChance=clamp(({cooperate:.86,counter:.63,hard:.31})[bargain]+(isAttorney?.04:0)-.03*(s.complexity-2)+(state.opponent==='lawyer'?.055:state.opponent==='ai'?.02:0)+preparedAiBargaining-unverifiedAiBargaining,.10,.96);
- const claim=s.side==='claim';const trialValue=claim?p*s.stakes:-(1-p)*s.stakes;
- const settleValue=claim?settlementRatio*s.stakes:-settlementRatio*s.stakes;
- const baseCost=prepCash+timeCost+financing;
- const winPayoff=claim?s.stakes:0,losePayoff=claim?0:-s.stakes;
- let expected,expectedCost;
- if(final==='walk'){expected=(claim?0:(s.flag==='criminal'?-settlementRatio*s.stakes:-s.stakes))-baseCost;expectedCost=baseCost;}
- else if(final==='hearing'){expected=trialValue-baseCost-trialFee;expectedCost=baseCost+trialFee;}
- else {expected=settleChance*settleValue+(1-settleChance)*trialValue-baseCost-(1-settleChance)*trialFee;expectedCost=baseCost+(1-settleChance)*trialFee;}
- return {p,baseCost,trialFee,prepCash,timeCost,timeHours,aiCash,attorneyCost,filing,cashGap,financing,settlementRatio,settleChance,claim,winPayoff,losePayoff,settleValue,expected,expectedCost,quote:q};
+  // Pre-Trial Settlement Probability & Share (NCSC Table 5 & AOUSC Table C-4 FY2025)
+  const isFlex = exitMode==='settle_flex';
+  const isFirm = exitMode==='settle_firm';
+  const triesSettle = isFlex || isFirm;
+  const settleShareShift = isFlex ? -0.08 : isFirm ? 0.09 : 0;
+  const credShift = isAttorney ? 0.05 : has115a ? 0.03 : (verify==='fast' ? -0.05 : 0.015*fit);
+  const settlementRatio = clamp(s.offer + settleShareShift + (s.side==='claim' ? credShift : -credShift), 0.15, 0.85);
+
+  let settleChance = 0;
+  if(triesSettle){
+    const baseSettle = isFlex ? 0.76 : 0.49;
+    const repSettle = isAttorney ? 0.07 : has115a ? 0.04 : (verify==='fast' ? -0.08 : 0.02);
+    const oppSettle = state.opponent==='lawyer' ? 0.05 : 0.01;
+    settleChance = clamp(baseSettle + repSettle + oppSettle - 0.025*(s.complexity-2), 0.15, 0.92);
+  }
+
+  // Partition [0, 1] into exact mutually exclusive empirical bands
+  let bandSettle = 0, bandStrike = 0, bandWin = 0, bandLose = 0;
+  if(exitMode==='walk'){
+    bandLose = 1;
+  } else if(triesSettle){
+    bandSettle = settleChance;
+    const rem = 1 - bandSettle;
+    bandStrike = rem * strikeProb;
+    bandWin = (rem - bandStrike) * pMerits;
+    bandLose = Math.max(0, 1 - bandSettle - bandStrike - bandWin);
+  } else {
+    bandStrike = strikeProb;
+    bandWin = (1 - bandStrike) * pMerits;
+    bandLose = Math.max(0, 1 - bandStrike - bandWin);
+  }
+
+  const claim = s.side==='claim';
+  const winPayoff = claim ? s.stakes : 0;
+  const losePayoff = claim ? 0 : -s.stakes;
+  const settleValue = claim ? settlementRatio*s.stakes : -settlementRatio*s.stakes;
+  const walkPayoff = claim ? 0 : (s.flag==='criminal' ? -settlementRatio*s.stakes : -s.stakes);
+  const walkCash = claim ? 0 : Math.round(filing*0.5);
+  const walkTime = Math.round(hourly * 2);
+
+  let expected, expectedCost;
+  if(exitMode==='walk'){
+    expectedCost = walkCash + walkTime;
+    expected = walkPayoff - expectedCost;
+  } else {
+    const baseCost = prepCash + timeCost;
+    expectedCost = baseCost + (1 - bandSettle)*trialFee;
+    const grossEV = bandSettle*settleValue + bandWin*winPayoff + (bandStrike + bandLose)*losePayoff;
+    expected = grossEV - expectedCost;
+  }
+
+  return {
+    p0, pMerits, p: pEffective, strikeProb,
+    bandSettle, bandStrike, bandWin, bandLose,
+    settleChance, settlementRatio, settleValue,
+    attorneyCost, aiToolCost, recordsCost, unbundledCost, aiCash, filing,
+    prepCash, timeHours, timeCost, baseCost: prepCash + timeCost, trialFee,
+    walkPayoff, walkCost: walkCash + walkTime,
+    claim, winPayoff, losePayoff, expected, expectedCost,
+    affordable: state.budget >= prepCash
+  };
 }
 
 function model(rep=state.answers[0]){
- const [,units,prep,bargain,final]=state.answers;
- return lawyerScenario(state.case,rep,Number(units)||0,prep,bargain,final,state.hourly);
+  const verify = state.answers[1] || 'verified';
+  const exitMode = state.answers[2] || 'settle_firm';
+  return evaluateScenario(state.case, rep, verify, exitMode, state.hourly);
 }
 
-function outcome(m,final,random){let event,proceeds,cost=m.baseCost;
- if(final==='walk'){event=m.claim?'Claim withdrawn':state.case.flag==='criminal'?'Accepted offered disposition':'Conceded / default assumed';proceeds=m.claim?0:state.case.flag==='criminal'?m.settleValue:m.losePayoff;}
- else if(final==='hearing'){const won=random<m.p;event=won?'Favorable hearing result':'Adverse hearing result';proceeds=won?m.winPayoff:m.losePayoff;cost+=m.trialFee;}
- else if(random<m.settleChance){event='Negotiated settlement';proceeds=m.settleValue;}
- else {const second=(random-m.settleChance)/(1-m.settleChance);const won=second<m.p;event=won?'Settlement failed → favorable hearing':'Settlement failed → adverse hearing';proceeds=won?m.winPayoff:m.losePayoff;cost+=m.trialFee;}
- return {event,proceeds,cost,net:proceeds-cost};
+function resolveRoll(m, exitMode, u){
+  if(exitMode==='walk'){
+    const event = m.claim ? 'Walked away before filing' : state.case.flag==='criminal' ? 'Accepted offered disposition' : 'Conceded / default judgment entered';
+    return {event, zone:'walk', proceeds:m.walkPayoff, cost:m.walkCost, net:m.walkPayoff-m.walkCost};
+  }
+  const c1 = m.bandSettle;
+  const c2 = c1 + m.bandStrike;
+  const c3 = c2 + m.bandWin;
+  if(u < c1){
+    return {
+      event:'Pre-Hearing Negotiated Settlement',
+      zone:'settle',
+      proceeds:m.settleValue,
+      cost:m.baseCost,
+      net:m.settleValue - m.baseCost
+    };
+  }
+  if(u < c2){
+    return {
+      event: state.answers[0]==='ai' && state.answers[1]==='fast'
+        ? 'Struck / Dismissed — Unverified AI & Procedural Defects'
+        : 'Procedural Dismissal Before Merits Ruling',
+      zone:'strike',
+      proceeds:m.losePayoff,
+      cost:m.baseCost + Math.round(m.trialFee*0.5),
+      net:m.losePayoff - (m.baseCost + Math.round(m.trialFee*0.5))
+    };
+  }
+  if(u < c3){
+    return {
+      event: m.bandSettle>0 ? 'Impasse → Won at Merits Hearing' : 'Won at Merits Hearing',
+      zone:'win',
+      proceeds:m.winPayoff,
+      cost:m.baseCost + m.trialFee,
+      net:m.winPayoff - (m.baseCost + m.trialFee)
+    };
+  }
+  return {
+    event: m.bandSettle>0 ? 'Impasse → Lost at Merits Hearing' : 'Lost at Merits Hearing',
+    zone:'lose',
+    proceeds:m.losePayoff,
+    cost:m.baseCost + m.trialFee,
+    net:m.losePayoff - (m.baseCost + m.trialFee)
+  };
 }
 
+function renderProbabilityBar(targetId, m, exitMode, rollVal){
+  const box=$(targetId);
+  if(exitMode==='walk'){
+    box.innerHTML=`
+      <div class="band-head">
+        <strong>NO COURT ROLL NEEDED · VOLUNTARY EXIT / CONCESSION</strong>
+        <span>Deterministic exit outcome</span>
+      </div>
+      <div class="smallnote">Because you chose to walk away / concede rather than contest the dispute, court variance is bypassed.</div>`;
+    return;
+  }
+  const segs=[
+    {key:'settle', label:'Settle', val:m.bandSettle, color:'#5ad8be'},
+    {key:'strike', label:'Procedural/Rule 11 Dismissal', val:m.bandStrike, color:'#f39c6b'},
+    {key:'win',    label:'Merits Win', val:m.bandWin, color:'#6ca6ff'},
+    {key:'lose',   label:'Merits Loss', val:m.bandLose, color:'#f28b94'}
+  ].filter(s=>s.val>0.002);
+
+  const rollMarker = rollVal!==null && rollVal!==undefined
+    ? `<div class="roll-needle" style="left:${(rollVal*100).toFixed(2)}%" title="Your CSPRNG Roll: ${(rollVal*100).toFixed(1)} / 100"></div>`
+    : '';
+  const rollText = rollVal!==null && rollVal!==undefined
+    ? `Your Roll: <strong>${(rollVal*100).toFixed(1)} / 100</strong>`
+    : `Percentile scale: <strong>0.0 → 100.0</strong>`;
+
+  let cum=0;
+  const legendHtml=segs.map(seg=>{
+    const lo=(cum*100).toFixed(0);
+    cum+=seg.val;
+    const hi=(cum*100).toFixed(0);
+    return `<span><i class="band-dot" style="background:${seg.color}"></i>${seg.label}: ${Math.round(seg.val*100)}% [${lo}–${hi}]</span>`;
+  }).join('');
+
+  box.innerHTML=`
+    <div class="band-head">
+      <strong>EMPIRICAL DISPOSITION BANDS [0–100]</strong>
+      <span>${rollText}</span>
+    </div>
+    <div class="band-bar-wrap">
+      <div class="band-bar">
+        ${segs.map(seg=>`<div class="band-seg" style="width:${(seg.val*100).toFixed(2)}%;background:${seg.color}" title="${seg.label}: ${(seg.val*100).toFixed(1)}%"></div>`).join('')}
+      </div>
+      ${rollMarker}
+    </div>
+    <div class="band-legend">${legendHtml}</div>`;
+}
+
+/* ==========================================================================
+   3-DECISION STEP RENDERERS
+   ========================================================================== */
+function updateLiveTelemetry(){
+  if(!state)return;
+  const s=state.case;
+  $('teleComplexity').textContent=`Complexity ${s.complexity}/5`;
+  $('teleMerit').textContent=pct(empiricalBaseMerit(s));
+
+  const rep=state.answers[0]||null;
+  const verify=state.answers[1]||'verified';
+  const exitMode=state.answers[2]||'settle_firm';
+  const filing=filingFeeFor(s);
+
+  if(rep){
+    const preview=evaluateScenario(s,rep,verify,exitMode,state.hourly);
+    $('teleCash').textContent=money(preview.prepCash);
+    $('teleTime').textContent=`${preview.timeHours}h (${money(preview.timeCost)})`;
+    $('teleStrike').textContent=pct(preview.strikeProb);
+    const ratio=state.budget>0?preview.prepCash/state.budget:1;
+    $('teleBudgetPct').textContent=preview.prepCash>state.budget
+      ?`${money(preview.prepCash-state.budget)} OVER`
+      :`${Math.round(ratio*100)}% of savings`;
+    const bar=$('teleBudgetBar');
+    bar.style.width=clamp(ratio*100,0,100)+'%';
+    bar.classList.toggle('over',preview.prepCash>state.budget);
+  } else {
+    $('teleCash').textContent=money(filing)+' filing';
+    $('teleTime').textContent='Choose DIY route →';
+    $('teleStrike').textContent='Depends on Step 2';
+    const ratio=state.budget>0?filing/state.budget:1;
+    $('teleBudgetPct').textContent=`${Math.round(ratio*100)}% (filing only)`;
+    const bar=$('teleBudgetBar');
+    bar.style.width=clamp(ratio*100,0,100)+'%';
+    bar.classList.toggle('over',filing>state.budget);
+  }
+
+  const trail=$('stepTrail');
+  trail.replaceChildren();
+  const stepTitles=['1. Route','2. Verify','3. Resolve'];
+  const shortAns=[
+    state.answers[0]?labels[state.answers[0]]:'Select…',
+    state.answers[1]?verifyLabels[state.answers[1]]:'—',
+    state.answers[2]?exitLabels[state.answers[2]]:'—'
+  ];
+  for(let i=0;i<3;i++){
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='trail-btn'+(i<choice?' done':i===choice?' current':'');
+    b.disabled=i>choice;
+    b.innerHTML=`<strong>${stepTitles[i]}</strong><span>${shortAns[i]}</span>`;
+    b.addEventListener('click',()=>{
+      if(i<choice){choice=i;state.answers.length=i;renderStep();}
+    });
+    trail.appendChild(b);
+  }
+}
+
+function renderStep1Route(){
+  const s=state.case, filing=filingFeeFor(s);
+  const fullUpfront=s.lawyer + filing;
+  const gap=Math.max(0, fullUpfront - state.budget);
+  const locked=!state.canAffordCounsel;
+  const banner=$('choiceReality');
+  banner.classList.remove('hidden');
+  banner.classList.toggle('affordable', !locked);
+
+  if(locked){
+    banner.innerHTML=`
+      <div class="lockoutHead">
+        <span>🚫 ATTORNEY RETAINER LOCKOUT · SHORT BY ${money(gap)}</span>
+        <span>Your Cash: ${money(state.budget)} vs. ${money(fullUpfront)} Needed</span>
+      </div>
+      <div class="lockoutBody">
+        Private civil counsel requires <strong>${money(s.lawyer)}</strong> upfront plus <strong>${money(filing)}</strong> filing fees. Under your <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf" target="_blank" rel="noopener">Fed SHED savings draw [PDF]</a>, <strong>you cannot afford an attorney</strong>. Like 76% of state civil dockets (<a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf" target="_blank" rel="noopener">NCSC 2015 [PDF]</a>), both remaining options are <strong>Do It Yourself (<em>Pro Se</em>)</strong>.
+      </div>`;
+  } else {
+    const eatPct=Math.round((s.lawyer/Math.max(1,s.stakes))*100);
+    banner.innerHTML=`
+      <div class="lockoutHead">
+        <span>${eatPct>=55?'⚠️ ECONOMIC SQUEEZE · RETAINER EATS '+eatPct+'% OF STAKES':'✓ TOP SAVINGS BRACKET · RETAINER AFFORDABLE'}</span>
+        <span>Your Cash: ${money(state.budget)} · Retainer + Filing: ${money(fullUpfront)}</span>
+      </div>
+      <div class="lockoutBody">
+        You drew a top household savings bracket (<a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf" target="_blank" rel="noopener">Fed SHED [PDF]</a>), so full counsel is unlocked—${eatPct>=55?`but paying <strong>${money(s.lawyer)}</strong> upfront on a <strong>${money(s.stakes)}</strong> dispute devours ${eatPct}% of the claim before hearing fees!`:`compare whether full counsel beats DIY <em>pro se</em> net of fees.`}
+      </div>`;
+  }
+
+  const mSolo=evaluateScenario(s,'solo','verified','settle_firm',state.hourly);
+  const mAi=evaluateScenario(s,'ai','verified','settle_firm',state.hourly);
+
+  const routes=[
+    {
+      key:'attorney',
+      cls:'attorneyRoute'+(locked?' lockedChoice':''),
+      locked,
+      tag:'OPTION A · LICENSED FULL REPRESENTATION',
+      price: locked ? `<span class="lockedBadge">PRICED OUT (${money(gap)} SHORT)</span>` : `${money(s.lawyer)} retainer + ${money(filing)} filing`,
+      name:'Hire Full Counsel',
+      detail:'Attorney drafts pleadings, manages discovery/rules, and argues in court (~3–8 hrs of your time).',
+      consequence: locked
+        ? `Unavailable: Civil lawyers do not extend unsecured credit for ${money(s.lawyer)} retainers (counterfactual still shown on your Report Card).`
+        : `Leaves ${money(state.budget - fullUpfront)} of your liquid savings before any hearing fee.`
+    },
+    {
+      key:'solo',
+      cls:'diyManualRoute',
+      locked:false,
+      tag:'OPTION B · DO IT YOURSELF (PRO SE — MANUAL)',
+      price:`$0 tools + ${money(filing)} filing`,
+      name:'Do It Yourself — Manual Self-Help (No AI)',
+      detail:'You represent yourself using court clerk forms, public rules, and manual exhibit preparation.',
+      consequence:`Zero software cost, but high personal labor (~${mSolo.timeHours} hrs = ${money(mSolo.timeCost)} time cost for a methodical file).`
+    },
+    {
+      key:'ai',
+      cls:'diyAiRoute',
+      locked:false,
+      tag:'OPTION C · DO IT YOURSELF (PRO SE — WITH AI)',
+      price:`$20 AI + ${money(filing)} filing`,
+      name:'Do It Yourself — Pro Se Assisted by AI',
+      detail:`Still 100% Do It Yourself in court—you sign every filing under Rule 11—but AI drafts pleadings and organizes ${s.aiTask}.`,
+      consequence:`Cuts drafting labor (~${mAi.timeHours} hrs vs. ${mSolo.timeHours} hrs manual; AI fit: ${fitBand(s.aiFit)}), but requires citation verification in Step 2.`
+    }
+  ];
+
+  const box=$('choices');
+  routes.forEach(r=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.disabled=r.locked;
+    btn.className='choice strategyChoice '+r.cls;
+    btn.innerHTML=`
+      <div class="strategyTop">
+        <span class="strategyTag">${r.tag}</span>
+        <span class="strategyPrice">${r.price}</span>
+      </div>
+      <strong>${r.name}</strong>
+      <small>${r.detail}</small>
+      <div class="strategyConsequence">${r.consequence}</div>`;
+    if(!r.locked){
+      btn.addEventListener('click',()=>{
+        state.answers=[r.key];
+        choice=1;
+        renderStep();
+      });
+    }
+    box.appendChild(btn);
+  });
+  $('back').disabled=true;
+  $('back').style.opacity=.4;
+  $('hint').textContent=locked?'Attorney locked by household cash constraint — pick Manual DIY or AI-Assisted DIY.':'Choose how you will appear in this dispute.';
+}
+
+function renderStep2Verify(){
+  const s=state.case, rep=state.answers[0], box=$('choices');
+  $('choiceReality').classList.add('hidden');
+  const filing=filingFeeFor(s);
+
+  let opts;
+  if(rep==='attorney'){
+    const mFast=evaluateScenario(s,'attorney','fast','settle_firm',state.hourly);
+    const mVer=evaluateScenario(s,'attorney','verified','settle_firm',state.hourly);
+    opts=[
+      {key:'fast', tag:'MINIMAL CLIENT TIME', price:`$0 extra · ~${mFast.timeHours} hrs`, locked:false,
+        name:'Hand Raw Files to Counsel',
+        detail:'Let the attorney sort raw messages and receipts without pre-indexing.',
+        consequence:`Your time cost: ${money(mFast.timeCost)} · Merits win odds: ${pct(mFast.pMerits)}.`},
+      {key:'verified', tag:'ORGANIZED CLIENT PACKET', price:`$0 extra · ~${mVer.timeHours} hrs`, locked:false,
+        name:'Deliver Chronological Evidence Binder to Counsel',
+        detail:'Index key dates, notices, and exhibits so your lawyer focuses strictly on legal strategy.',
+        consequence:`Your time cost: ${money(mVer.timeCost)} · Boosts merits win odds to ${pct(mVer.pMerits)}.`}
+    ];
+  } else {
+    const isAi = rep==='ai';
+    const mFast=evaluateScenario(s,rep,'fast','settle_firm',state.hourly);
+    const mVer=evaluateScenario(s,rep,'verified','settle_firm',state.hourly);
+    const m115=evaluateScenario(s,rep,'rule115a','settle_firm',state.hourly);
+    const lock115 = state.budget < m115.prepCash;
+    const gap115 = Math.max(0, m115.prepCash - state.budget);
+
+    opts=[
+      {
+        key:'fast',
+        tag: isAi ? 'OPTION A · UNVERIFIED AI DRAFT (HIGH RISK)' : 'OPTION A · BARE-BONES CLERK FORM',
+        price:`$0 extra · ~${mFast.timeHours} hrs (${money(mFast.timeCost)})`,
+        locked:false,
+        name: isAi ? 'File the AI Draft Fast Without Checking Citations' : 'File a Bare-Bones Form With Minimal Research',
+        detail: isAi
+          ? 'Paste AI-generated arguments directly. Saves hours, but commercial & public LLMs hallucinate legal authority 17%–82% of the time (Magesh et al. 2025; Dahl et al. 2024).'
+          : 'Submit a brief factual statement without researching statutory elements or local procedural rules.',
+        consequence:`⚠️ Procedural / Rule 11 dismissal risk: ${pct(mFast.strikeProb)} · Effective hearing win: ${pct(mFast.p)}.`
+      },
+      {
+        key:'verified',
+        tag: isAi ? 'OPTION B · SELF-VERIFIED PRO SE + AI' : 'OPTION B · METHODICAL MANUAL BINDER',
+        price:`$45 records · ~${mVer.timeHours} hrs (${money(mVer.timeCost)})`,
+        locked: state.budget < mVer.prepCash,
+        name: isAi ? 'Read & Verify Every Cited Opinion and Record Yourself' : 'Study Court Rules & Build an Indexed Exhibit Binder',
+        detail: isAi
+          ? 'Use AI for structure and timeline organization, then verify every case quote against actual PDFs and check D. Kan. / state procedural rules.'
+          : 'Manually read controlling rules, pull certified records ($45), and assemble labeled exhibits.',
+        consequence: state.budget < mVer.prepCash
+          ? `Short by ${money(mVer.prepCash - state.budget)} for records + filing.`
+          : `Cuts dismissal risk to ${pct(mVer.strikeProb)} · Effective hearing win: ${pct(mVer.p)}.`
+      },
+      {
+        key:'rule115a',
+        tag:'OPTION C · DIY PRO SE + UNBUNDLED LAWYER CHECK (KAN. RULE 115A)',
+        price: lock115 ? `<span class="lockedBadge">PRICED OUT (${money(gap115)} SHORT)</span>` : `+$545 ($500 lawyer + $45 records) · ~${m115.timeHours} hrs`,
+        locked: lock115,
+        name:'Add a 2-Hour Limited-Scope Attorney Audit ($500 Flat Fee)',
+        detail:'You still appear pro se, but pay a licensed attorney for 2 hours under Kan. Sup. Ct. Rule 115A to audit jurisdiction, elements, and citations before filing.',
+        consequence: lock115
+          ? `Unavailable: Requires ${money(m115.prepCash)} total cash (${money(filing)} filing + $545), exceeding your ${money(state.budget)} savings.`
+          : `Lowest pro se dismissal risk (${pct(m115.strikeProb)}) · Effective hearing win: ${pct(m115.p)}.`
+      }
+    ];
+  }
+
+  opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.disabled=o.locked;
+    btn.className='choice strategyChoice'+(o.locked?' lockedChoice':' diyAiRoute');
+    btn.innerHTML=`
+      <div class="strategyTop">
+        <span class="strategyTag">${o.tag}</span>
+        <span class="strategyPrice">${o.price}</span>
+      </div>
+      <strong>${o.name}</strong>
+      <small>${o.detail}</small>
+      <div class="strategyConsequence">${o.consequence}</div>`;
+    if(!o.locked){
+      btn.addEventListener('click',()=>{
+        state.answers[1]=o.key;
+        state.answers.length=2;
+        choice=2;
+        renderStep();
+      });
+    }
+    box.appendChild(btn);
+  });
+  $('back').disabled=false;
+  $('back').style.opacity=1;
+  $('hint').textContent='Under Rule 11 and D. Kan. Standing Order 26-01, self-represented litigants bear full responsibility for every citation.';
+}
+
+function renderStep3Resolve(){
+  const s=state.case, rep=state.answers[0], verify=state.answers[1], box=$('choices');
+  $('choiceReality').classList.add('hidden');
+  const isCrim = s.flag==='criminal'||s.category==='Criminal / traffic'||(s.category==='Traffic / misdemeanor'&&/charge|misdemeanor/i.test(s.title));
+
+  const mFlex=evaluateScenario(s,rep,verify,'settle_flex',state.hourly);
+  const mFirm=evaluateScenario(s,rep,verify,'settle_firm',state.hourly);
+  const mHear=evaluateScenario(s,rep,verify,'hearing',state.hourly);
+  const mWalk=evaluateScenario(s,rep,verify,'walk',state.hourly);
+
+  const settleVerb = s.side==='claim' ? 'recover' : 'pay';
+  const opts=[
+    {
+      key:'settle_flex',
+      tag:'01 · PRAGMATIC PRE-HEARING SETTLEMENT',
+      price:`${pct(mFlex.settleChance)} settle odds · EV ${money(mFlex.expected)}`,
+      name: isCrim ? 'Seek an Early Negotiated Plea / Diversion' : `Offer a Pragmatic Compromise (~${money(Math.abs(mFlex.settleValue))} ${settleVerb})`,
+      detail:`High chance (${pct(mFlex.settleChance)}) of resolving before incurring the ${money(mFlex.trialFee)} hearing cost; if talks fail, proceed to hearing.`,
+      consequence:`Expected net result: ${money(mFlex.expected)} (saves hearing fee when settled).`
+    },
+    {
+      key:'settle_firm',
+      tag:'02 · FIRM DEMAND / COUNTEROFFER',
+      price:`${pct(mFirm.settleChance)} settle odds · EV ${money(mFirm.expected)}`,
+      name: isCrim ? 'Hold Out for Favorable Reduction (Else Hearing)' : `Hold Firm for Better Terms (~${money(Math.abs(mFirm.settleValue))} ${settleVerb})`,
+      detail:`Demands stronger terms (${pct(mFirm.settlementRatio)} of stakes), lowering settlement odds to ${pct(mFirm.settleChance)} and sending impasses to the judge.`,
+      consequence:`Expected net result: ${money(mFirm.expected)} · Hearing win if impasse: ${pct(mFirm.p)}.`
+    },
+    {
+      key:'hearing',
+      tag:'03 · ADJUDICATION ON THE MERITS',
+      price:`0% settle · +${money(mHear.trialFee)} hearing cost · EV ${money(mHear.expected)}`,
+      name:'Bypass Settlement → Take Straight to a Hearing',
+      detail:`Reject compromise offers and put the full ${money(s.stakes)} dispute before the court (only 0.4%–4% of civil filings reach trial in AOUSC/NCSC data).`,
+      consequence:`Expected net result: ${money(mHear.expected)} · Merits win: ${pct(mHear.bandWin)} | Dismissal: ${pct(mHear.bandStrike)} | Loss: ${pct(mHear.bandLose)}.`
+    },
+    {
+      key:'walk',
+      tag:'04 · EXIT / CONCEDE NOW',
+      price:`Stop outlays · EV ${money(mWalk.expected)}`,
+      name: s.side==='claim' ? 'Drop the Claim & Walk Away ($0 Recovery)' : (isCrim ? 'Accept Standard Penalty Immediately' : `Concede / Default (${money(mWalk.walkPayoff)} Exposure)`),
+      detail: s.side==='claim'
+        ? 'Lump it: abandon a potentially valid claim rather than spend liquid cash and personal hours.'
+        : 'Do not contest the opposing claim (93% of state default judgments hit unrepresented defendants; NCSC 2015).',
+      consequence:`Deterministic net result: ${money(mWalk.expected)}.`
+    }
+  ];
+
+  opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='choice strategyChoice diyManualRoute';
+    btn.innerHTML=`
+      <div class="strategyTop">
+        <span class="strategyTag">${o.tag}</span>
+        <span class="strategyPrice">${o.price}</span>
+      </div>
+      <strong>${o.name}</strong>
+      <small>${o.detail}</small>
+      <div class="strategyConsequence">${o.consequence}</div>`;
+    btn.addEventListener('click',()=>{
+      state.answers[2]=o.key;
+      state.answers.length=3;
+      const m=model();
+      renderProbabilityBar('preRollBands', m, o.key, null);
+      show('roll');
+    });
+    box.appendChild(btn);
+  });
+  $('back').disabled=false;
+  $('back').style.opacity=1;
+  $('hint').textContent='Compare expected value (EV) before rolling the empirical court outcome.';
+}
+
+function renderStep(){
+  const prompts=[
+    '1. Can you afford counsel, or how will you do it yourself?',
+    '2. How will you prepare and verify your filings?',
+    '3. Settle at the table, go to a hearing, or walk away?'
+  ];
+  document.querySelector('.scene').classList.toggle('shortscene',choice>0);
+  $('stepLabel').textContent=`Decision ${choice+1} of 3`;
+  $('caseId').textContent=`Scenario #${String(state.case.id).padStart(3,'0')} / ${CASES.length}`;
+  $('progress').style.width=((choice/3)*100)+'%';
+  $('prompt').textContent=prompts[choice];
+  $('back').textContent=choice===1?'← Change Route':'← Previous';
+  updateLiveTelemetry();
+  $('choices').replaceChildren();
+  if(choice===0) renderStep1Route();
+  else if(choice===1) renderStep2Verify();
+  else renderStep3Resolve();
+}
+
+/* ==========================================================================
+   CRYPTOGRAPHIC ROLL & EMPIRICAL REPORT CARD
+   ========================================================================== */
 let timer=null;
 function roll(){
- if(animating)return;
- state.noise=getRandom();animating=true;$('rollButton').disabled=true;$('edit').disabled=true;
- const d=$('die');d.classList.add('rolling');let count=0;
- timer=setInterval(()=>{
-  d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][randint(0,5)];count++;
-  if(count>=12){
-   clearInterval(timer);d.classList.remove('rolling');animating=false;
-   const m=model(),o=outcome(m,state.answers[4],state.noise);
-   renderReport(m,o);show('report');
-   $('rollButton').disabled=false;$('edit').disabled=false;
-  }
- },90);
+  if(animating)return;
+  state.noise=getRandom();
+  animating=true;
+  $('rollButton').disabled=true;
+  $('edit').disabled=true;
+  const d=$('die');
+  d.classList.add('rolling');
+  let count=0;
+  timer=setInterval(()=>{
+    d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][randint(0,5)];
+    count++;
+    if(count>=10){
+      clearInterval(timer);
+      d.classList.remove('rolling');
+      animating=false;
+      const m=model(), o=resolveRoll(m, state.answers[2], state.noise);
+      renderReport(m,o);
+      show('report');
+      $('rollButton').disabled=false;
+      $('edit').disabled=false;
+    }
+  },80);
 }
 
 function renderCostStack(m,o){
- const hearingUsed=o.cost>m.baseCost?m.trialFee:0;
- const parts=[
-  {label:'Counsel',val:m.attorneyCost,color:'#f3c677'},
-  {label:'Casework/AI',val:m.aiCash,color:'#5ad8be'},
-  {label:'Filing/Hearing',val:m.filing+hearingUsed,color:'#7aa8ff'},
-  {label:'Personal Time',val:m.timeCost,color:'#b497ff'},
-  {label:'Shortfall Fin.',val:m.financing,color:'#f28b94'}
- ].filter(p=>p.val>0);
- const total=parts.reduce((s,p)=>s+p.val,0)||1;
- $('costCompTotal').textContent=money(o.cost)+' total';
- const stack=$('costStack'),leg=$('costLegend');
- stack.replaceChildren();leg.replaceChildren();
- parts.forEach(p=>{
-  const seg=document.createElement('div');
-  seg.className='cost-seg';
-  seg.style.width=Math.max(2,p.val/total*100)+'%';
-  seg.style.background=p.color;
-  seg.title=`${p.label}: ${money(p.val)}`;
-  stack.appendChild(seg);
-  const item=document.createElement('span');
-  item.innerHTML=`<i class="cost-dot" style="background:${p.color}"></i>${p.label}: ${money(p.val)}`;
-  leg.appendChild(item);
- });
+  const hearingAdded = Math.max(0, o.cost - m.baseCost);
+  const parts=[
+    {label:'Attorney Retainer', val:m.attorneyCost, color:'#f3c677'},
+    {label:'Rule 115A Check', val:m.unbundledCost, color:'#5ad8be'},
+    {label:'AI & Records', val:m.aiToolCost+m.recordsCost, color:'#4dc4ff'},
+    {label:'Court/Hearing Fees', val:(state.answers[2]==='walk'?o.cost-Math.round(state.hourly*2):m.filing+hearingAdded), color:'#7aa8ff'},
+    {label:`Your Time (${state.answers[2]==='walk'?2:m.timeHours}h)`, val:(state.answers[2]==='walk'?Math.round(state.hourly*2):m.timeCost), color:'#b497ff'}
+  ].filter(p=>p.val>0);
+  const total=parts.reduce((acc,p)=>acc+p.val,0)||1;
+  $('costCompTotal').textContent=money(o.cost)+' total resource cost';
+  const stack=$('costStack'), leg=$('costLegend');
+  stack.replaceChildren();
+  leg.replaceChildren();
+  parts.forEach(p=>{
+    const seg=document.createElement('div');
+    seg.className='cost-seg';
+    seg.style.width=Math.max(2,p.val/total*100)+'%';
+    seg.style.background=p.color;
+    seg.title=`${p.label}: ${money(p.val)}`;
+    stack.appendChild(seg);
+    const item=document.createElement('span');
+    item.innerHTML=`<i class="cost-dot" style="background:${p.color}"></i>${p.label}: ${money(p.val)}`;
+    leg.appendChild(item);
+  });
+}
+
+function renderDiceDocumentation(m){
+  const s=state.case;
+  const bjsRaw=bjsPlaintiffWinRate(s);
+  const rollPct=state.noise!==null?(state.noise*100).toFixed(2):'—';
+  $('diceMethodology').innerHTML=`
+    <p style="margin:0 0 6px"><strong>1. True Uniform CSPRNG Draw:</strong> Your browser drew <code>U = ${rollPct} / 100</code> via <code>window.crypto.getRandomValues(new Uint32Array(1))</code> (32-bit cryptographic entropy, zero server calls).</p>
+    <ul>
+      <li><strong>Household Savings Draw (${money(state.budget)} — ${(state.shedRoll*100).toFixed(1)}th pct):</strong> Sampled directly from <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf" target="_blank" rel="noopener">Federal Reserve SHED Report (May 2026), Table 26 [PDF]</a> (<em>N</em> = 12,934 U.S. adults: 18% &lt;$100; 50% &lt;$2,000; 62% &lt;$5,000). Because counsel required ${money(s.lawyer+m.filing)} upfront, <strong>${pct(sharePricedOut(s.lawyer+m.filing))} of U.S. adults</strong> are priced out of full representation in this exact dispute.</li>
+      <li><strong>Opposing Counsel Draw (${state.opponent} — ${(state.oppRoll*100).toFixed(1)}th pct):</strong> Sampled from <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf" target="_blank" rel="noopener">NCSC Landscape of Civil Litigation (2015), Table 11 [PDF]</a> (<em>N</em> = 649,811 state civil cases; ${pct(state.oppLawyerProb)} opposing counsel rate for your side &amp; docket), with unrepresented AI adoption informed by <a href="../research/scholarship/GenAI_Courts.pdf" target="_blank" rel="noopener">Arifov et al. (2026) [PDF]</a>.</li>
+      <li><strong>Pre-Hearing Settlement Band (${pct(m.bandSettle)}):</strong> Calibrated to <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf" target="_blank" rel="noopener">NCSC Table 5 [PDF]</a> and <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf" target="_blank" rel="noopener">AOUSC Table C-4 (FY2025) [PDF]</a> (<em>N</em> = 407,379 federal terminations; 99.6% pre-trial termination).</li>
+      <li><strong>Procedural / Rule 11 Dismissal Band (${pct(m.bandStrike)} overall; ${pct(m.strikeProb)} if un-settled):</strong> Calibrated to <a href="../research/scholarship/Legal_RAG_Hallucinations.pdf" target="_blank" rel="noopener">Magesh et al. (2025) [PDF]</a> (17%–33% commercial legal RAG error), <a href="../research/scholarship/Hallucinations_JLA.pdf" target="_blank" rel="noopener">Dahl et al. (2024) [PDF]</a>, and <a href="../research/scholarship/Pro_Se_Automation.pdf" target="_blank" rel="noopener">Shah &amp; Levy (2026) [PDF]</a>, mitigated by self-verification or a 2-hour <a href="../research/rules-and-orders/Kan.%20Sup.%20Ct.%20Rule%20115A.Pdf" target="_blank" rel="noopener">Kan. Sup. Ct. Rule 115A [PDF]</a> review.</li>
+      <li><strong>Merits Hearing Win Rate (${pct(m.pMerits)} conditional; ${pct(m.bandWin)} overall band):</strong> Anchored 50/50 to <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf" target="_blank" rel="noopener">DOJ BJS Civil Bench &amp; Jury Trials Table 5 [PDF]</a> (<em>N</em> = 26,948 state trials; ${pct(bjsRaw)} plaintiff win base for ${'this dispute class'}) and scenario facts (${pct(s.base)}), shifted by representation asymmetry (<a href="../research/scholarship/ARTICLE_%20The%20Limits%20of%20Unbundled%20Legal%20Assistance_%20A%20Randomized%20Study%20in%20a%20Massachusetts%20District%20Co.Pdf" target="_blank" rel="noopener">Greiner et al. 2013 [PDF]</a>).</li>
+    </ul>`;
 }
 
 function syncWhatIfDefaults(){
- if(!state||state.answers.length<5)return;
- $('wiRep').value=state.answers[0];
- const u=String(state.intensity);
- if([...$('wiUnits').options].some(o=>o.value===u))$('wiUnits').value=u;
- else $('wiUnits').value=state.intensity>=80?'100':state.intensity>=40?'55':'0';
- $('wiPrep').value=state.answers[2];
- const combo=`${state.answers[3]}:${state.answers[4]}`;
- if([...$('wiBargain').options].some(o=>o.value===combo))$('wiBargain').value=combo;
- else $('wiBargain').value=state.answers[4]==='hearing'?'counter:hearing':state.answers[4]==='walk'?'counter:walk':'counter:settle';
- updateWhatIf();
+  if(!state||state.answers.length<3)return;
+  $('wiRep').value=state.answers[0];
+  $('wiVerify').value=state.answers[1];
+  $('wiExit').value=state.answers[2];
+  updateWhatIf();
 }
 
 function updateWhatIf(){
- if(!state||state.answers.length<5)return;
- const baseM=model();
- const rep=$('wiRep').value;
- const units=Number($('wiUnits').value)||0;
- const prep=$('wiPrep').value;
- const [bargain,final]=$('wiBargain').value.split(':');
- const cf=lawyerScenario(state.case,rep,units,prep,bargain,final,state.hourly);
- const delta=cf.expected-baseM.expected;
- $('wiExpected').textContent=money(cf.expected);
- $('wiExpected').className=cf.expected>=0?'good':'bad';
- $('wiDelta').textContent=(delta>=0?'+':'')+money(delta);
- $('wiDelta').className=delta>=0?'good':'bad';
- $('wiWin').textContent=pct(cf.p);
- $('wiSettle').textContent=final==='settle'?pct(cf.settleChance):(final==='hearing'?'0% (Trial)':'—');
+  if(!state||state.answers.length<3)return;
+  const baseM=model();
+  const rep=$('wiRep').value;
+  const verify=$('wiVerify').value;
+  const exitMode=$('wiExit').value;
+  const cf=evaluateScenario(state.case,rep,verify,exitMode,state.hourly);
+  const delta=cf.expected-baseM.expected;
+  $('wiExpected').textContent=money(cf.expected);
+  $('wiExpected').className=cf.expected>=0?'good':'bad';
+  $('wiDelta').textContent=(delta>=0?'+':'')+money(delta);
+  $('wiDelta').className=delta>=0?'good':'bad';
+  $('wiWin').textContent=pct(cf.p);
+  $('wiSettle').textContent=pct(cf.strikeProb);
 }
 
 function renderReport(m,o){
- $('outcomeStatus').textContent=o.event;
- $('outcomeStatus').className='resultstatus '+(o.net>=0?'good':'bad');
- $('outcomeDesc').textContent=`#${String(state.case.id).padStart(3,'0')} ${state.case.title} · ${labels[state.answers[0]]} · Cash ${money(state.budget)} · Time ${money(state.hourly)}/hr`;
- $('actual').textContent=money(o.net);$('actual').className='num '+(o.net>=0?'good':'bad');
- $('expected').textContent=money(m.expected);$('expected').className='num '+(m.expected>=0?'good':'bad');
- $('totalcost').textContent=money(o.cost);
- $('chance').textContent=pct(m.p);
- renderCostStack(m,o);
- const difference=o.net-m.expected;
- const goodOrBad=difference>=0?'above':'below';
- const txt=state.answers[4]==='walk'?'You exited rather than absorb trial fee exposure.':state.answers[4]==='settle'?'Your bargaining posture shaped both settlement probability and transfer share.':'You bypassed settlement talks and accepted full adjudication variance.';
- const fitSummary=`AI task suitability: ${fitBand(state.case.aiFit)} (${state.case.aiTask}). Casework tier: ${state.intensity}/100 (${money(m.aiCash)}).`;
- $('takeaway').textContent=`${txt} Realized net finished ${money(Math.abs(difference))} ${goodOrBad} ex ante expectation. A legally meritorious claim can still yield negative net return once transaction costs are priced. ${fitSummary}`;
- const comparisons=['attorney','ai','solo'].map(rep=>{const cm=model(rep);return {rep,p:cm.p,cost:cm.expectedCost,expected:cm.expected};});
- $('comparisons').replaceChildren();
- comparisons.forEach(x=>{
-  const tr=document.createElement('tr');
-  const c1=document.createElement('td');c1.textContent=labels[x.rep]+(x.rep===state.answers[0]?' (yours)':'');
-  const c2=document.createElement('td');c2.textContent=pct(x.p);
-  const c3=document.createElement('td');c3.textContent=money(x.cost);
-  const c4=document.createElement('td');c4.textContent=money(x.expected);
-  if(x.rep===state.answers[0]){[c1,c2,c3,c4].forEach(el=>el.style.color='var(--mint)');}
-  tr.append(c1,c2,c3,c4);$('comparisons').appendChild(tr);
- });
- const best=comparisons.reduce((a,b)=>a.expected>=b.expected?a:b);
- $('breakdown').textContent=`Liquid cash: ${money(state.budget)}. Attorney fee: ${money(m.attorneyCost)}; AI/casework capital: ${money(m.aiCash)} (platform ${money(m.quote.platform)}, coordination ${money(m.quote.guidance)}, investigation/evidence ${money(m.quote.evidence)}, human review ${money(m.quote.review)}); filing/admin: ${money(m.filing)}; liquidity shortfall: ${money(m.cashGap)} (modeled financing friction: ${money(m.financing)}); personal labor: ${m.timeHours}h × ${money(state.hourly)}/hr = ${money(m.timeCost)}; ${state.answers[4]==='walk'?'no hearing fee':`hearing fee if reached: ${money(m.trialFee)}`}. Settlement odds: ${pct(m.settleChance)}. Opposing posture: ${state.opponent}. Percentile draw: ${state.noise===null?'not drawn':(state.noise*100).toFixed(2)+'%'}. Highest expected-net route holding other choices constant: ${labels[best.rep]} (${money(best.expected)}). Stylization note: parameters illustrate Coasean transaction-cost thresholds and Galanter asymmetry—not empirical forecasts.`;
- syncWhatIfDefaults();
- window.lastResult=`Coase Engine | #${state.case.id} ${state.case.title}\n${o.event}\nRepresentation: ${labels[state.answers[0]]}\nRealized net: ${money(o.net)} | Expected net: ${money(m.expected)} | Cost: ${money(o.cost)} | Hearing win p: ${pct(m.p)}\nIllustrative Law & Economics simulation — kaso.law/econ/play.html`;
+  $('outcomeStatus').textContent=o.event;
+  $('outcomeStatus').className='resultstatus '+(o.net>=0?'good':'bad');
+  $('outcomeDesc').textContent=`#${String(state.case.id).padStart(3,'0')} ${state.case.title} · ${labels[state.answers[0]]} (${verifyLabels[state.answers[1]]}) · Savings ${money(state.budget)} · Time ${money(state.hourly)}/hr`;
+
+  renderProbabilityBar('postRollBands', m, state.answers[2], state.noise);
+
+  $('actual').textContent=money(o.net);
+  $('actual').className='num '+(o.net>=0?'good':'bad');
+  $('expected').textContent=money(m.expected);
+  $('expected').className='num '+(m.expected>=0?'good':'bad');
+  $('totalcost').textContent=money(o.cost);
+  $('chance').textContent=pct(m.p);
+  renderCostStack(m,o);
+
+  const diff=o.net-m.expected;
+  const lockMsg = !state.canAffordCounsel
+    ? `Because your ${money(state.budget)} savings could not cover the ${money(state.case.lawyer)} attorney retainer, you were structurally forced pro se.`
+    : `Even with ${money(state.budget)} in liquid savings, transaction costs shaped your net recovery.`;
+  $('takeaway').textContent=`${lockMsg} Your CSPRNG roll (${(state.noise*100).toFixed(1)} / 100) landed in "${o.event}", finishing ${money(Math.abs(diff))} ${diff>=0?'above':'below'} your ex ante expected net (${money(m.expected)}).`;
+
+  const compRows=[
+    {rep:'solo', verify: state.answers[0]==='solo'?state.answers[1]:'verified', label:'DIY Pro Se — Manual'},
+    {rep:'ai',   verify: state.answers[0]==='ai'?state.answers[1]:'verified',   label:'DIY Pro Se + Verified AI'},
+    {rep:'ai',   verify:'rule115a', label:'DIY + AI + Rule 115A ($500)', is115:true},
+    {rep:'attorney', verify:'verified', label: state.canAffordCounsel ? 'Full Attorney' : 'Full Attorney (Priced Out*)'}
+  ];
+  $('comparisons').replaceChildren();
+  compRows.forEach(r=>{
+    const cm=evaluateScenario(state.case, r.rep, r.verify, state.answers[2], state.hourly);
+    const isMine = r.rep===state.answers[0] && r.verify===state.answers[1];
+    const tr=document.createElement('tr');
+    const c1=document.createElement('td');
+    c1.textContent=r.label+(isMine?' ✓':'');
+    const c2=document.createElement('td'); c2.textContent=pct(cm.p);
+    const c3=document.createElement('td'); c3.textContent=money(cm.expectedCost);
+    const c4=document.createElement('td'); c4.textContent=money(cm.expected);
+    if(isMine){[c1,c2,c3,c4].forEach(el=>{el.style.color='var(--mint)';el.style.fontWeight='700';});}
+    else if(r.rep==='attorney' && !state.canAffordCounsel){c1.style.color='var(--red)';}
+    tr.append(c1,c2,c3,c4);
+    $('comparisons').appendChild(tr);
+  });
+
+  renderDiceDocumentation(m);
+  $('breakdown').textContent=`Scenario #${state.case.id} (${state.case.category}, complexity ${state.case.complexity}/5). Stakes: ${money(state.case.stakes)}. Counsel quote: ${money(state.case.lawyer)}; filing fee: ${money(m.filing)}; AI/records/Rule 115A cash: ${money(m.aiCash)}; personal time: ${m.timeHours}h × ${money(state.hourly)}/hr = ${money(m.timeCost)}; hearing fee if reached: ${money(m.trialFee)}. Conditional merits win p: ${pct(m.pMerits)}; procedural dismissal risk: ${pct(m.strikeProb)}; effective hearing win: ${pct(m.p)}; pre-hearing settlement chance: ${pct(m.settleChance)} at ${pct(m.settlementRatio)} of stakes.`;
+  syncWhatIfDefaults();
+
+  window.lastResult=`Coase Engine | #${state.case.id} ${state.case.title}\n${o.event} (Roll ${(state.noise*100).toFixed(1)}/100)\nPathway: ${labels[state.answers[0]]} · ${verifyLabels[state.answers[1]]}${!state.canAffordCounsel?' [Priced Out of Counsel]':''}\nRealized Net: ${money(o.net)} | Expected Net: ${money(m.expected)} | Total Cost: ${money(o.cost)}\nkaso.law/econ/play.html`;
+}
+
+/* ==========================================================================
+   BRIDGE TO MULTI-STAGE DECISION TREE (explorer.html)
+   ========================================================================== */
+function openExplorer(){
+  const q=new URLSearchParams();
+  if(state&&state.answers.length===3){
+    const m=model();
+    const u=state.noise??0.5;
+    const o=resolveRoll(m,state.answers[2],u);
+    const rep=state.answers[0], verify=state.answers[1], exitMode=state.answers[2];
+    const aiUnits = rep==='ai' ? (verify==='rule115a'?90:verify==='verified'?70:35) : (verify==='rule115a'?40:0);
+    const legacyBargain = exitMode==='settle_flex'?'cooperate':exitMode==='settle_firm'?'hard':'counter';
+    const legacyExit = exitMode.startsWith('settle')?'settle':exitMode;
+    q.set('from','play');
+    q.set('case',String(state.case.id));
+    q.set('rep',rep);
+    q.set('verify',verify);
+    q.set('locked',state.canAffordCounsel?'0':'1');
+    q.set('ai',aiUnits===0?'none':aiUnits<=40?'basic':'boost');
+    q.set('aiunits',String(aiUnits));
+    q.set('aicost',String(m.aiCash));
+    q.set('prep',verify==='fast'?'light':verify==='rule115a'?'deep':'normal');
+    q.set('bargain',legacyBargain);
+    q.set('exit',legacyExit);
+    q.set('budget',String(state.budget));
+    q.set('hourly',String(state.hourly));
+    q.set('opp',state.opponent);
+    q.set('win',m.p.toFixed(5));
+    q.set('settle',(m.settleChance||0.5).toFixed(5));
+    q.set('time',String(m.timeCost));
+    q.set('cost',String(o.cost));
+    q.set('expected',m.expected.toFixed(2));
+    q.set('actual',o.net.toFixed(2));
+    q.set('outcome',o.event);
+    q.set('draw',u.toFixed(7));
+  }
+  location.assign('./explorer.html'+(q.toString()?'?'+q.toString():''));
 }
 
 $('casePicker').addEventListener('change',updatePreview);
 $('shufflePreview').addEventListener('click',()=>{
- const opts=[...$('casePicker').options];
- if(opts.length){$('casePicker').value=chooseRandom(opts).value;updatePreview();}
+  const opts=[...$('casePicker').options];
+  if(opts.length){$('casePicker').value=chooseRandom(opts).value;updatePreview();}
 });
 $('start').addEventListener('click',()=>newCase());
 $('startSelected').addEventListener('click',()=>newCase(Number($('casePicker').value)||1));
 $('rerollCaseBtn').addEventListener('click',()=>newCase());
-$('back').addEventListener('click',()=>{if(choice>0){choice--;state.answers.length=choice;renderStep()}});
-$('edit').addEventListener('click',()=>{choice=4;state.answers.length=4;show('game');renderStep()});
+$('back').addEventListener('click',()=>{if(choice>0){choice--;state.answers.length=choice;renderStep();}});
+$('edit').addEventListener('click',()=>{choice=2;state.answers.length=2;show('game');renderStep();});
 $('rollButton').addEventListener('click',roll);
 $('again').addEventListener('click',()=>newCase());
 $('replaySame').addEventListener('click',()=>{if(state?.case?.id)newCase(state.case.id);else newCase();});
 $('present').addEventListener('click',()=>show('presenter'));
-$('share').addEventListener('click',async()=>{let txt=window.lastResult;try{await navigator.clipboard.writeText(txt);$('share').textContent='Copied ✓';setTimeout(()=>{$('share').textContent='Copy Summary'},1800);}catch(e){prompt('Copy your result:',txt)}});
-['wiRep','wiUnits','wiPrep','wiBargain'].forEach(id=>$(id).addEventListener('change',updateWhatIf));
+$('share').addEventListener('click',async()=>{
+  const txt=window.lastResult;
+  try{await navigator.clipboard.writeText(txt);$('share').textContent='Copied ✓';setTimeout(()=>{$ ('share').textContent='Copy Summary';},1800);}
+  catch(e){prompt('Copy your result:',txt);}
+});
+['wiRep','wiVerify','wiExit'].forEach(id=>$(id).addEventListener('change',updateWhatIf));
 $('resetWhatIf').addEventListener('click',syncWhatIfDefaults);
-
-function explorerSeed(){
- if(!state||!state.answers||state.answers.length!==5)return null;
- const m=model(),s=state.case, rep=state.answers[0],tier=state.answers[1];
- const exAI=clamp(Number(tier)||0,0,100);
- const repPercent=rep==='attorney'?100:0;
- const myAI=exAI;
- const role=s.side==='claim'?'plaintiff':'defense';
- const plaintiffP=clamp(role==='defense'?1-m.p:m.p,.05,.95);
- const oppMode=state.opponent==='ai'?(myAI>0?'symmetric':'asymmetric_repeat'):(myAI>0?'asymmetric_player':'symmetric');
- const context=`${s.description} You chose ${labels[rep]}; AI tier ${tier}; ${state.answers[2]} preparation; ${state.answers[3]} bargaining; ${state.answers[4]} final strategy. Hypothetical classroom case.`;
- const injected={
-  id:'coase_game_'+s.id, short:'Your case #'+s.id,
-  caseType:s.flag==='criminal'||s.category==='Criminal / traffic'||(s.category==='Traffic / misdemeanor'&&/charge|misdemeanor/i.test(s.title))?'criminal':'civil',
-  title:s.title,domain:s.category,context,
-  V:s.stakes,p:plaintiffP,pStage2:m.settleChance,C0:s.lawyer,
-  proseTimeBase:Math.max(150,Math.round(m.timeCost)),filingFee:m.filing,
-  defendantV:s.stakes,defendantC0:Math.max(500,Math.round(s.lawyer*.70)),
-  publicCostBase:220+260*s.complexity,deterrenceWeight:1.0+s.complexity*.08,
-  victimImpact:'The user\u2019s choices alter personal expected payoffs; nonmonetary interests may be far more important.',
-  publicImpact:'Lower participation costs may increase rights enforcement and filing volume.',
-  courtImpact:'Better organization can reduce processing time; more filings may increase docket congestion.',
-  barImpact:'The market may shift between full representation, limited-scope counsel, and AI-enabled self-help.',
-  opponentImpact:'Bargaining strength and settlement incentives depend on both sides\u2019 costs and information.'
- };
- return {injected,repPercent,myAI,role,oppMode,p:plaintiffP,pStage2:m.settleChance,
-  V:s.stakes,C0:s.lawyer,category:s.category,originalScenario:s.id,
-  choiceLabels:[labels[rep],tier,state.answers[2],state.answers[3],state.answers[4]],
-  chance:m.p};
-}
-
-function openExplorer(){
- const q=new URLSearchParams();
- if(state&&state.answers.length===5&&state.noise!==null){
-  const m=model(),o=outcome(m,state.answers[4],state.noise);
-  q.set('from','play'); q.set('case',String(state.case.id));
-  q.set('rep',state.answers[0]); q.set('ai',state.intensity===0?'none':state.intensity<=25?'free':state.intensity<=60?'basic':'boost');q.set('aiunits',String(state.intensity));q.set('aicost',String(m.aiCash));
-  q.set('prep',state.answers[2]); q.set('bargain',state.answers[3]);
-  q.set('exit',state.answers[4]); q.set('budget',String(state.budget));
-  q.set('hourly',String(state.hourly)); q.set('opp',state.opponent);
-  q.set('win',m.p.toFixed(5)); q.set('settle',m.settleChance.toFixed(5));
-  q.set('time',String(m.timeCost));q.set('cost',String(o.cost));
-  q.set('expected',m.expected.toFixed(2));q.set('actual',o.net.toFixed(2));
-  q.set('outcome',o.event); q.set('draw',state.noise.toFixed(7));
- }
- location.assign('./explorer.html'+(q.toString()?'?'+q.toString():''));
-}
 
 $('exploreCase').addEventListener('click',openExplorer);
 $('navExplore').addEventListener('click',openExplorer);
 $('navHome').addEventListener('click',()=>show('landing'));
-$('navPlay').addEventListener('click',()=>{if(state&&state.answers.length===5&&state.noise!==null){show('report')}else if(state){show('game');renderStep();}else newCase();});
+$('navPlay').addEventListener('click',()=>{
+  if(state&&state.answers.length===3&&state.noise!==null) show('report');
+  else if(state){show('game');renderStep();}
+  else newCase();
+});
 $('navPresent').addEventListener('click',()=>show('presenter'));
-$('backToReport').addEventListener('click',()=>{if(state&&state.answers.length===5)show('report');else show('landing')});
+$('backToReport').addEventListener('click',()=>{if(state&&state.answers.length===3)show('report');else show('landing');});
 $('freshCase').addEventListener('click',()=>newCase());
 $('presentPlay').addEventListener('click',()=>newCase());
 $('presentHome').addEventListener('click',()=>show('landing'));

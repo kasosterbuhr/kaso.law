@@ -18,7 +18,8 @@ Every empirical statistic, formal economic theorem, court rule, standing order, 
 │   └── courses/               # Dynamic seminar packets for /classroom
 ├── research/                  # Primary Authority & Empirical Scholarship Archive (136 PDFs + catalog)
 │   ├── index.html             # Interactive topic/posture/jurisdiction search & browser (/research/)
-│   ├── catalog.json           # Machine-readable metadata & citation index (131 authorities, 138 PDFs)
+│   ├── empirical-data/        # Official Fed SHED, DOJ BJS, and AOUSC Judicial Business PDFs
+│   ├── catalog.json           # Machine-readable metadata & citation index (135 authorities, 142 PDFs)
 │   ├── scholarship/           # Empirical legal studies, Law & Economics & AI benchmarks
 │   ├── rules-and-orders/      # FRCP, 2027 10th Cir. Rules, D. Kan. SO 26-01, K.S.A. 60-211, Kan. R. 115A
 │   └── cases/

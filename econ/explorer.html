@@ -23,8 +23,11 @@
     --indigo: #818cf8;
   }
   html {
-    font-size: 16.5px; /* Balanced readable scale */
+    font-size: 15.25px;
     scroll-behavior: smooth;
+  }
+  @media (min-width: 640px) {
+    html { font-size: 16px; }
   }
   body {
     background-color: var(--bg-main);
@@ -34,7 +37,7 @@
     font-kerning: normal;
     font-feature-settings: "kern" 1, "liga" 1;
     letter-spacing: 0;
-    line-height: 1.55;
+    line-height: 1.46;
   }
   h1, h2, h3 {
     font-family: 'Source Serif 4', Georgia, "Times New Roman", serif;
@@ -49,21 +52,21 @@
   .math-symbol {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-style: italic;
-    font-size: 1.08em;
+    font-size: 1.06em;
   }
   .chart-container {
     position: relative;
     width: 100%;
     max-width: 100%;
-    height: 295px;
-    max-height: 340px;
+    height: 210px;
+    max-height: 235px;
   }
-  /* Touch-friendly, larger interactive range sliders */
+  /* Compact, touch-accurate interactive range sliders */
   input[type=range] {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 10px;
+    height: 7px;
     background: #1e293b;
     border-radius: 999px;
     border: 1px solid #334155;
@@ -72,12 +75,12 @@
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #38bdf8;
-    border: 3px solid #0b1120;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+    border: 2.5px solid #0b1120;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
     cursor: pointer;
     transition: transform 0.15s ease;
   }
@@ -86,14 +89,14 @@
   }
   input[type=range].rep-slider::-webkit-slider-thumb {
     background: #818cf8;
-    box-shadow: 0 0 10px rgba(129, 140, 248, 0.55);
+    box-shadow: 0 0 8px rgba(129, 140, 248, 0.5);
   }
   input[type=range]::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #38bdf8;
-    border: 3px solid #0b1120;
+    border: 2.5px solid #0b1120;
     cursor: pointer;
   }
   input[type=range].rep-slider::-moz-range-thumb {
@@ -154,50 +157,50 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-400 selection:text-slate-950">
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- COMPACT STICKY NAVIGATION BAR -->
   <header class="bg-slate-950/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50">
     <div class="border-b border-slate-800/80 bg-slate-950">
-      <div class="max-w-[1600px] mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-300">
-        <div class="flex flex-wrap items-center gap-3">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-1 flex items-center justify-between gap-3 text-[11.5px] font-semibold text-slate-300 overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-2.5">
           <a href="/" class="text-white font-bold hover:text-sky-300">KasO Law</a>
           <span class="text-slate-600">·</span>
-          <a href="/research/" class="hover:text-sky-300">Research Archive (138 PDFs)</a>
-          <a href="/econ/" class="hover:text-sky-300">Law &amp; Economics</a>
+          <a href="/research/" class="hover:text-sky-300">Research (142 PDFs)</a>
+          <a href="/econ/" class="hover:text-sky-300">Law &amp; Econ</a>
           <a href="/econ/surface.html" class="hover:text-sky-300">Decision Surface</a>
           <a href="/econ/play.html" class="hover:text-sky-300">Coase Engine</a>
           <a href="/brief" class="hover:text-sky-300">FIRAC Lab</a>
-          <a href="/prompts" class="hover:text-sky-300">Protocols</a>
-          <a href="/classroom" class="hover:text-sky-300">Curriculum</a>
-          <a href="/about" class="hover:text-sky-300">Thesis &amp; Method</a>
+          <a href="/prompts" class="hover:text-sky-300 hidden sm:inline">Protocols</a>
+          <a href="/classroom" class="hover:text-sky-300 hidden md:inline">Curriculum</a>
+          <a href="/about" class="hover:text-sky-300 hidden md:inline">Thesis</a>
         </div>
-        <span class="ocr-font text-[11px] text-emerald-400">NO PDF, NO CITE</span>
+        <span class="ocr-font text-[10px] text-emerald-400 hidden sm:inline">NO PDF, NO CITE</span>
       </div>
     </div>
-    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <span class="font-bold text-lg sm:text-xl text-white flex items-center gap-2" style="font-family:'Source Serif 4',Georgia,serif">
-          Multi-Stage Bargaining &amp; Social Welfare Tree
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3.5">
+        <span class="font-bold text-sm sm:text-base text-white hidden sm:inline" style="font-family:'Source Serif 4',Georgia,serif">
+          Bargaining &amp; Welfare Tree
         </span>
 
-        <nav aria-label="Explorer Views" class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800">
-          <button type="button" data-tab="simulator" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold bg-sky-500 text-slate-950 shadow transition">
-            Decision Tree Simulator
+        <nav aria-label="Explorer Views" class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+          <button type="button" data-tab="simulator" class="nav-tab px-2.5 py-1 rounded-md text-xs font-bold bg-sky-500 text-slate-950 shadow transition">
+            Decision Tree
           </button>
-          <button type="button" data-tab="research" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
-            Archived PDF Authorities
+          <button type="button" data-tab="research" class="nav-tab px-2.5 py-1 rounded-md text-xs font-bold text-slate-200 hover:bg-slate-800 transition">
+            PDF Authorities
           </button>
-          <button type="button" data-tab="qr" class="nav-tab px-3 py-1.5 rounded-md text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
-            QR Share
+          <button type="button" data-tab="qr" class="nav-tab px-2.5 py-1 rounded-md text-xs font-bold text-slate-200 hover:bg-slate-800 transition">
+            QR
           </button>
         </nav>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="./play.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-sm font-semibold transition">
-          ← Coase Engine Cockpit
+      <div class="flex items-center gap-1.5">
+        <a href="./play.html" class="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
+          ← Coase Engine
         </a>
-        <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
-          ↺ Reset All
+        <button id="resetBtn" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+          ↺ Reset
         </button>
       </div>
     </div>
@@ -206,119 +209,104 @@
   <!-- ===================================================================== -->
   <!-- VIEW 1: INTERACTIVE DECISION SIMULATOR                                -->
   <!-- ===================================================================== -->
-  <main id="view-simulator" class="tab-view flex-grow max-w-[1600px] w-full mx-auto px-4 py-5 space-y-6">
+  <main id="view-simulator" class="tab-view flex-grow max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-3 space-y-3.5">
 
-    <!-- STEP 0 & 1: ROLE PICKER (PLAINTIFF VS DEFENSE) + SCENARIO SELECTOR -->
-    <section class="bg-[#131c31] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+    <!-- COMPACT PARAMETER DECK: SIDE + SCENARIO + 6 CALIBRATED CONTROLS -->
+    <section class="bg-[#131c31] border border-slate-800 rounded-xl p-3 sm:p-3.5 shadow-xl space-y-2.5">
 
-      <!-- Prominent Plaintiff vs Defense Role Selector -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-        <div>
-          <span class="text-xs uppercase tracking-wider font-extrabold text-sky-400">Step 1 · Choose Your Side in the Dispute</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Are you the Plaintiff or the Defense?</h2>
+      <!-- Unified Row: Role Toggle + Scenario Selector + Active Case Title -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-800">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <div class="inline-grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 shrink-0" role="group" aria-label="Choose litigant side">
+            <button id="rolePlaintiffBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold border border-emerald-400 bg-emerald-500 text-slate-950 shadow transition flex items-center justify-center gap-1">
+              <span>⚖️</span><span>Plaintiff</span>
+            </button>
+            <button id="roleDefenseBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400 transition flex items-center justify-center gap-1">
+              <span>🛡️</span><span>Defense</span>
+            </button>
+          </div>
+
+          <div class="min-w-0 flex-1 sm:flex-initial">
+            <label for="scenarioSelect" class="sr-only">Choose legal dispute scenario</label>
+            <select id="scenarioSelect" class="w-full sm:w-auto bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white"></select>
+          </div>
+
+          <h1 class="text-sm sm:text-base font-bold text-slate-200 leading-tight truncate hidden md:block" id="caseTitle">Loading Scenario...</h1>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 sm:w-auto w-full">
-          <button id="rolePlaintiffBtn" type="button" class="px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-emerald-400 bg-emerald-500 text-slate-950 shadow-lg transition flex items-center justify-center gap-2">
-            <span>⚖️</span>
-            <span>I am Plaintiff</span>
-          </button>
-          <button id="roleDefenseBtn" type="button" class="px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400 transition flex items-center justify-center gap-2">
-            <span>🛡️</span>
-            <span>I am Defense</span>
-          </button>
-        </div>
+        <div class="hidden 2xl:flex flex-wrap gap-1.5" id="scenarioButtons"></div>
       </div>
 
-      <!-- Scenario Picker -->
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-4 border-b border-slate-800">
-        <div>
-          <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400">Step 2 · Pick a Real-World Legal Dispute (8 Scenarios)</span>
-          <h1 class="text-lg sm:text-xl font-bold text-white leading-snug mt-0.5" id="caseTitle">Loading Scenario...</h1>
-        </div>
-        <div class="flex flex-wrap gap-2" id="scenarioButtons"></div>
-      </div>
+      <!-- Dense 12-Column Parameter Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 items-stretch">
 
-      <!-- Controls Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-
-        <!-- Representation Blend -->
-        <div class="lg:col-span-4 bg-slate-950/75 border border-indigo-500/35 rounded-xl p-4 flex flex-col justify-between">
+        <!-- Legal Help Blend (λ) -->
+        <div class="lg:col-span-4 bg-slate-950/75 border border-indigo-500/35 rounded-lg p-2.5 sm:p-3 flex flex-col justify-between">
           <div>
-            <div class="flex justify-between items-center mb-2 gap-2">
-              <label for="repSlider" class="text-sm font-bold text-indigo-300">
-                Legal Help Level (<span class="math-symbol">λ</span>)
+            <div class="flex justify-between items-center mb-1 gap-2">
+              <label for="repSlider" class="text-xs sm:text-sm font-bold text-indigo-300">
+                Legal Help (<span class="math-symbol">λ</span>)
               </label>
-              <span id="repLevelDisplay" class="ocr-font text-xs font-bold text-indigo-200 bg-indigo-950 px-2.5 py-1 rounded-lg border border-indigo-700/70">0% (Self-Represented)</span>
+              <span id="repLevelDisplay" class="ocr-font text-[11px] font-bold text-indigo-200 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-700/70">0% (Self-Help)</span>
             </div>
             <input id="repSlider" type="range" min="0" max="100" step="5" value="0" class="rep-slider">
-            <div class="flex justify-between text-xs text-slate-400 mt-1.5">
-              <span>0% Self-Help</span>
-              <span>50% Hybrid (Rule 115A)</span>
-              <span>100% Full Lawyer</span>
-            </div>
           </div>
-          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80">
-            <button type="button" data-rep="0" class="rep-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-indigo-500 text-slate-950 transition">Self-Help</button>
-            <button type="button" data-rep="50" class="rep-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition">Hybrid 115A</button>
-            <button type="button" data-rep="100" class="rep-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition">Full Lawyer</button>
+          <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-800/80">
+            <button type="button" data-rep="0" class="rep-preset px-2 py-1 rounded text-[11px] font-bold bg-indigo-500 text-slate-950 transition">Pro Se (0%)</button>
+            <button type="button" data-rep="50" class="rep-preset px-2 py-1 rounded text-[11px] font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition">Rule 115A</button>
+            <button type="button" data-rep="100" class="rep-preset px-2 py-1 rounded text-[11px] font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition">Full Counsel</button>
           </div>
         </div>
 
-        <!-- AI Force Multiplier -->
-        <div class="lg:col-span-4 bg-slate-950/75 border border-sky-500/35 rounded-xl p-4 flex flex-col justify-between">
+        <!-- AI Force Multiplier (α) -->
+        <div class="lg:col-span-3 bg-slate-950/75 border border-sky-500/35 rounded-lg p-2.5 sm:p-3 flex flex-col justify-between">
           <div>
-            <div class="flex justify-between items-center mb-2 gap-2">
-              <label for="aiSlider" class="text-sm font-bold text-sky-300">
-                AI Tool Assistance (<span class="math-symbol">α</span>)
+            <div class="flex justify-between items-center mb-1 gap-2">
+              <label for="aiSlider" class="text-xs sm:text-sm font-bold text-sky-300">
+                Your AI (<span class="math-symbol">α</span>)
               </label>
-              <span id="aiLevelDisplay" class="ocr-font text-xs font-bold text-sky-200 bg-sky-950 px-2.5 py-1 rounded-lg border border-sky-700/70">0% (No AI)</span>
+              <span id="aiLevelDisplay" class="ocr-font text-[11px] font-bold text-sky-200 bg-sky-950 px-2 py-0.5 rounded border border-sky-700/70">0% (No AI)</span>
             </div>
             <input id="aiSlider" type="range" min="0" max="100" step="5" value="0">
-            <div class="flex justify-between text-xs text-slate-400 mt-1.5">
-              <span>0% None</span>
-              <span>50% Co-Pilot</span>
-              <span>100% Max AI</span>
-            </div>
           </div>
-          <p id="aiNarrative" class="text-xs sm:text-sm text-slate-300 mt-3 leading-snug"></p>
+          <p id="aiNarrative" class="text-[11px] text-slate-300 mt-1.5 leading-snug line-clamp-2"></p>
         </div>
 
-        <!-- 4 Numeric Sliders -->
-        <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-            <div class="flex justify-between text-xs text-slate-300 mb-2">
-              <span>Claim Value (<span class="math-symbol">V</span>)</span>
+        <!-- 2x2 Compact Numeric Grid (2-col even on mobile!) -->
+        <div class="md:col-span-2 lg:col-span-5 grid grid-cols-2 gap-2">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 sm:p-2.5 flex flex-col justify-between">
+            <div class="flex justify-between items-baseline text-[11px] sm:text-xs text-slate-300 mb-1 gap-1">
+              <span>Stakes (<span class="math-symbol">V</span>)</span>
               <output id="valOut" class="ocr-font font-bold text-white">$0</output>
             </div>
             <input id="valSlider" type="range" min="500" max="250000" step="500">
           </div>
 
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-            <div class="flex justify-between text-xs text-slate-300 mb-2">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 sm:p-2.5 flex flex-col justify-between">
+            <div class="flex justify-between items-baseline text-[11px] sm:text-xs text-slate-300 mb-1 gap-1">
               <span>Win Odds (<span class="math-symbol">p</span>)</span>
               <output id="probOut" class="ocr-font font-bold text-white">50%</output>
             </div>
             <input id="probSlider" type="range" min="5" max="95" step="5">
           </div>
 
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-            <div class="flex justify-between text-xs text-slate-300 mb-2">
-              <span>Full Lawyer Fee (<span class="math-symbol">C</span>)</span>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 sm:p-2.5 flex flex-col justify-between">
+            <div class="flex justify-between items-baseline text-[11px] sm:text-xs text-slate-300 mb-1 gap-1">
+              <span>Counsel Fee (<span class="math-symbol">C</span>)</span>
               <output id="costOut" class="ocr-font font-bold text-white">$0</output>
             </div>
             <input id="costSlider" type="range" min="500" max="80000" step="500">
           </div>
 
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
-              <span>Other Side's AI (<span class="math-symbol">β</span>)</span>
-              <output id="oppAiOut" class="ocr-font font-bold text-amber-400">Symmetric</output>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2 sm:p-2.5 flex flex-col justify-between">
+            <div class="flex justify-between items-baseline text-[11px] sm:text-xs text-slate-300 mb-1 gap-1">
+              <span>Opponent AI (<span class="math-symbol">β</span>)</span>
+              <output id="oppAiOut" class="ocr-font font-bold text-amber-400">Both</output>
             </div>
-            <select id="oppAiSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-100 px-2.5 py-2">
-              <option value="symmetric">Both Sides Use AI</option>
+            <select id="oppAiSelect" class="w-full bg-slate-900 border border-slate-700 rounded-md text-[11px] text-slate-100 px-2 py-1">
+              <option value="symmetric">Both Use AI</option>
               <option value="asymmetric_player">Only You Use AI</option>
-              <option value="asymmetric_repeat">Only Opponent Uses AI</option>
+              <option value="asymmetric_repeat">Only Opponent AI</option>
             </select>
           </div>
         </div>
@@ -326,189 +314,214 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- BOLSTERED STEP 3: SEQUENTIAL VISUAL DECISION TREE + OPTIMAL PATH     -->
+    <!-- SEQUENTIAL VISUAL DECISION TREE (KEPT SPACIOUS & BREATHING)         -->
     <!-- =================================================================== -->
-    <section class="bg-[#131c31] border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+    <section class="bg-[#131c31] border border-slate-800 rounded-xl p-3.5 sm:p-5 shadow-xl space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-800">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs uppercase tracking-wider font-extrabold text-emerald-400">Step 3 · Interactive Decision Tree</span>
-            <span id="roleTreeBadge" class="ocr-font text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">VIEWING AS: PLAINTIFF</span>
+            <span class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-400">Interactive Subgame Tree</span>
+            <span id="roleTreeBadge" class="ocr-font text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">PLAINTIFF VIEW</span>
+            <span class="lg:hidden ocr-font text-[10.5px] text-sky-300">← Swipe tree stages →</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1" id="plainTreeHeading">Sequential Case Stages, Sunk Costs &amp; Optimal Path</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5" id="plainTreeHeading">Sequential Case Stages, Sunk Costs &amp; Optimal Path</h2>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span id="randomBadge" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40">🎲 Real-Life Variance Active</span>
-          <button id="treeRandomBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg flex items-center gap-2.5">
-            <span id="diceIcon" class="text-2xl sm:text-3xl leading-none select-none">🎲</span>
-            <span>Roll Real-Life Probabilities</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="randomBadge" class="hidden ocr-font text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40">Empirical Roll Active</span>
+          <button id="treeRandomBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow flex items-center gap-2">
+            <span id="diceIcon" class="text-lg leading-none select-none">🎲</span>
+            <span>Roll Empirical Court Odds</span>
           </button>
-          <button id="treeRestoreProbBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-            Restore Odds
+          <button id="treeRestoreProbBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Restore Base
           </button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
-        <p>
-          Follow the glowing <span class="text-emerald-400 font-bold">★ OPTIMAL PATH</span> (highest <strong>Expected Value</strong> after weighting outcomes by their probability). Each stage tracks cumulative <span class="text-rose-300 font-semibold">Sunk Costs</span> and conditional <span class="text-sky-300 font-semibold">Odds</span>.
-        </p>
-        <div id="shockNotice" class="hidden ocr-font text-xs text-amber-300 bg-amber-950/50 border border-amber-500/40 px-3 py-1.5 rounded-lg"></div>
-      </div>
+      <div id="shockNotice" class="hidden ocr-font text-xs text-amber-200 bg-amber-950/50 border border-amber-500/40 px-3 py-1.5 rounded-lg"></div>
 
-      <!-- Expanded Horizontal Branching Tree -->
+      <!-- Spacious Horizontal Branching Tree (Generous Horizontal & Vertical Room Preserved) -->
       <div id="plainBranchingTree" class="overflow-x-auto pb-2"></div>
 
-      <!-- Bolstered Game Theory Node Breakdown -->
-      <div class="pt-3 border-t border-slate-800/80">
-        <div id="caseContextBar" class="mb-4 bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-300 flex flex-wrap justify-between gap-2"></div>
+      <!-- Compact Equilibrium Banner + 5-KPI Summary Strip -->
+      <div id="equilibriumBanner" class="bg-slate-950 border border-emerald-500/50 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 leading-snug"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-
-          <!-- Node 1 -->
-          <div class="md:col-span-3 flex flex-col gap-3">
-            <div class="bg-slate-950 border-2 border-sky-500 rounded-2xl p-4 flex-1">
-              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">
-                <span>[□] Node 1: Entry</span>
-                <span class="ocr-font">t = 1</span>
-              </div>
-              <p class="text-base font-extrabold text-white" id="node1Title">Claimant Filing Choice</p>
-              <p class="text-xs text-slate-400 mt-1" id="node1Desc">Compare expected return (<span class="math-symbol">EV</span>) against upfront cost (<span class="math-symbol">C<sub>f</sub></span>).</p>
-              <div class="mt-3 pt-3 border-t border-slate-800 text-xs space-y-1.5 ocr-font">
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Your Total Cost:</span>
-                  <span id="nodeCtotal" class="font-bold text-slate-100">$0</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Upfront Sunk (<span class="math-symbol">C<sub>f</sub></span>):</span>
-                  <span id="nodeCf" class="font-bold text-rose-300">$0</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Expected Net (<span class="math-symbol">EV</span>):</span>
-                  <span id="nodeEvFile" class="font-bold text-emerald-300">$0</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="branchAbandon" class="tree-node border border-slate-700 bg-slate-950/70 rounded-2xl p-4">
-              <div class="flex justify-between items-center mb-1 gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-300" id="branch1ALabel">Path 1A · Walk Away</span>
-                <span id="badgeAbandon" class="hidden text-xs font-black px-2.5 py-0.5 rounded-full active-badge">★ OPTIMAL</span>
-              </div>
-              <div class="text-base font-black text-slate-100 ocr-font" id="branch1APayoff">Net Outcome: $0</div>
-              <p class="text-xs text-slate-400 mt-1" id="branch1ADesc">Costs exceed expected recovery ("Missing Middle" market failure).</p>
-            </div>
-          </div>
-
-          <!-- Node 2 -->
-          <div class="md:col-span-4 flex flex-col gap-3">
-            <div id="branchFileNode" class="tree-node bg-slate-950 border-2 border-sky-500 rounded-2xl p-4 flex-1">
-              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">
-                <span>[□] Node 2: Negotiation</span>
-                <span class="ocr-font">t = 2</span>
-              </div>
-              <p class="text-base font-extrabold text-white">Settlement Bargaining Zone (<span class="math-symbol">ZOPA</span>)</p>
-              <p class="text-xs text-slate-400 mt-1">Overlap between Plaintiff's minimum (<span class="math-symbol">T<sub>P</sub></span>) and Defense's maximum (<span class="math-symbol">T<sub>D</sub></span>).</p>
-              <div class="mt-3 pt-3 border-t border-slate-800 text-xs space-y-1.5 ocr-font">
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Plaintiff Floor (<span class="math-symbol">T<sub>P</sub></span>):</span>
-                  <span id="nodeTp" class="text-sky-300 font-bold">$0</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Defense Ceiling (<span class="math-symbol">T<sub>D</sub></span>):</span>
-                  <span id="nodeTd" class="text-amber-300 font-bold">$0</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-400">Optimism Gap (<span class="math-symbol">&Delta;p</span>):</span>
-                  <span id="nodeOptimism" class="text-rose-300 font-bold">0%</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="branchSettle" class="tree-node border border-slate-700 bg-slate-950/70 rounded-2xl p-4">
-              <div class="flex justify-between items-center mb-1 gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Path 2A · Early Settlement</span>
-                <span id="badgeSettle" class="hidden text-xs font-black px-2.5 py-0.5 rounded-full active-badge">★ OPTIMAL</span>
-              </div>
-              <div class="text-base font-black text-white ocr-font">Deal (<span class="math-symbol">S*</span>): <span id="nodeSettleVal" class="text-emerald-400">$0</span></div>
-              <p class="text-xs text-slate-300 mt-1">Your Net Position: <span id="nodeSettleNet" class="ocr-font font-bold text-white">$0</span>. Saves remaining trial fees.</p>
-            </div>
-          </div>
-
-          <!-- Node 3 -->
-          <div class="md:col-span-5 flex flex-col gap-3">
-            <div id="branchTrialNode" class="tree-node bg-slate-950 border-2 border-amber-500/80 rounded-2xl p-4 flex-1">
-              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
-                <span>(○) Node 3: Courtroom Trial</span>
-                <span class="ocr-font">t = 3</span>
-              </div>
-              <p class="text-base font-extrabold text-white">Judge or Jury Decides Merits</p>
-              <p class="text-xs text-slate-400 mt-1">Occurs when parties disagree on odds (<span class="math-symbol">T<sub>P</sub> &gt; T<sub>D</sub></span>) and cannot reach a pre-trial deal.</p>
-              <div class="mt-3 pt-3 border-t border-slate-800 text-xs flex justify-between ocr-font">
-                <span class="text-slate-400">Your Trial Cost (<span class="math-symbol">C<sub>t</sub></span>):</span>
-                <span id="nodeCt" class="text-rose-300 font-bold">$0</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div id="branchWin" class="tree-node border border-slate-700 bg-slate-950/70 rounded-2xl p-3.5">
-                <div class="flex justify-between items-center mb-1 gap-1">
-                  <span class="text-xs font-bold uppercase text-sky-400" id="path3ALabel">Path 3A · Plaintiff Wins</span>
-                  <span id="badgeTrial" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full active-badge">★ TRIAL</span>
-                </div>
-                <div class="text-sm font-bold text-white">Odds: <span id="nodeWinProb" class="text-sky-300 ocr-font">0%</span></div>
-                <div class="text-sm ocr-font text-emerald-400 font-bold mt-0.5">Your Net: <span id="nodeWinPayoff">$0</span></div>
-              </div>
-
-              <div id="branchLose" class="tree-node border border-slate-700 bg-slate-950/70 rounded-2xl p-3.5">
-                <div class="text-xs font-bold uppercase text-rose-400 mb-1" id="path3BLabel">Path 3B · Defense Wins</div>
-                <div class="text-sm font-bold text-white">Odds: <span id="nodeLoseProb" class="text-rose-300 ocr-font">0%</span></div>
-                <div class="text-sm ocr-font text-rose-400 font-bold mt-0.5">Your Net: <span id="nodeLosePayoff">$0</span></div>
-              </div>
-            </div>
-          </div>
-
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 ocr-font text-xs">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div class="text-[10px] uppercase text-slate-400">Upfront Sunk (Cf)</div>
+          <div id="kpiCf" class="font-bold text-rose-300">$0</div>
         </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div class="text-[10px] uppercase text-slate-400">Plaintiff Floor (Tp)</div>
+          <div id="kpiTp" class="font-bold text-sky-300">$0</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div class="text-[10px] uppercase text-slate-400">Defense Ceiling (Td)</div>
+          <div id="kpiTd" class="font-bold text-amber-300">$0</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div class="text-[10px] uppercase text-slate-400">Settlement (S*)</div>
+          <div id="kpiSettle" class="font-bold text-emerald-400">$0</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div class="text-[10px] uppercase text-slate-400">Your Expected Net</div>
+          <div id="kpiEv" class="font-bold text-emerald-300">$0</div>
+        </div>
+      </div>
 
-        <div id="equilibriumBanner" class="mt-4 bg-slate-950 border-2 border-emerald-500/50 rounded-xl p-4 text-sm text-slate-100 leading-relaxed"></div>
+      <!-- Collapsible Drawers: Detailed Node Breakdown + Dice Roll Methodology -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 pt-1">
+        <details class="bg-slate-950/75 border border-slate-800 rounded-lg px-3.5 py-2 text-xs text-slate-300">
+          <summary class="cursor-pointer font-bold text-slate-100 select-none">
+            How We Roll the Dice — Archived Court Datasets &amp; CSPRNG Formula
+          </summary>
+          <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5 leading-relaxed">
+            <p>
+              <strong>1. Cryptographic Entropy:</strong> Clicking <em>Roll Empirical Court Odds</em> calls <code>window.crypto.getRandomValues(new Uint32Array(2))</code> to draw true uniform percentiles rather than arbitrary multiples of 5%.
+            </p>
+            <p>
+              <strong>2. Stage 3 Trial Win Distribution (<span class="math-symbol">p</span>):</strong> Centered on dispute-specific trial win rates from <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf" target="_blank" rel="noopener" class="text-sky-300 underline font-semibold">DOJ BJS Civil Bench &amp; Jury Trials (NCJ 223851, Table 5) [PDF]</a> (<em>N</em> = 26,948 state trials: <strong>56.4%</strong> overall; <strong>65.7%</strong> bench vs. <strong>53.2%</strong> jury; <strong>62.5%</strong> housing/lease; <strong>62.3%</strong> consumer; <strong>65.6%</strong> contract; <strong>60.9%</strong> employment; <strong>22.7%</strong> medical malpractice) with triangular evidentiary dispersion (&plusmn;14–18 pp).
+            </p>
+            <p>
+              <strong>3. Stage 2 Pre-Trial Settlement / Motion Odds (<span class="math-symbol">p<sub>2</sub></span>):</strong> Centered on pre-trial disposition rates in <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf" target="_blank" rel="noopener" class="text-sky-300 underline font-semibold">NCSC Landscape (2015, Table 5) [PDF]</a> (<em>N</em> = 925,344 state civil cases; only 3%–7% reach trial) and <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf" target="_blank" rel="noopener" class="text-sky-300 underline font-semibold">AOUSC Table C-4 (FY2025) [PDF]</a> (<em>N</em> = 407,379 federal terminations; 99.6% pre-trial). Household retainer lockouts in the Coase Engine draw from <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf" target="_blank" rel="noopener" class="text-sky-300 underline font-semibold">Fed SHED (May 2026, Table 26) [PDF]</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="bg-slate-950/75 border border-slate-800 rounded-lg px-3.5 py-2 text-xs text-slate-300">
+          <summary class="cursor-pointer font-bold text-slate-100 select-none">
+            Inspect Detailed Stage-by-Stage Subgame Cards (t = 1, 2, 3)
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-slate-800 space-y-3">
+            <div id="caseContextBar" class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300 flex flex-wrap justify-between gap-2"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+              <!-- Node 1 -->
+              <div class="md:col-span-4 flex flex-col gap-2.5">
+                <div class="bg-slate-950 border border-sky-500/80 rounded-xl p-3 flex-1">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">
+                    <span>[□] Node 1: Entry</span>
+                    <span class="ocr-font">t = 1</span>
+                  </div>
+                  <p class="text-sm font-extrabold text-white" id="node1Title">Claimant Filing Choice</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5" id="node1Desc">Compare expected return against upfront cost.</p>
+                  <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] space-y-1 ocr-font">
+                    <div class="flex justify-between"><span class="text-slate-400">Total Cost:</span><span id="nodeCtotal" class="font-bold text-slate-100">$0</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Upfront Sunk (Cf):</span><span id="nodeCf" class="font-bold text-rose-300">$0</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Expected Net (EV):</span><span id="nodeEvFile" class="font-bold text-emerald-300">$0</span></div>
+                  </div>
+                </div>
+
+                <div id="branchAbandon" class="tree-node border border-slate-700 bg-slate-950/70 rounded-xl p-3">
+                  <div class="flex justify-between items-center mb-0.5 gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300" id="branch1ALabel">Path 1A · Walk Away</span>
+                    <span id="badgeAbandon" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full active-badge">★ OPTIMAL</span>
+                  </div>
+                  <div class="text-sm font-black text-slate-100 ocr-font" id="branch1APayoff">Net Outcome: $0</div>
+                  <p class="text-[11px] text-slate-400 mt-0.5" id="branch1ADesc">Costs exceed expected recovery.</p>
+                </div>
+              </div>
+
+              <!-- Node 2 -->
+              <div class="md:col-span-4 flex flex-col gap-2.5">
+                <div id="branchFileNode" class="tree-node bg-slate-950 border border-sky-500/80 rounded-xl p-3 flex-1">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">
+                    <span>[□] Node 2: ZOPA</span>
+                    <span class="ocr-font">t = 2</span>
+                  </div>
+                  <p class="text-sm font-extrabold text-white">Bargaining Zone</p>
+                  <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] space-y-1 ocr-font">
+                    <div class="flex justify-between"><span class="text-slate-400">Plaintiff Floor (Tp):</span><span id="nodeTp" class="text-sky-300 font-bold">$0</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Defense Ceiling (Td):</span><span id="nodeTd" class="text-amber-300 font-bold">$0</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Optimism Gap:</span><span id="nodeOptimism" class="text-rose-300 font-bold">0%</span></div>
+                  </div>
+                </div>
+
+                <div id="branchSettle" class="tree-node border border-slate-700 bg-slate-950/70 rounded-xl p-3">
+                  <div class="flex justify-between items-center mb-0.5 gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Path 2A · Settle</span>
+                    <span id="badgeSettle" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full active-badge">★ OPTIMAL</span>
+                  </div>
+                  <div class="text-sm font-black text-white ocr-font">Deal: <span id="nodeSettleVal" class="text-emerald-400">$0</span></div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Your Net: <span id="nodeSettleNet" class="ocr-font font-bold text-white">$0</span></p>
+                </div>
+              </div>
+
+              <!-- Node 3 -->
+              <div class="md:col-span-4 flex flex-col gap-2.5">
+                <div id="branchTrialNode" class="tree-node bg-slate-950 border border-amber-500/80 rounded-xl p-3 flex-1">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">
+                    <span>(○) Node 3: Trial</span>
+                    <span class="ocr-font">t = 3</span>
+                  </div>
+                  <p class="text-sm font-extrabold text-white">Merits Adjudication</p>
+                  <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] flex justify-between ocr-font">
+                    <span class="text-slate-400">Trial Cost (Ct):</span>
+                    <span id="nodeCt" class="text-rose-300 font-bold">$0</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div id="branchWin" class="tree-node border border-slate-700 bg-slate-950/70 rounded-xl p-2.5">
+                    <div class="flex justify-between items-center mb-0.5 gap-1">
+                      <span class="text-[10px] font-bold uppercase text-sky-400" id="path3ALabel">Pl. Wins</span>
+                      <span id="badgeTrial" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded-full active-badge">★</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-white"><span id="nodeWinProb" class="text-sky-300 ocr-font">0%</span></div>
+                    <div class="text-[11px] ocr-font text-emerald-400 font-bold"><span id="nodeWinPayoff">$0</span></div>
+                  </div>
+                  <div id="branchLose" class="tree-node border border-slate-700 bg-slate-950/70 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-rose-400 mb-0.5" id="path3BLabel">Def. Wins</div>
+                    <div class="text-[11px] font-bold text-white"><span id="nodeLoseProb" class="text-rose-300 ocr-font">0%</span></div>
+                    <div class="text-[11px] ocr-font text-rose-400 font-bold"><span id="nodeLosePayoff">$0</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- STEP 4 & 5: SOCIAL WELFARE CHART + STAKEHOLDER CARDS -->
-    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-      <div class="xl:col-span-5 bg-[#131c31] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-        <div>
-          <span class="text-xs uppercase tracking-wider font-extrabold text-amber-400">Step 4 · System-Wide Impact</span>
-          <h2 class="text-lg font-extrabold text-white mt-0.5">Who Gains &amp; Who Pays?</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Social Cost Formula: <span class="math-symbol text-slate-200">SC = c<sub>admin</sub> + c<sub>error</sub></span></p>
+    <!-- COMPACT SYSTEM-WIDE WELFARE + 5 STAKEHOLDER CARDS -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+      <div class="xl:col-span-5 bg-[#131c31] border border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400">System Welfare</span>
+            <h2 class="text-base font-extrabold text-white">Who Gains &amp; Who Pays?</h2>
+          </div>
+          <span class="text-xs text-slate-400 ocr-font">SC = c<sub>admin</sub> + c<sub>error</sub></span>
         </div>
 
-        <div class="chart-container my-3">
+        <div class="chart-container my-2">
           <canvas id="stakeholderChart"></canvas>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-            <div class="text-xs uppercase text-slate-400 font-bold">Court Congestion</div>
-            <div id="metricCongestion" class="text-base font-black text-amber-400 mt-0.5">Moderate</div>
-            <p id="descCongestion" class="text-xs text-slate-400 mt-1 leading-snug"></p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Court Congestion</div>
+            <div id="metricCongestion" class="text-sm font-black text-amber-400 mt-0.5">Moderate</div>
+            <p id="descCongestion" class="text-[11px] text-slate-400 mt-0.5 leading-snug"></p>
           </div>
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-            <div class="text-xs uppercase text-slate-400 font-bold">Error &amp; Hallucination Risk</div>
-            <div id="metricError" class="text-base font-black text-sky-400 mt-0.5">Low</div>
-            <p id="descError" class="text-xs text-slate-400 mt-1 leading-snug"></p>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Citation / Error Risk</div>
+            <div id="metricError" class="text-sm font-black text-sky-400 mt-0.5">Low</div>
+            <p id="descError" class="text-[11px] text-slate-400 mt-0.5 leading-snug"></p>
           </div>
         </div>
       </div>
 
-      <div class="xl:col-span-7 bg-[#131c31] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-        <div class="pb-3 border-b border-slate-800">
-          <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400">Step 5 · Five-Perspective Analysis</span>
-          <h2 class="text-lg font-extrabold text-white mt-0.5">How Legal Help (<span class="math-symbol">λ</span>) &amp; AI (<span class="math-symbol">α</span>) Affect Every Group</h2>
+      <div class="xl:col-span-7 bg-[#131c31] border border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+        <div class="pb-2 border-b border-slate-800 flex items-baseline justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-extrabold text-indigo-400">Distributional Incidence</span>
+            <h2 class="text-base font-extrabold text-white">How Legal Help (<span class="math-symbol">λ</span>) &amp; AI (<span class="math-symbol">α</span>) Affect Every Group</h2>
+          </div>
         </div>
 
-        <div id="stakeholderCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 text-xs sm:text-sm flex-grow"></div>
+        <div id="stakeholderCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 text-xs flex-grow"></div>
       </div>
     </section>
 
@@ -517,84 +530,84 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2: ROBUST LAW & ECONOMICS RESEARCH TAB                           -->
   <!-- ===================================================================== -->
-  <section id="view-research" class="tab-view hidden flex-grow max-w-[1600px] w-full mx-auto px-4 py-6 space-y-6">
+  <section id="view-research" class="tab-view hidden flex-grow max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
 
     <!-- Header & Search / Filter -->
-    <div class="bg-[#131c31] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="bg-[#131c31] border border-slate-800 rounded-xl p-4 shadow-xl space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <span class="text-xs uppercase tracking-wider font-extrabold text-sky-400">Curated Reference Library · Primary Theories First</span>
-          <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Law &amp; Economics Research Compendium</h1>
-          <p class="text-sm text-slate-300 mt-1 max-w-3xl">
-            Every economic theorem, game-theoretic bargaining model, procedural rule, and judicial decision below links directly to an archived primary-source PDF in our repository (“No PDF, No Cite”).
+          <span class="text-[11px] uppercase tracking-wider font-extrabold text-sky-400">Curated Reference Library · Primary Theories First</span>
+          <h1 class="text-xl sm:text-2xl font-black text-white mt-0.5">Law &amp; Economics Research Compendium</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5 max-w-3xl">
+            Every economic theorem, game-theoretic bargaining model, court dataset, procedural rule, and judicial decision below links directly to an archived primary-source PDF in our repository (“No PDF, No Cite”).
           </p>
         </div>
 
-        <div class="w-full lg:w-96">
+        <div class="w-full lg:w-80">
           <label for="researchSearch" class="sr-only">Search theories or cases</label>
-          <input id="researchSearch" type="search" placeholder="Search Coase, Priest-Klein, Galanter, Rule 11, Lingle..." class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none">
+          <input id="researchSearch" type="search" placeholder="Search Coase, SHED, BJS, Priest-Klein, Rule 11..." class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 outline-none">
         </div>
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800" id="researchFilters">
-        <button type="button" data-cat="all" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition">All Resources</button>
-        <button type="button" data-cat="theory" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">1. Primary Economic Theories</button>
-        <button type="button" data-cat="litigation" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">2. Litigation &amp; Bargaining Models</button>
-        <button type="button" data-cat="cases" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">3. Archived Judicial Opinions &amp; Rules</button>
-        <button type="button" data-cat="portals" class="res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">4. Archived Court Rules &amp; Repository</button>
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800" id="researchFilters">
+        <button type="button" data-cat="all" class="res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">All Resources</button>
+        <button type="button" data-cat="theory" class="res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">1. Economic Theories</button>
+        <button type="button" data-cat="litigation" class="res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">2. Empirical &amp; Bargaining</button>
+        <button type="button" data-cat="cases" class="res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">3. Judicial Opinions</button>
+        <button type="button" data-cat="portals" class="res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition">4. Rules &amp; Corpus</button>
       </div>
     </div>
 
-    <!-- Section 1: Primary Law & Economics Theories (Presented First!) -->
-    <div data-section="theory" class="research-section space-y-4">
+    <!-- Section 1: Primary Law & Economics Theories -->
+    <div data-section="theory" class="research-section space-y-2.5">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 ocr-font text-sm">01</span>
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 ocr-font text-xs">01</span>
           <span>Primary Law &amp; Economics Theories</span>
         </h2>
         <span class="text-xs text-slate-400 hidden sm:inline">Core analytical pillars of economic jurisprudence</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="primaryTheoriesGrid"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3" id="primaryTheoriesGrid"></div>
     </div>
 
     <!-- Section 2: Litigation, Game Theory & Bargaining Models -->
-    <div data-section="litigation" class="research-section space-y-4">
+    <div data-section="litigation" class="research-section space-y-2.5">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 ocr-font text-sm">02</span>
-          <span>Litigation, Settlement &amp; Game Theory Models</span>
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 ocr-font text-xs">02</span>
+          <span>Empirical Datasets, Settlement &amp; Bargaining Models</span>
         </h2>
-        <span class="text-xs text-slate-400 hidden sm:inline">Why cases settle, go to trial, or never get filed</span>
+        <span class="text-xs text-slate-400 hidden sm:inline">Court tables, trial win rates &amp; selection theory</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="litigationModelsGrid"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3" id="litigationModelsGrid"></div>
     </div>
 
-    <!-- Section 3: Landmark Supreme Court Cases (Oyez + Justia + Wiki) -->
-    <div data-section="cases" class="research-section space-y-4">
+    <!-- Section 3: Archived Opinions -->
+    <div data-section="cases" class="research-section space-y-2.5">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 ocr-font text-sm">03</span>
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 ocr-font text-xs">03</span>
           <span>Archived Judicial Opinions &amp; Pleading Standards (PDFs)</span>
         </h2>
-        <span class="text-xs text-slate-400 hidden sm:inline">Due process balancing, counsel rights &amp; litigation costs</span>
+        <span class="text-xs text-slate-400 hidden sm:inline">Due process balancing, counsel rights &amp; AI duties</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="landmarkCasesGrid"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3" id="landmarkCasesGrid"></div>
     </div>
 
     <!-- Section 4: Direct Research Portals & Statutory Rules -->
-    <div data-section="portals" class="research-section space-y-4">
+    <div data-section="portals" class="research-section space-y-2.5">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 ocr-font text-sm">04</span>
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 ocr-font text-xs">04</span>
           <span>Archived Procedural Rules, Standing Orders &amp; Full Corpus</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="portalsGrid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="portalsGrid"></div>
     </div>
 
   </section>
@@ -602,36 +615,35 @@
   <!-- ===================================================================== -->
   <!-- VIEW 3: PRESENTATION QR CODE TAB                                      -->
   <!-- ===================================================================== -->
-  <section id="view-qr" class="tab-view hidden flex-grow max-w-[1200px] w-full mx-auto px-4 py-8 flex flex-col items-center justify-center">
-    <div class="bg-[#131c31] border-2 border-sky-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl w-full max-w-2xl text-center space-y-6">
-      <div class="inline-block px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs sm:text-sm font-bold uppercase tracking-wider">
+  <section id="view-qr" class="tab-view hidden flex-grow max-w-[1000px] w-full mx-auto px-4 py-5 flex flex-col items-center justify-center">
+    <div class="bg-[#131c31] border-2 border-sky-500/40 rounded-2xl p-5 sm:p-7 shadow-2xl w-full max-w-xl text-center space-y-4">
+      <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs font-bold uppercase tracking-wider">
         Live Interactive Companion · Scan With Phone Camera
       </div>
 
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+      <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight">
         Try the Simulator Live
       </h1>
 
-      <p class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">
-        Point your smartphone camera at the QR code below to open the interactive decision tree and Law &amp; Economics research hub on your device.
+      <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+        Point your smartphone camera at the QR code below to open the interactive decision tree and Coase Engine on your phone.
       </p>
 
-      <!-- Large High-Contrast White QR Container for Reliable Scanning -->
       <div class="flex justify-center">
-        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl inline-flex flex-col items-center justify-center border-4 border-sky-400">
+        <div class="bg-white p-5 rounded-2xl shadow-2xl inline-flex flex-col items-center justify-center border-4 border-sky-400">
           <div id="qrcodeCanvas" class="flex items-center justify-center"></div>
         </div>
       </div>
 
-      <div class="space-y-3 pt-2">
-        <div class="ocr-font text-xl sm:text-3xl font-bold text-sky-400 tracking-wide">
+      <div class="space-y-2.5 pt-1">
+        <div class="ocr-font text-lg sm:text-2xl font-bold text-sky-400 tracking-wide">
           https://kaso.law/econ
         </div>
-        <div class="flex flex-wrap justify-center gap-3">
-          <button id="copyUrlBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition shadow">
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="copyUrlBtn" type="button" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow">
             📋 Copy Site Link
           </button>
-          <button type="button" data-tab="simulator" class="nav-tab-jump px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm transition">
+          <button type="button" data-tab="simulator" class="nav-tab-jump px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs sm:text-sm transition">
             ← Back to Simulator
           </button>
         </div>
@@ -640,13 +652,13 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-950 border-t border-slate-800 mt-8">
-    <div class="max-w-[1600px] mx-auto px-4 py-4 text-xs sm:text-sm text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <footer class="bg-slate-950 border-t border-slate-800 mt-5">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>
-        <span class="font-bold text-slate-200">kaso.law/econ</span> · Interactive Law &amp; Economics Decision Simulator &amp; Research Compendium
+        <span class="font-bold text-slate-200">kaso.law/econ</span> · Interactive Law &amp; Economics Decision Simulator &amp; Primary PDF Archive
       </div>
-      <div class="ocr-font text-xs text-slate-500">
-        Cooter &amp; Ulen · Coase · Priest–Klein · Kansas Rule 115A
+      <div class="ocr-font text-[11px] text-slate-500">
+        Coase · Shavell · Priest–Klein · Fed SHED · DOJ BJS · AOUSC · Kan. Rule 115A
       </div>
     </div>
   </footer>
@@ -907,6 +919,18 @@ const RESEARCH_DATA = {
   ],
   litigationModels: [
     {
+      title: 'Official Household Liquidity, Federal Docket & Trial Win Datasets',
+      scholar: 'Federal Reserve SHED (2026) · DOJ BJS (NCJ 223851) · AOUSC Tables C-4 & C-13 (FY2025)',
+      formula: '50% U.S. Cash <$2k · 56.4% State Trial Win · 0.4% Federal Trial Rate · 19.7% D. Kan. Pro Se',
+      summary: 'Primary government statistical tables calibrating household retainer lockouts, state civil trial win probabilities across contract and tort classes, federal pre-trial termination rates, and Tenth Circuit pro se shares.',
+      links: [
+        { label: 'Archived PDF: Fed SHED (May 2026)', url: '../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf', type: 'justia' },
+        { label: 'Archived PDF: DOJ BJS Civil Trials', url: '../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf', type: 'oyez' },
+        { label: 'Archived PDF: AOUSC Table C-4 (FY2025)', url: '../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf', type: 'wiki' },
+        { label: 'Archived PDF: AOUSC Table C-13 (FY2025)', url: '../research/empirical-data/USCourts_Table_C13_Pro_Se_Civil_Filings_FY2025.pdf', type: 'justia' }
+      ]
+    },
+    {
       title: 'The Selection of Disputes for Litigation (50% Limit)',
       scholar: 'George L. Priest & Benjamin Klein, RAND R-3032 (1984)',
       formula: 'Settlement Zone: p_P·V − C_P ≤ p_D·V + C_D',
@@ -1074,9 +1098,9 @@ function switchTab(tabName) {
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
     if (btn.dataset.tab === tabName) {
-      btn.className = 'nav-tab px-3.5 py-2 rounded-lg text-sm font-bold bg-sky-500 text-slate-950 shadow transition flex items-center gap-1.5';
+      btn.className = 'nav-tab px-2.5 py-1 rounded-md text-xs font-bold bg-sky-500 text-slate-950 shadow transition';
     } else {
-      btn.className = 'nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5';
+      btn.className = 'nav-tab px-2.5 py-1 rounded-md text-xs font-bold text-slate-200 hover:bg-slate-800 transition';
     }
   });
 }
@@ -1198,15 +1222,15 @@ function setRole(newRole) {
   const dBtn = document.getElementById('roleDefenseBtn');
 
   if (newRole === 'plaintiff') {
-    pBtn.className = 'px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-emerald-400 bg-emerald-500 text-slate-950 shadow-lg transition flex items-center justify-center gap-2';
-    dBtn.className = 'px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400 transition flex items-center justify-center gap-2';
-    document.getElementById('roleTreeBadge').textContent = 'VIEWING AS: PLAINTIFF';
-    document.getElementById('roleTreeBadge').className = 'ocr-font text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+    pBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold border border-emerald-400 bg-emerald-500 text-slate-950 shadow transition flex items-center justify-center gap-1';
+    dBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400 transition flex items-center justify-center gap-1';
+    document.getElementById('roleTreeBadge').textContent = 'PLAINTIFF VIEW';
+    document.getElementById('roleTreeBadge').className = 'ocr-font text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
   } else {
-    dBtn.className = 'px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-amber-400 bg-amber-500 text-slate-950 shadow-lg transition flex items-center justify-center gap-2';
-    pBtn.className = 'px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold border-2 border-slate-700 bg-slate-900 text-slate-200 hover:border-emerald-400 transition flex items-center justify-center gap-2';
-    document.getElementById('roleTreeBadge').textContent = 'VIEWING AS: DEFENSE';
-    document.getElementById('roleTreeBadge').className = 'ocr-font text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+    dBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold border border-amber-400 bg-amber-500 text-slate-950 shadow transition flex items-center justify-center gap-1';
+    pBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:border-emerald-400 transition flex items-center justify-center gap-1';
+    document.getElementById('roleTreeBadge').textContent = 'DEFENSE VIEW';
+    document.getElementById('roleTreeBadge').className = 'ocr-font text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
   }
   recalculate();
 }
@@ -1214,10 +1238,16 @@ function setRole(newRole) {
 function initButtons() {
   const container = document.getElementById('scenarioButtons');
   container.innerHTML = SCENARIOS.map((s, idx) => `
-    <button data-idx="${idx}" class="scenario-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${idx === 0 ? 'bg-sky-500 text-slate-950 border-sky-400 shadow' : 'bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500'}">
+    <button type="button" data-idx="${idx}" class="scenario-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition ${idx === 0 ? 'bg-sky-500 text-slate-950 border-sky-400 shadow' : 'bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500'}">
       ${s.short}
     </button>
   `).join('');
+
+  const sel = document.getElementById('scenarioSelect');
+  if (sel) {
+    sel.innerHTML = SCENARIOS.map((s, idx) => `<option value="${idx}">${s.short} — ${s.title}</option>`).join('');
+    sel.addEventListener('change', e => loadScenario(parseInt(e.target.value, 10)));
+  }
 
   container.querySelectorAll('.scenario-btn').forEach(btn => {
     btn.addEventListener('click', () => loadScenario(parseInt(btn.dataset.idx, 10)));
@@ -1249,22 +1279,63 @@ function loadScenario(idx) {
   document.getElementById('treeRestoreProbBtn').classList.add('hidden');
   document.getElementById('shockNotice').classList.add('hidden');
 
-  document.querySelectorAll('.scenario-btn').forEach((b, i) => {
-    b.className = i === idx
-      ? 'scenario-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-sky-500 text-slate-950 border-sky-400 shadow'
-      : 'scenario-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500';
+  const sel = document.getElementById('scenarioSelect');
+  if (sel && [...sel.options].some(o => parseInt(o.value, 10) === idx)) {
+    sel.value = String(idx);
+  }
+
+  document.querySelectorAll('.scenario-btn').forEach(b => {
+    const bIdx = parseInt(b.dataset.idx, 10);
+    b.className = bIdx === idx
+      ? 'scenario-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-sky-500 text-slate-950 border-sky-400 shadow'
+      : 'scenario-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500';
   });
 
   recalculate();
 }
 
+function csprngFloat() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return arr[0] / 4294967296;
+  }
+  return Math.random();
+}
+
+function empiricalAnchorFor(s) {
+  const dom = (s.domain + ' ' + s.title).toLowerCase();
+  if (dom.includes('surgical') || dom.includes('malpractice')) {
+    return { pMean: 0.227, pSpread: 0.14, s2Mean: 0.68, cite: 'DOJ BJS Table 5 Medical Malpractice (22.7% trial win)' };
+  }
+  if (dom.includes('criminal') || s.caseType === 'criminal') {
+    return { pMean: 0.45, pSpread: 0.16, s2Mean: 0.42, cite: 'Misdemeanor Suppression / Plea Baseline' };
+  }
+  if (dom.includes('housing') || dom.includes('deposit') || dom.includes('habitability')) {
+    return { pMean: 0.625, pSpread: 0.16, s2Mean: 0.78, cite: 'DOJ BJS Table 5 Lease/Housing (62.5% trial win) & NCSC Table 5' };
+  }
+  if (dom.includes('debt') || dom.includes('consumer')) {
+    return { pMean: 0.623, pSpread: 0.16, s2Mean: 0.74, cite: 'DOJ BJS Table 5 Consumer/Buyer (62.3% trial win) & NCSC Table 5' };
+  }
+  if (dom.includes('wage') || dom.includes('employment')) {
+    return { pMean: 0.609, pSpread: 0.17, s2Mean: 0.76, cite: 'DOJ BJS Table 5 Employment (60.9% trial win) & AOUSC Table C-4' };
+  }
+  if (dom.includes('commercial') || dom.includes('b2b') || dom.includes('business') || dom.includes('contract')) {
+    return { pMean: 0.656, pSpread: 0.16, s2Mean: 0.75, cite: 'DOJ BJS Table 5 Contract (65.6% trial win) & AOUSC Table C-4' };
+  }
+  if (dom.includes('tort') || dom.includes('injury')) {
+    return { pMean: 0.516, pSpread: 0.18, s2Mean: 0.72, cite: 'DOJ BJS Table 5 Tort Overall (51.6% trial win) & NCSC Table 5' };
+  }
+  return { pMean: 0.564, pSpread: 0.17, s2Mean: 0.74, cite: 'DOJ BJS Table 2 All Civil Trials (56.4% win; 65.7% bench / 53.2% jury)' };
+}
+
 const REAL_LIFE_SHOCKS = [
-  'Witness statement corroborated timeline',
-  'Key email exhibit authenticated',
-  'Judge narrowed pretrial discovery scope',
-  'Unexpected evidentiary objection raised',
-  'Opposing party missed filing deadline',
-  'Expert report challenged on Daubert motion'
+  'Bench vs. jury docket assignment shift',
+  'Documentary exhibit chain authenticated',
+  'Pretrial discovery scope narrowed by court',
+  'Hearsay / foundation objection on key record',
+  'Witness corroboration shifted credibility',
+  'Summary-judgment survival narrowed issues'
 ];
 
 function randomizeProbabilities() {
@@ -1273,18 +1344,26 @@ function randomizeProbabilities() {
   void dice.offsetWidth;
   dice.classList.add('dice-rolling');
 
-  const randomStage2 = (Math.floor(Math.random() * 15) + 4) * 5 / 100;
-  const randomTrial = (Math.floor(Math.random() * 16) + 3) * 5 / 100;
-  state.pStage2 = Number(randomStage2.toFixed(2));
-  state.p = Number(randomTrial.toFixed(2));
+  const s = SCENARIOS[state.scenarioIndex];
+  const anchor = empiricalAnchorFor(s);
+  const u1 = csprngFloat(), u2 = csprngFloat(), u3 = csprngFloat(), u4 = csprngFloat();
+  // Zero-mean triangular CSPRNG draws in [-1, +1] around empirical BJS / NCSC base rates
+  const triTrial = (u1 + u2) - 1;
+  const triStage2 = (u3 + u4) - 1;
+
+  const drawnTrial = Math.min(0.92, Math.max(0.08, anchor.pMean + triTrial * anchor.pSpread));
+  const drawnStage2 = Math.min(0.94, Math.max(0.15, anchor.s2Mean + triStage2 * 0.16));
+
+  state.p = Number(drawnTrial.toFixed(2));
+  state.pStage2 = Number(drawnStage2.toFixed(2));
   state.isRandomized = true;
-  state.shockText = REAL_LIFE_SHOCKS[Math.floor(Math.random() * REAL_LIFE_SHOCKS.length)];
+  state.shockText = REAL_LIFE_SHOCKS[Math.floor(csprngFloat() * REAL_LIFE_SHOCKS.length)];
 
   document.getElementById('probSlider').value = Math.round(state.p * 100);
   document.getElementById('randomBadge').classList.remove('hidden');
   document.getElementById('treeRestoreProbBtn').classList.remove('hidden');
   const shockEl = document.getElementById('shockNotice');
-  shockEl.textContent = '🎲 Roll Event: ' + state.shockText;
+  shockEl.textContent = `🎲 CSPRNG Draw (${(u1 * 100).toFixed(1)}th pct): Trial p = ${Math.round(state.p * 100)}%, Stage-2 ZOPA = ${Math.round(state.pStage2 * 100)}% · ${state.shockText} [${anchor.cite}]`;
   shockEl.classList.remove('hidden');
 
   recalculate();
@@ -1476,8 +1555,8 @@ function recalculate() {
   document.querySelectorAll('.rep-preset').forEach(btn => {
     const targetRep = parseInt(btn.dataset.rep, 10);
     btn.className = state.rep === targetRep
-      ? 'rep-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-indigo-500 text-slate-950 transition'
-      : 'rep-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition';
+      ? 'rep-preset px-2 py-1 rounded text-[11px] font-bold bg-indigo-500 text-slate-950 transition'
+      : 'rep-preset px-2 py-1 rounded text-[11px] font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-indigo-400 transition';
   });
 
   let repLabel = `${state.rep}% `;
@@ -1616,6 +1695,20 @@ function recalculate() {
   document.getElementById('nodeEvFile').textContent = fmt(userExpectedNet);
   document.getElementById('nodeEvFile').className = `ocr-font font-bold ${userExpectedNet >= 0 ? 'text-emerald-400' : 'text-amber-300'}`;
 
+  const kpiCf = document.getElementById('kpiCf');
+  const kpiTp = document.getElementById('kpiTp');
+  const kpiTd = document.getElementById('kpiTd');
+  const kpiSettle = document.getElementById('kpiSettle');
+  const kpiEv = document.getElementById('kpiEv');
+  if (kpiCf) kpiCf.textContent = fmt(userCf);
+  if (kpiTp) kpiTp.textContent = fmt(Tp);
+  if (kpiTd) kpiTd.textContent = fmt(Td);
+  if (kpiSettle) kpiSettle.textContent = zopaExists ? fmt(settleAmount) : 'Impasse';
+  if (kpiEv) {
+    kpiEv.textContent = fmt(userExpectedNet);
+    kpiEv.className = `font-bold ${userExpectedNet >= 0 ? 'text-emerald-400' : 'text-amber-300'}`;
+  }
+
   document.getElementById('branch1ALabel').textContent = isDefense ? 'Path 1A · Claim Never Filed' : 'Path 1A · Walk Away';
   document.getElementById('branch1APayoff').textContent = 'Your Net Outcome: $0';
   document.getElementById('branch1ADesc').textContent = isDefense
@@ -1722,30 +1815,25 @@ function recalculate() {
   }
 
   document.getElementById('stakeholderCards').innerHTML = `
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
-      <div class="text-xs font-bold uppercase text-emerald-400">1. Claimants &amp; Victims</div>
-      <div class="ocr-font text-xs text-white">Net Surplus: ${fmt(claimantSurplus)}</div>
-      <p class="text-slate-300 leading-relaxed">${s.victimImpact}</p>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-0.5">
+      <div class="flex justify-between items-baseline gap-2"><span class="text-[11px] font-bold uppercase text-emerald-400">1. Claimants</span><span class="ocr-font text-[11px] text-white">${fmt(claimantSurplus)}</span></div>
+      <p class="text-slate-300 leading-snug">${s.victimImpact}</p>
     </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
-      <div class="text-xs font-bold uppercase text-sky-400">2. Public &amp; Deterrence</div>
-      <div class="ocr-font text-xs text-white">Deterrence Value: ${fmt(deterrenceBenefit)}</div>
-      <p class="text-slate-300 leading-relaxed">${s.publicImpact}</p>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-0.5">
+      <div class="flex justify-between items-baseline gap-2"><span class="text-[11px] font-bold uppercase text-sky-400">2. Public Deterrence</span><span class="ocr-font text-[11px] text-white">${fmt(deterrenceBenefit)}</span></div>
+      <p class="text-slate-300 leading-snug">${s.publicImpact}</p>
     </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
-      <div class="text-xs font-bold uppercase text-amber-400">3. Courts &amp; Taxpayers</div>
-      <div class="ocr-font text-xs text-white">Admin Cost: ${fmt(publicCourtCost)}</div>
-      <p class="text-slate-300 leading-relaxed">${s.courtImpact}</p>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-0.5">
+      <div class="flex justify-between items-baseline gap-2"><span class="text-[11px] font-bold uppercase text-amber-400">3. Courts &amp; Taxpayers</span><span class="ocr-font text-[11px] text-white">${fmt(publicCourtCost)}</span></div>
+      <p class="text-slate-300 leading-snug">${s.courtImpact}</p>
     </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
-      <div class="text-xs font-bold uppercase text-indigo-400">4. Legal Profession &amp; Bar</div>
-      <div class="ocr-font text-xs text-white">Attorney Fee Pool: ${fmt(barRevenue)}</div>
-      <p class="text-slate-300 leading-relaxed">${s.barImpact}</p>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-0.5">
+      <div class="flex justify-between items-baseline gap-2"><span class="text-[11px] font-bold uppercase text-indigo-400">4. Legal Profession</span><span class="ocr-font text-[11px] text-white">${fmt(barRevenue)}</span></div>
+      <p class="text-slate-300 leading-snug">${s.barImpact}</p>
     </div>
-    <div class="sm:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
-      <div class="text-xs font-bold uppercase text-rose-400">5. Defendants &amp; Repeat Players</div>
-      <div class="ocr-font text-xs text-white">Defense Legal Cost: ${fmt(totalDefCost)}</div>
-      <p class="text-slate-300 leading-relaxed">${s.opponentImpact}</p>
+    <div class="sm:col-span-2 bg-slate-950 border border-slate-800 rounded-lg p-2.5 space-y-0.5">
+      <div class="flex justify-between items-baseline gap-2"><span class="text-[11px] font-bold uppercase text-rose-400">5. Defendants &amp; Repeat Players</span><span class="ocr-font text-[11px] text-white">Defense Cost: ${fmt(totalDefCost)}</span></div>
+      <p class="text-slate-300 leading-snug">${s.opponentImpact}</p>
     </div>
   `;
 }
@@ -1893,8 +1981,8 @@ document.querySelectorAll('.res-filter').forEach(btn => {
     currentResearchCat = btn.dataset.cat;
     document.querySelectorAll('.res-filter').forEach(b => {
       b.className = b.dataset.cat === currentResearchCat
-        ? 'res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition'
-        : 'res-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition';
+        ? 'res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition'
+        : 'res-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-sky-400 transition';
     });
     renderResearchCards(currentResearchCat, document.getElementById('researchSearch').value);
   });

@@ -53,7 +53,7 @@ Pushing the *pro se* agenda seriously means rejecting both cynical gatekeeping (
 **Kas Osterbuhr** is a J.D. candidate at the University of Kansas School of Law (expected December 2026) researching the law and economics of civil procedure, self-represented litigation, and artificial intelligence in Kansas state courts, the U.S. District Court for the District of Kansas, and the Tenth Circuit.
 
 <div class="btn-row">
-  <a class="btn" href="/research/">Browse All 138 Archived PDFs</a>
+  <a class="btn" href="/research/">Browse All 142 Archived PDFs</a>
   <a class="btn btn-outline" href="/tech-stack">Read Verification &amp; Privacy Architecture</a>
   <a class="btn btn-outline" href="/econ/">Explore Law &amp; Economics Models</a>
 </div>

@@ -2,13 +2,22 @@
   "generated": "2026-11-30",
   "policy": "No PDF, No Cite — Every empirical statistic, economic theorem, court rule, and judicial opinion cited on KasO Law is backed by an archived PDF in this repository.",
   "counts": {
-    "total_entries": 131,
-    "total_pdf_files": 138,
+    "total_entries": 135,
+    "total_pdf_files": 142,
     "cases": 100,
-    "scholarship": 19,
-    "rules": 12
+    "scholarship": 23,
+    "rules": 12,
+    "datasets": 4
   },
   "categories": [
+    {
+      "id": "empirical-data",
+      "folder": "empirical-data",
+      "title": "Official Court Caseload, Trial Outcome & Household Liquidity Datasets",
+      "short": "Official Statistical Datasets",
+      "kind": "scholarship",
+      "description": "Primary government statistical tables from the Federal Reserve (SHED), Bureau of Justice Statistics (BJS), and Administrative Office of the U.S. Courts (AOUSC Judicial Business) calibrating household liquid savings, representation asymmetry, pre-trial settlement rates, and trial win probabilities."
+    },
     {
       "id": "scholarship",
       "folder": "scholarship",
@@ -67,6 +76,104 @@
     }
   ],
   "items": [
+    {
+      "id": "dataset-001",
+      "category": "empirical-data",
+      "category_title": "Official Statistical Datasets",
+      "kind": "scholarship",
+      "folder": "/research/empirical-data/",
+      "title": "Economic Well-Being of U.S. Households in 2025 (SHED Report, Table 26 & Figs. 23–24)",
+      "citation": "Board of Governors of the Federal Reserve System (May 2026) · N = 12,934 Adults",
+      "source": "Federal Reserve Board · Division of Consumer and Community Affairs",
+      "year": 2026,
+      "posture": "Scholarship",
+      "jurisdiction": "Federal / National",
+      "summary": "Primary national household liquidity benchmark used to sample liquid cash constraints in the Coase Engine: 50% of U.S. adults hold under $2,000 in liquid emergency savings (18% <$100; 12% $100–$499; 9% $500–$999; 11% $1,000–$1,999; 12% $2,000–$4,999; 38% $5,000+), 37% cannot cover a $400 emergency in cash, and 54% of unexpected legal expenses/fines cost $2,000 or more.",
+      "tags": [
+        "empirical-dataset",
+        "household-liquidity",
+        "federal-reserve",
+        "shed",
+        "dice-calibration",
+        "retainer-lockout"
+      ],
+      "pdf_url": "/research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf",
+      "alt_pdfs": []
+    },
+    {
+      "id": "dataset-002",
+      "category": "empirical-data",
+      "category_title": "Official Statistical Datasets",
+      "kind": "scholarship",
+      "folder": "/research/empirical-data/",
+      "title": "Civil Bench and Jury Trials in State Courts, 2005 (BJS Special Report, Tables 2 & 5)",
+      "citation": "DOJ Bureau of Justice Statistics, NCJ 223851 (Oct. 2008 / rev. 2009) · N = 26,948 Trials",
+      "source": "U.S. Department of Justice · Langton & Cohen",
+      "year": 2008,
+      "posture": "Scholarship",
+      "jurisdiction": "State General Jurisdiction",
+      "summary": "Primary empirical distribution of civil merits trial win rates by dispute type used in Coase Engine and Decision-Tree probability calibration: plaintiffs won 56.4% of state civil trials overall (65.7% bench vs. 53.2% jury), spanning 65.6% in contract trials (74.6% seller/invoice, 62.5% lease/housing, 62.3% buyer/consumer) and 51.6% in tort trials (64.3% auto, 38.4% premises, 22.7% medical malpractice).",
+      "tags": [
+        "empirical-dataset",
+        "bjs",
+        "trial-win-rates",
+        "bench-vs-jury",
+        "dice-calibration",
+        "state-courts"
+      ],
+      "pdf_url": "/research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf",
+      "alt_pdfs": []
+    },
+    {
+      "id": "dataset-003",
+      "category": "empirical-data",
+      "category_title": "Official Statistical Datasets",
+      "kind": "scholarship",
+      "folder": "/research/empirical-data/",
+      "title": "Judicial Business Table C-4: U.S. District Courts—Civil Cases Terminated, by Nature of Suit and Action Taken (FY2025)",
+      "citation": "Administrative Office of the U.S. Courts (Sept. 30, 2025) · N = 407,379 Terminations",
+      "source": "Administrative Office of the U.S. Courts",
+      "year": 2025,
+      "posture": "Scholarship",
+      "jurisdiction": "Federal District Courts",
+      "summary": "Official FY2025 federal civil termination table calibrating pre-trial resolution vs. trial adjudication rates: out of 407,379 terminated civil cases, 14.9% ended with no court action, 78.2% terminated before pretrial, 6.5% during or after pretrial, and only 1,681 cases (0.4% overall; 0.7% federal question; 1.7% diversity contract; 3.6% motor vehicle) reached trial.",
+      "tags": [
+        "empirical-dataset",
+        "aousc",
+        "table-c4",
+        "settlement-rates",
+        "trial-rates",
+        "dice-calibration"
+      ],
+      "pdf_url": "/research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf",
+      "alt_pdfs": []
+    },
+    {
+      "id": "dataset-004",
+      "category": "empirical-data",
+      "category_title": "Official Statistical Datasets",
+      "kind": "scholarship",
+      "folder": "/research/empirical-data/",
+      "title": "Judicial Business Table C-13: U.S. District Courts—Civil Pro Se and Non-Pro Se Filings, by District (FY2025)",
+      "citation": "Administrative Office of the U.S. Courts (Sept. 30, 2025) · N = 303,563 Filings",
+      "source": "Administrative Office of the U.S. Courts",
+      "year": 2025,
+      "posture": "Scholarship",
+      "jurisdiction": "10th Circuit / D. Kan. / National",
+      "summary": "Official district-by-district FY2025 federal pro se filing counts: nationally, 29.6% of all civil filings (89,971 / 303,563) and 16.7% of nonprisoner civil filings (41,788 / 249,782) were pro se. In the Tenth Circuit, 33.0% of civil filings (18.8% nonprisoner) were pro se, led by D. Colo. (37.5% total; 21.4% nonprisoner) and D. Kan. (36.4% total; 217 / 1,104 = 19.7% nonprisoner).",
+      "tags": [
+        "empirical-dataset",
+        "aousc",
+        "table-c13",
+        "pro-se",
+        "kansas",
+        "d-kan",
+        "tenth-circuit",
+        "colo"
+      ],
+      "pdf_url": "/research/empirical-data/USCourts_Table_C13_Pro_Se_Civil_Filings_FY2025.pdf",
+      "alt_pdfs": []
+    },
     {
       "id": "scholarship-001",
       "category": "scholarship",

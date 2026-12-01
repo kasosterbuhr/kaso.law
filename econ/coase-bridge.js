@@ -6,25 +6,42 @@ const CASES=[{"id":1,"category":"Housing","title":"Security deposit withheld","d
 const q=new URLSearchParams(location.search);
 const coming=q.get('from')==='play';
 const requested=Number(q.get('case'));
-const c=coming&&Number.isInteger(requested)&&requested>=1&&requested<=CASES.length?CASES[requested-1]:CASES[Math.floor(Math.random()*CASES.length)];
+const hasExplicitCase=Number.isInteger(requested)&&requested>=1&&requested<=CASES.length;
+if(!coming&&!hasExplicitCase)return;
+
+const c=hasExplicitCase?CASES[requested-1]:CASES[0];
 const pick=(key,values,def)=>values.includes(q.get(key))?q.get(key):def;
 const number=(key,lo,hi,def)=>{const v=q.get(key);const n=Number(v);return v!==null&&v!==''&&Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):def};
 const rep=coming?pick('rep',['attorney','ai','solo'],'solo'):'solo';
+const verify=coming?pick('verify',['fast','verified','rule115a'],'verified'):'verified';
+const locked=coming&&q.get('locked')==='1';
 const ai=coming?pick('ai',['none','free','basic','boost'],'none'):'none';
 const prep=coming?pick('prep',['light','normal','deep'],'normal'):'normal';
 const bargaining=coming?pick('bargain',['cooperate','counter','hard'],'counter'):'counter';
 const decision=coming?pick('exit',['settle','hearing','walk'],'hearing'):'hearing';
 const opponent=coming?pick('opp',['unassisted','ai','lawyer'],'unassisted'):'unassisted';
-const label={attorney:'Full attorney',ai:'Guided AI + pro se',solo:'DIY self-representation',none:'No AI',free:'Free AI',basic:'$20 AI plan',boost:'$200 AI investment',light:'Minimal',normal:'Methodical',deep:'Extensive',cooperate:'Flexible',counter:'Counteroffer',hard:'Hold firm',settle:'Seek settlement',hearing:'Hearing/trial',walk:'Withdraw/concede'};
-const repLevel=rep==='attorney'?100:0;
-const aiUnits=coming?Math.round(number('aiunits',0,100,({none:0,free:25,basic:55,boost:85}[ai]))):0;
+const label={
+  attorney:'Full Counsel',
+  ai:'DIY Pro Se + AI',
+  solo:'DIY Pro Se (Manual)',
+  fast:'Fast / Unverified',
+  verified:'Self-Verified',
+  rule115a:'Rule 115A Lawyer Check ($500)',
+  cooperate:'Settle Early',
+  counter:'Balanced',
+  hard:'Firm Settlement',
+  settle:'Negotiate Settlement',
+  hearing:'Straight to Hearing',
+  walk:'Walk Away / Concede'
+};
+const repLevel=rep==='attorney'?100:(verify==='rule115a'?35:0);
+const aiUnits=coming?Math.round(number('aiunits',0,100,({none:0,free:25,basic:40,boost:75}[ai]))):0;
 const aiLevel=aiUnits;
 const role=c.side==='claim'?'plaintiff':'defense';
-const chance=number('win',.10,.89,c.base);
+const chance=number('win',.06,.89,c.base);
 const settlementChance=number('settle',.10,.96,.60);
 const oppMode=opponent==='ai'?(aiLevel>0?'symmetric':'asymmetric_repeat'):(aiLevel>0?'asymmetric_player':'symmetric');
-// Algebraically reverse the original explorer's advocacy and AI increments
-// so the first displayed winning probability approximates the game estimate.
+
 const lambda=repLevel/100,alpha=aiLevel/100;
 const otherAlpha=oppMode==='asymmetric_player'?alpha*.15:oppMode==='asymmetric_repeat'?Math.min(1,alpha+.45):alpha;
 const shift=(1-lambda)*-.16+lambda*.04+(1-lambda)*.16*Math.sin(alpha*Math.PI*.72)-(1-lambda)*(alpha>.70?(alpha-.70)*.30:0)-(otherAlpha-(.5*alpha+.5*lambda))*.08;
@@ -33,58 +50,83 @@ const baseP=Math.max(.05,Math.min(.95,targetPlaintiff+(role==='defense'?shift:-s
 const baseSettlement=Math.max(.05,Math.min(.95,settlementChance-.08*lambda-.08*alpha*(1-lambda)));
 const time=number('time',0,500000,c.lawyer*.35);
 const f={
- id:'coase-classroom-'+c.id,short:'Case #'+c.id+' · '+c.category,caseType:c.flag==='criminal'?'criminal':'civil',
- title:c.title,domain:c.category,
- context:c.description+(coming?' Five game choices: '+[rep,ai,prep,bargaining,decision].map(x=>label[x]).join(', ')+'.':' Randomly assigned case; all sliders are adjustable.'),
+ id:'coase-classroom-'+c.id,
+ short:'#'+String(c.id).padStart(3,'0')+' '+c.title,
+ caseType:c.flag==='criminal'?'criminal':'civil',
+ title:c.title,
+ domain:c.category,
+ context:c.description+(coming?' Transferred from Coase Engine: '+label[rep]+' ('+label[verify]+').':' Loaded from scenario catalog.'),
  V:c.stakes,p:baseP,pStage2:baseSettlement,C0:c.lawyer,
  proseTimeBase:coming?Math.max(150,Math.round(time/Math.max(.25,1-.62*Math.pow(alpha,.85)))):Math.round(c.lawyer*.35),
  filingFee:Math.round(75+34*c.complexity),defendantV:c.stakes,defendantC0:Math.round(c.lawyer*.75),
  publicCostBase:220+260*c.complexity,deterrenceWeight:1+c.complexity*.08,
- victimImpact:'Lower participation costs may help enforce rights; safety and other nonfinancial issues also matter.',
- publicImpact:'Access to legal rights and bargaining power change as transaction costs fall.',
- courtImpact:'Better preparation can reduce processing time; increased filings can add docket congestion.',
- barImpact:'Legal work may shift toward AI self-help, limited-scope counsel, or flat-fee services.',
- opponentImpact:'Bargaining changes as parties gain resources and credible litigation options.'
+ victimImpact:'Lower participation costs help enforce valid rights; nonfinancial consequences also matter.',
+ publicImpact:'Access to legal rights and bargaining leverage shift as transaction costs fall.',
+ courtImpact:'Structured filings reduce review friction; unverified AI filings increase docket screening costs.',
+ barImpact:'Legal demand shifts from full hourly retainers toward Rule 115A flat-fee review and complex advocacy.',
+ opponentImpact:'Repeat-player settlement incentives change once pro se litigants present credible, verified filings.'
 };
 const idx=SCENARIOS.push(f)-1;
 const container=document.getElementById('scenarioButtons');
-const caseButton=document.createElement('button');caseButton.type='button';caseButton.dataset.idx=String(idx);caseButton.textContent=f.short;
-caseButton.className='scenario-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-slate-950 text-slate-200 border-slate-700 hover:border-sky-400 transition';
-caseButton.addEventListener('click',()=>loadScenario(idx));container.prepend(caseButton);
+if(container){
+ const caseButton=document.createElement('button');
+ caseButton.type='button';caseButton.dataset.idx=String(idx);caseButton.textContent=f.short;
+ caseButton.className='scenario-btn px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-950 text-slate-200 border-slate-700 hover:border-sky-400 transition';
+ caseButton.addEventListener('click',()=>loadScenario(idx));
+ container.prepend(caseButton);
+}
+const sel=document.getElementById('scenarioSelect');
+if(sel){
+ const opt=document.createElement('option');
+ opt.value=String(idx);
+ opt.textContent='★ Transferred '+f.short+' ($'+c.stakes.toLocaleString('en-US')+')';
+ sel.prepend(opt);
+ sel.value=String(idx);
+}
 loadScenario(idx);setRole(role);
 state.rep=repLevel;state.ai=aiLevel;state.V=c.stakes;state.p=baseP;state.pStage2=baseSettlement;state.C0=c.lawyer;state.oppMode=oppMode;
-function slider(id,v,min,max){const e=document.getElementById(id);e.step='1';e.min=String(min);e.max=String(max);e.value=String(v)}
+function slider(id,v,min,max){const e=document.getElementById(id);if(!e)return;e.step='1';e.min=String(min);e.max=String(max);e.value=String(v)}
 slider('valSlider',c.stakes,Math.min(500,c.stakes),Math.max(250000,Math.ceil(c.stakes*1.5)));
 slider('costSlider',c.lawyer,0,Math.max(80000,Math.ceil(c.lawyer*1.5)));
 slider('probSlider',Math.round(baseP*100),1,99);slider('repSlider',repLevel,0,100);slider('aiSlider',aiLevel,0,100);
-const other=document.getElementById('oppAiSelect');other.value=oppMode;
-document.getElementById('oppAiOut').textContent=other.options[other.selectedIndex].text.split(' ')[0];
+const other=document.getElementById('oppAiSelect');
+if(other){
+ other.value=oppMode;
+ document.getElementById('oppAiOut').textContent=other.options[other.selectedIndex].text.split(' ')[0];
+}
 recalculate();switchTab('simulator');
-const header=document.createElement('section');header.id='coaseBridgeBanner';header.className='mx-auto w-full max-w-[1600px] px-4 pt-4';
-const panel=document.createElement('div');panel.className='rounded-2xl border border-emerald-500/50 bg-[#102d36] px-4 py-4 shadow-xl';header.appendChild(panel);
-function row(t,css,parent=panel){const d=document.createElement('div');d.className=css;d.textContent=t;parent.appendChild(d);return d}
-const dollars=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
-row((coming?'YOUR ACTUAL GAME CHOICES TRANSFERRED':'RANDOM CLASSROOM SCENARIO')+' · #'+String(c.id).padStart(3,'0')+'/100','text-xs font-black tracking-wide text-emerald-300 mb-1');
-row(c.title,'text-lg sm:text-xl font-extrabold text-white leading-snug');
-row(c.description,'text-sm text-slate-200 mt-2 leading-relaxed');
-const grid=document.createElement('div');grid.className='grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 mt-3 text-xs sm:text-sm text-slate-100';panel.appendChild(grid);
-const item=s=>row(s,'py-1',grid);
+
 if(coming){
- item('Representation: '+label[rep]+' · casework '+aiUnits+'/100');
- item('Modeled AI casework: '+dollars(number('aicost',0,10000000,0))+' upfront (platform, verification and any guided review)');
- item('Preparation: '+label[prep]+' · Bargaining: '+label[bargaining]);
- item('Final decision: '+label[decision]+' · Opponent: '+opponent);
- item('Cash budget: '+dollars(number('budget',0,1000000,0))+' · Time value: '+dollars(number('hourly',0,500,0))+'/hr');
- const event=q.get('outcome');if(event && event.length<=100 && /^[\w\s\/→–-]+$/.test(event))item('Actual simulated result: '+event);
- item('Game expected net: '+dollars(number('expected',-1e8,1e8,0))+' · actual net: '+dollars(number('actual',-1e8,1e8,0)));
- item('Realized costs: '+dollars(number('cost',0,1e8,0))+' · favorable result odds: '+Math.round(chance*100)+'%');
-}else item('No game choices yet. Default: self-representation without AI. Change the sliders for what-if analysis.');
-if(c.flag==='criminal'||c.flag==='high')row('Nonfinancial consequences (liberty, family safety, life, or health) are not captured by the monetary model.','text-xs font-semibold text-rose-200 mt-2');
-row('The figures above are from your completed game. The original explorer below uses its own multi-stage economic model, so recomputed values may differ. Adjust the sliders to compare possible alternatives.','text-xs text-amber-200 mt-3 leading-relaxed');
-const actions=document.createElement('div');actions.className='flex flex-wrap gap-2 mt-3';panel.appendChild(actions);
-function link(t,path){const a=document.createElement('a');a.href=path;a.textContent=t;a.className='inline-block px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs sm:text-sm hover:bg-emerald-400';actions.appendChild(a)}
-link('Law & economics research','./');link('New five-decision game','./play.html?play=1');link('Project classroom QR','./play.html?present=1');
-const fresh=document.createElement('button');fresh.type='button';fresh.textContent='Randomize explorer case';fresh.className='px-4 py-2 rounded-lg bg-slate-800 text-white font-bold text-xs sm:text-sm border border-slate-600 hover:bg-slate-700';fresh.addEventListener('click',()=>location.assign('./explorer.html'));actions.appendChild(fresh);
-const main=document.getElementById('view-simulator');main.parentElement.insertBefore(header,main);
-window.__coaseHandoff={caseId:c.id,fromGame:coming,rep,aiTier:ai,prep,bargaining,final:decision,prob:chance,scenarioIndex:idx};
+ const dollars=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+ const header=document.createElement('section');
+ header.id='coaseBridgeBanner';
+ header.className='mx-auto w-full max-w-[1600px] px-3 sm:px-4 pt-2.5';
+ const event=q.get('outcome')||'Completed run';
+ const safeEvent=event.length<=100&&/^[\w\s\/→–—()-]+$/.test(event)?event:'Completed run';
+ const drawPct=(number('draw',0,1,0.5)*100).toFixed(1);
+ header.innerHTML=`
+  <details class="rounded-xl border border-emerald-500/45 bg-[#102932] px-3.5 py-2 text-xs text-slate-100 shadow-lg">
+    <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 font-semibold list-none">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="ocr-font text-[11px] font-bold uppercase tracking-wider text-emerald-300">Transferred #${String(c.id).padStart(3,'0')}</span>
+        <strong class="text-white">${c.title}</strong>
+        <span class="text-slate-300">· ${label[rep]} (${label[verify]})${locked?' <span class="text-rose-300 font-bold">[Priced Out of Counsel]</span>':''}</span>
+        <span class="ocr-font text-emerald-300">· Net ${dollars(number('actual',-1e8,1e8,0))} (EV ${dollars(number('expected',-1e8,1e8,0))})</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-sky-300 underline">Run Details ▾</span>
+        <a href="./play.html?play=1" class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400">New Case ↻</a>
+        <a href="./explorer.html" class="px-2 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700">Clear</a>
+      </div>
+    </summary>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 mt-2 border-t border-emerald-500/25 text-[11px] text-slate-200">
+      <div><strong>Household Cash (SHED):</strong> ${dollars(number('budget',0,1000000,0))} · Wage ${dollars(number('hourly',0,500,0))}/hr</div>
+      <div><strong>CSPRNG Roll:</strong> ${drawPct}/100 → ${safeEvent}</div>
+      <div><strong>Opponent (NCSC):</strong> ${opponent} · Hearing Win Odds: ${Math.round(chance*100)}%</div>
+    </div>
+  </details>`;
+ const main=document.getElementById('view-simulator');
+ if(main&&main.parentElement)main.parentElement.insertBefore(header,main);
+}
+window.__coaseHandoff={caseId:c.id,fromGame:coming,rep,verify,locked,aiTier:ai,prep,bargaining,final:decision,prob:chance,scenarioIndex:idx};
 })();

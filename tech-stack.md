@@ -73,7 +73,7 @@ Before placing any citation or quotation into a pleading, motion, or brief under
       </tr>
       <tr>
         <td><strong>Primary Authority Corpus</strong></td>
-        <td>138 PDFs organized into 7 topical directories + machine-readable JSON catalog</td>
+        <td>142 PDFs organized into 8 topical directories + machine-readable JSON catalog</td>
         <td><a href="/research/"><code>/research/</code></a> · <a href="/research/catalog.json"><code>catalog.json</code></a></td>
       </tr>
       <tr>

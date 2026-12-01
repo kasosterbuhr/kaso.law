@@ -11,7 +11,7 @@ description: Open-access empirical scholarship, archived primary case law, forma
     Across American state civil dockets, at least one party proceeds without a lawyer in <strong>76% of non-domestic cases</strong> <a class="cite-pill" href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. 2015 · PDF</a>, while low-income households receive inadequate or zero legal help for <strong>92% of substantial civil problems</strong> <a class="cite-pill" href="/research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC 2022 · PDF</a>. KasO Law studies the economics of that reality—and builds verification-first, source-grounded tools so ordinary litigants are not priced out of asserting their own legal rights.
   </p>
   <div class="btn-row">
-    <a class="btn" href="/research/">Explore Research &amp; Case Archive (138 PDFs)</a>
+    <a class="btn" href="/research/">Explore Research &amp; Case Archive (142 PDFs)</a>
     <a class="btn btn-outline" href="/econ/papers/beyond-access-to-justice.pdf">Read <em>Beyond Access to Justice</em> (PDF)</a>
     <a class="btn btn-outline" href="/econ/play.html">Launch The Coase Engine</a>
     <a class="btn btn-outline" href="/econ/surface.html">Open Decision Surface</a>
@@ -61,7 +61,7 @@ Generative AI lowers the cost of producing fluent legal prose, which explains wh
       <span class="card-kicker">1 · Primary Authority Archive</span>
       <h3><a href="/research/">Topic-Indexed Research Repository</a></h3>
       <p>
-        Navigate 138 archived PDFs organized into seven topical directories: empirical scholarship, court rules and standing orders, <em>pro se</em> AI hallucination rulings, attorney Rule 11 sanctions, AI discovery/privacy orders, limited-scope/ghostwriting precedent, and liberal-construction standards.
+        Navigate 142 archived PDFs organized into eight topical directories: official court &amp; household datasets, empirical scholarship, court rules and standing orders, <em>pro se</em> AI hallucination rulings, attorney Rule 11 sanctions, AI discovery/privacy orders, limited-scope/ghostwriting precedent, and liberal-construction standards.
       </p>
     </div>
     <div><a class="btn btn-sm" href="/research/">Browse Archive by Topic →</a></div>

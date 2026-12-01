@@ -79,14 +79,14 @@ function pathAt(change={}){
 
 return {path:equilibrium,ev:evFile};
 }
-const CSS="\n.coaseTipsNow{border:1px solid #477e92;background:linear-gradient(115deg,#143443,#152943);\nborder-radius:13px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}\n.coaseTipsNow .label{font-size:11px;font-weight:850;letter-spacing:.12em;color:#cae0e9}\n.coaseTipsNow .value{font-size:clamp(20px,3vw,30px);font-weight:950}\n.coaseTipsNow .help{font-size:11px;color:#d1e2f0;max-width:450px;line-height:1.45}\n.coaseTipsLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;font-weight:850;margin-top:5px;color:#b6ccdd}\n.coaseTipsLegend i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:50%}\n.coaseTipsWrap{margin-top:5px;padding-top:5px;min-width:0}\n.coaseTipsRail{position:relative;height:8px;border-radius:50px;margin:8px 3px 5px;background:#456079}\n.coaseTipsTick{position:absolute;top:-10px;width:28px;height:28px;transform:translateX(-50%);\nbackground:transparent;border:0;cursor:pointer;z-index:3}\n.coaseTipsTick:after{content:\"\";position:absolute;left:12px;top:4px;width:4px;height:20px;border-radius:4px;\nbackground:white;box-shadow:0 0 0 2px #0c1827,0 0 9px #fff9}\n.coaseTipsTick:focus-visible{outline:2px solid #fff;border-radius:8px}\n.coaseTipsHere{position:absolute;top:-3px;height:14px;width:3px;transform:translateX(-50%);\nbackground:#eef9ff;pointer-events:none;box-shadow:0 0 0 1px #14273b}\n.coaseTipsFooter{min-height:31px;display:flex;justify-content:space-between;align-items:center;\ngap:6px;font-size:11px;line-height:1.3;color:#b4c6d8}\n.coaseTipsJump{min-height:29px;background:#1b3d55;color:white;border-radius:8px;border:1px solid #7796b3;\nfont-weight:850;font-size:11px;padding:5px 8px;cursor:pointer;text-align:left}\n.coaseTipsJump:hover{background:#2c5774}.coaseTipsJump:focus-visible{outline:2px solid white}\n@media(max-width:600px){.coaseTipsNow{padding:10px}.coaseTipsJump{font-size:10px;padding:6px}\n.coaseTipsFooter{font-size:10px}}\n";
+const CSS="\n.coaseTipsNow{border:1px solid #477e92;background:linear-gradient(115deg,#143443,#152943);\nborder-radius:9px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}\n.coaseTipsNow .now-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}\n.coaseTipsNow .label{font-size:10px;font-weight:800;letter-spacing:.09em;color:#cae0e9}\n.coaseTipsNow .value{font-size:16px;font-weight:900;line-height:1}\n.coaseTipsNow .help{font-size:11px;color:#c9dceb;line-height:1.3}\n.coaseTipsLegend{display:inline-flex;gap:10px;flex-wrap:wrap;font-size:10px;font-weight:800;color:#b6ccdd}\n.coaseTipsLegend i{display:inline-block;width:8px;height:8px;margin-right:3px;border-radius:50%}\n.coaseTipsWrap{margin-top:3px;padding-top:2px;min-width:0}\n.coaseTipsRail{position:relative;height:6px;border-radius:50px;margin:5px 2px 4px;background:#456079}\n.coaseTipsTick{position:absolute;top:-9px;width:24px;height:24px;transform:translateX(-50%);\nbackground:transparent;border:0;cursor:pointer;z-index:3}\n.coaseTipsTick:after{content:\"\";position:absolute;left:10px;top:4px;width:3px;height:16px;border-radius:3px;\nbackground:white;box-shadow:0 0 0 1.5px #0c1827,0 0 7px #fff9}\n.coaseTipsTick:focus-visible{outline:2px solid #fff;border-radius:6px}\n.coaseTipsHere{position:absolute;top:-3px;height:12px;width:3px;transform:translateX(-50%);\nbackground:#eef9ff;pointer-events:none;box-shadow:0 0 0 1px #14273b}\n.coaseTipsFooter{min-height:21px;display:flex;justify-content:space-between;align-items:center;\ngap:4px;font-size:10px;line-height:1.2;color:#b4c6d8}\n.coaseTipsJump{min-height:21px;background:#1b3d55;color:white;border-radius:5px;border:1px solid #7796b3;\nfont-weight:800;font-size:10px;padding:2px 6px;cursor:pointer;text-align:left;white-space:nowrap}\n.coaseTipsJump:hover{background:#2c5774}.coaseTipsJump:focus-visible{outline:2px solid white}\n@media(max-width:640px){.coaseTipsNow{padding:6px 9px}.coaseTipsNow .help{display:none}.coaseTipsJump{font-size:9.5px;padding:2px 5px}\n.coaseTipsFooter{font-size:9.5px}}\n";
 
 const meta=[
- ["repSlider","rep",v=>v,v=>Math.round(v)+"% attorney"],
+ ["repSlider","rep",v=>v,v=>Math.round(v)+"% counsel"],
  ["aiSlider","ai",v=>v,v=>Math.round(v)+"% AI"],
- ["valSlider","V",v=>v,v=>cash(v)+" stakes"],
- ["probSlider","p",v=>v/100,v=>Math.round(v)+"% odds"],
- ["costSlider","C0",v=>v,v=>cash(v)+" legal fees"]
+ ["valSlider","V",v=>v,v=>cash(v)],
+ ["probSlider","p",v=>v/100,v=>Math.round(v)+"% win"],
+ ["costSlider","C0",v=>v,v=>cash(v)+" fee"]
 ];
 const style=document.createElement("style");
 style.textContent=CSS;document.head.appendChild(style);
@@ -96,10 +96,10 @@ const section=rep.closest("section");
 if(section){
  const p=document.createElement("div");
  p.className="coaseTipsNow";
- p.innerHTML='<div><div class="label">LIVE MODEL PATH</div><div class="value" id="coaseCurrentPath"></div>'+
- '<div class="coaseTipsLegend"><span><i style="background:#fb7185"></i>NO FILING</span>'+
- '<span><i style="background:#34d399"></i>SETTLE</span><span><i style="background:#fbbf24"></i>TRIAL</span></div></div>'+
- '<div class="help">Change a slider to test the economics. Colored bands show the modeled outcome; white ticks show where the decision changes. Tap a tick or JUMP to try it.</div>';
+ p.innerHTML='<div class="now-left"><span class="label">EQUILIBRIUM REGIME:</span><span class="value" id="coaseCurrentPath"></span>'+
+ '<span class="coaseTipsLegend"><span><i style="background:#fb7185"></i>NO FILING</span>'+
+ '<span><i style="background:#34d399"></i>SETTLE</span><span><i style="background:#fbbf24"></i>TRIAL</span></span></div>'+
+ '<div class="help">White rail ticks mark exact tipping points — click any tick or JUMP to cross regimes.</div>';
  section.insertBefore(p,section.lastElementChild);
 }
 for(const [id,field,toState,show] of meta){
