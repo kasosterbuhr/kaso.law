@@ -11,10 +11,57 @@ description: Academic law-and-economics simulation sandbox and primary authority
     Across American state civil dockets, at least one party proceeds without counsel in <strong>76% of non-domestic cases</strong> <a class="cite-pill" href="/research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. 2015 · PDF</a>, while low-income households receive inadequate or no legal help for <strong>92% of substantial civil problems</strong> <a class="cite-pill" href="/research/scholarship/Justice%20Gap%20Full%20Report%202022.pdf">LSC 2022 · PDF</a>. <code>kaso.law</code> is an academic research prototype and law-and-economics simulation sandbox illustrating how generative AI shifts task readiness, liquidity gates, bilateral contest weights, and Coasean settlement intervals when institutional adversaries adopt the same technology.
   </p>
   <div class="btn-row">
-    <a class="btn" href="/econ/surface.html">Explore Capability &amp; Decision Surfaces</a>
+    <a class="btn" href="/econ/surface.html">Launch 3D Decision Hypercube →</a>
     <a class="btn btn-outline" href="/econ/papers/beyond-access-to-justice.pdf">Read <em>Beyond Access to Justice</em> (PDF)</a>
-    <a class="btn btn-outline" href="/econ/play.html">Open Coase Bargaining Sandbox</a>
+    <a class="btn btn-outline" href="/econ/play.html">Open 120-Case Coase Sandbox</a>
     <a class="btn btn-outline" href="/research/">Browse Primary Archive (142 PDFs)</a>
+  </div>
+</section>
+
+<section class="pyramid-showcase" aria-label="120-Case Empirical Litigation Pyramid">
+  <div class="pyramid-showcase-head">
+    <div>
+      <span class="eyebrow" style="color:#ff6e54;margin-bottom:2px">SHARED CORPUS // 120 ARCHETYPAL DISPUTES ACROSS THE EMPIRICAL PYRAMID</span>
+      <h3>From Pre-Filing Fenceline Non-Starters to U.S. Supreme Court Certiorari</h3>
+    </div>
+    <span class="sim-badge" style="border-color:#3a4152;background:#181c26">SIMULATION / FICTIONAL DATA ONLY</span>
+  </div>
+  <div class="pyramid-tier-band">
+    <a class="pyramid-tier-cell" href="/econ/surface.html?case=1">
+      <div>
+        <span class="tier-tag" style="color:#94a3b8">T0 · NON-STARTERS (24)</span>
+        <strong>#001 Fenceline Offset ($650)</strong>
+      </div>
+      <small>$1,400 survey + $1,800 counsel kills valid everyday grievances pre-filing.</small>
+    </a>
+    <a class="pyramid-tier-cell" href="/econ/surface.html?case=26">
+      <div>
+        <span class="tier-tag" style="color:#10b981">T1 · SMALL CLAIMS (44)</span>
+        <strong>#026 Contractor Invoice ($4k)</strong>
+      </div>
+      <small>Core of NCSC 76% pro se state dockets: deposits, evictions &amp; debt defense.</small>
+    </a>
+    <a class="pyramid-tier-cell" href="/econ/surface.html?case=70">
+      <div>
+        <span class="tier-tag" style="color:#f59e0b">T2 · MISSING MIDDLE (30)</span>
+        <strong>#070 Masonry Encroachment ($8.5k)</strong>
+      </div>
+      <small>Too large to lump, too small for hourly retainers—Kan. Rule 115A sweet spot.</small>
+    </a>
+    <a class="pyramid-tier-cell" href="/econ/surface.html?case=99">
+      <div>
+        <span class="tier-tag" style="color:#38bdf8">T3 · FEDERAL / COMPLEX (15)</span>
+        <strong>#099 § 1983 Retaliation ($85k)</strong>
+      </div>
+      <small>D. Kan. 19.7% nonprisoner pro se federal civil, commercial, aviation &amp; med-mal.</small>
+    </a>
+    <a class="pyramid-tier-cell" href="/econ/surface.html?case=116">
+      <div>
+        <span class="tier-tag" style="color:#ff5c38">T4 · APPELLATE / SCOTUS (7)</span>
+        <strong>#116 SCOTUS Rule 8 Cert</strong>
+      </div>
+      <small>The &lt;0.4% trial/appellate apex (Erickson, Turner, Mathews, Hall v. Bellmon).</small>
+    </a>
   </div>
 </section>
 
@@ -59,20 +106,20 @@ Generative AI lowers the private cost of producing legal text, helping explain t
   <article class="scholarly-card">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-        <span class="card-kicker">1 · Formal Model Showcase</span>
+        <span class="card-kicker">01 // 3D Volumetric Lab</span>
         <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
       </div>
-      <h3><a href="/econ/surface.html">Capability, Decision &amp; Settlement Surfaces</a></h3>
+      <h3><a href="/econ/surface.html">3D Decision Hypercube &amp; Surface Slicer</a></h3>
       <p>
-        Interactive client-side calculators for the paper's formal equations: the Capability Surface <code>C(H, A) = αH + [β + γH](2A − A²)</code>, the feasible Route Map across liquid cash <code>B</code> and usable AI <code>A</code>, and the Priest–Klein Settlement Range <code>K_P + K_D − (q_P − q_D)J</code>.
+        Real-time WebGL2 3D volumetric explorer with interactive X/Y/Z volume-carving planes, custom axis &amp; color mapping, heuristic + 400-trial CSPRNG stochastic shocks, and all 120 dispute archetypes plotted in 3D space.
       </p>
     </div>
-    <div><a class="btn btn-sm" href="/econ/surface.html">Open Model Calculators →</a></div>
+    <div><a class="btn btn-sm" href="/econ/surface.html">Open 3D Hypercube →</a></div>
   </article>
 
   <article class="scholarly-card">
     <div>
-      <span class="card-kicker">2 · Anchor Seminar Paper</span>
+      <span class="card-kicker">02 // Anchor Seminar Paper</span>
       <h3><a href="/econ/">Beyond Access to Justice (Fall 2026)</a></h3>
       <p>
         Read the full Washburn Law seminar paper alongside <em>The Equations in Plain English</em>, deriving skill complementarity (<code>γ</code>), threshold crossings, bilateral contest functions, and sequential sunk-cost continuation traps.
@@ -84,15 +131,15 @@ Generative AI lowers the private cost of producing legal text, helping explain t
   <article class="scholarly-card">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-        <span class="card-kicker">3 · Preset Scenario Sandbox</span>
+        <span class="card-kicker">03 // 120-Case Scenario Engine</span>
         <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
       </div>
       <h3><a href="/econ/play.html">Coase Bargaining &amp; Retainer Sandbox</a></h3>
       <p>
-        Explore 100 preset, fictional dispute models calibrated to Federal Reserve SHED liquidity distributions, NCSC representation tables, and DOJ BJS trial baselines, coupled to an extensive-form subgame tree.
+        Test any of the 120 empirical-pyramid disputes—from pre-filing fenceline non-starters to Supreme Court appeals—under Federal Reserve SHED liquidity draws, NCSC counsel asymmetry, and DOJ BJS trial baselines.
       </p>
     </div>
-    <div><a class="btn btn-sm btn-outline" href="/econ/play.html">Open Fictional Sandbox →</a></div>
+    <div><a class="btn btn-sm btn-outline" href="/econ/play.html">Open 120-Case Sandbox →</a></div>
   </article>
 
   <article class="scholarly-card">

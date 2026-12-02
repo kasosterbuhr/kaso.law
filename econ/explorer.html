@@ -16,45 +16,44 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="../assets/js/compliance-ui.js"></script>
+<script src="../assets/js/case-corpus.js"></script>
 <style>
   :root {
-    --bg-main: #0b1120;
-    --panel: #131c31;
-    --panel-soft: #18233c;
-    --border: #2a3958;
-    --accent: #38bdf8;
+    --bg-main: #0c0e13;
+    --panel: #131720;
+    --panel-soft: #181d29;
+    --border: #282e3d;
+    --accent: #ff5c38;
     --emerald: #10b981;
     --amber: #f59e0b;
-    --rose: #f43f5e;
-    --indigo: #818cf8;
+    --rose: #ff4526;
+    --indigo: #38bdf8;
+  }
+  *, *::before, *::after {
+    border-radius: 0 !important;
   }
   html {
     font-size: 15.25px;
     scroll-behavior: smooth;
+    font-variant-numeric: tabular-nums;
   }
   @media (min-width: 640px) {
     html { font-size: 16px; }
   }
   body {
     background-color: var(--bg-main);
-    color: #f1f5f9;
-    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-optical-sizing: auto;
-    font-kerning: normal;
-    font-feature-settings: "kern" 1, "liga" 1;
-    letter-spacing: 0;
+    color: #f2f0ea;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.46;
   }
   h1, h2, h3 {
-    font-family: 'Source Serif 4', Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    font-kerning: normal;
-    letter-spacing: -0.008em !important;
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    letter-spacing: -0.025em !important;
   }
   .ocr-font {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     letter-spacing: 0;
   }
   .math-symbol {
@@ -349,6 +348,9 @@
       </div>
 
       <div class="flex items-center gap-1.5">
+        <a id="explorerToSurfaceLink" href="./surface.html" class="px-2.5 py-1 rounded-md bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/40 text-xs font-semibold transition">
+          3D Hypercube ↗
+        </a>
         <a href="./play.html" class="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
           ← Coase Sandbox
         </a>

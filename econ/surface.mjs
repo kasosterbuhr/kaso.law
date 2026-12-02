@@ -1,19 +1,36 @@
-import {DEFAULTS, VERSION, RANGES, ROUTES, evaluate, sanitize, readState, writeState, readiness,
-  contestWeight, firstThreshold, peak, range, settle, escalationGame} from './surface-model.mjs';
+import {
+  DEFAULTS, VERSION, RANGES, ROUTES, VOLUME_AXES, COLOR_MODES,
+  evaluate, sanitize, readState, writeState, readiness,
+  contestWeight, firstThreshold, peak, range, settle, escalationGame, axisToUnit
+} from './surface-model.mjs';
 import {routeMap, gapBars, settlementPlot, capabilityPlot, filingBars, keepUpPlot} from './surface-plots.mjs';
+import {createVolumeViewer} from './volume-3d.mjs';
+import {CASES_120, CASE_TIERS, FEATURED_CASE_IDS, getCaseById, getCasesByTier} from '../assets/js/case-corpus.mjs';
 
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US', {maximumFractionDigits: 1});
 const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
-const money = value => dollars.format(value);
+const money = value => (value < 0 ? '−' : '') + dollars.format(Math.abs(value));
 const score = value => value.toFixed(3);
 const pct = value => number.format(value * 100) + '%';
 const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + score(Math.abs(value));
+
 const params = new URLSearchParams(location.search);
 let state = readState(params);
-let camera = 'standard', mapBox, raf;
+let activeCase = getCaseById(params.get('case') || 26);
+let extraState = {
+  discipline: 0.80,
+  volatility: activeCase.volatility ?? 0.18,
+  aiFit: activeCase.aiFit ?? 0.90,
+  autoScaleFees: true
+};
+
+let camera = 'standard';
+let capAngles = null; // Free-orbit {yaw, pitch} when user drags #capability-plot
+let mapBox, raf;
 const fields = new Map();
 
+// Sandbox acknowledgment sync
 const sandboxAck = byId('surface-sandbox-ack');
 const sandboxGate = byId('surface-sandbox-gate');
 const sandboxShell = byId('surface-interactive-shell');
@@ -32,6 +49,7 @@ if (sandboxAck && sandboxShell) {
 const preset = {
   invoice: {},
   before: {a: 0},
+  fenceline: {role: 'claim', j: 650, b: 650, a: .5, h: .38, t: .44, q: .58, limited: 550, full: 1800},
   partition: {role: 'claim', j: 6000, b: 800, a: .6, h: .35, t: .42, q: .35, limited: 1200, full: 4500},
   defend: {role: 'defend', j: 2600, exposure: 2600, full: 7500, a: .5, b: 900, t: .38, q: .45},
   review: {a: 0, b: 1250},
@@ -45,26 +63,25 @@ const bargains = {
   diverge: {kp: 300, kd: 150, qp: .55, qd: .4, sp: 0, sd: 0, sj: 4000}
 };
 
-function update(patch, replace = false) {
-  state = sanitize(replace ? patch : {...state, ...patch});
-  schedule();
-}
-function schedule() {
-  if (!raf) raf = requestAnimationFrame(() => {
-    raf = 0;
-    render();
-  });
-}
+const CUBE_PRESETS = {
+  access:        {xAxis: 'a', yAxis: 'b',  zAxis: 'j',          colorMode: 'regime',   cutAxis: 'z', autoScaleFees: true},
+  armsrace:      {xAxis: 'a', yAxis: 'ao', zAxis: 'h',          colorMode: 'survival', cutAxis: 'z', autoScaleFees: false},
+  squeeze:       {xAxis: 'full', yAxis: 'b', zAxis: 't',        colorMode: 'regime',   cutAxis: 'y', autoScaleFees: false},
+  hallucination: {xAxis: 'a', yAxis: 'discipline', zAxis: 'h',  colorMode: 'ev',       cutAxis: 'z', autoScaleFees: false}
+};
+
 function element(tag, text, className) {
   const result = document.createElement(tag);
   if (text !== undefined) result.textContent = text;
   if (className) result.className = className;
   return result;
 }
+
 function registerField(key, inputs) {
   const existing = fields.get(key) || [];
   fields.set(key, existing.concat(inputs));
 }
+
 function addControl(host, key, label, hint, options) {
   const hostEl = byId(host);
   if (!hostEl) return;
@@ -111,7 +128,7 @@ function addControl(host, key, label, hint, options) {
   registerField(key, inputs);
 }
 
-// 01. Capability Surface Calculator controls
+// Populate controls for Sections 01–06
 addControl('cap-controls', 'h', 'Baseline skill (H)', '0–1 index (claimant default 0.40)');
 addControl('cap-controls', 'a', 'Usable AI (A)', '0–1 index (default 0.50)');
 addControl('cap-controls', 'alpha', 'Skill weight (α)', 'Default 0.55');
@@ -119,14 +136,13 @@ addControl('cap-controls', 'beta', 'AI substitution lift (β)', 'Default 0.25');
 addControl('cap-controls', 'gamma', 'Skill × AI interaction (γ)', '−0.20 substitution · 0 neutral · +0.20 complementarity');
 addControl('cap-controls', 't', 'Readiness threshold (T)', 'Default 0.45');
 
-// 02. Decision Surface Explorer controls
 addControl('core-controls', 'a', 'Usable AI (A)', '0–1 index for modeled task');
 addControl('core-controls', 'b', 'Available liquid cash B ($)');
 addControl('core-controls', 'h', 'Baseline skill (H)', '0–1 index for modeled task');
 addControl('core-controls', 'role', 'Modeled posture', null, [['claim','Prospective claimant'],['defend','Involuntary respondent / defendant']]);
 addControl('case-controls', 't', 'Readiness threshold (T)');
 addControl('case-controls', 'j', 'Modeled stakes J ($)');
-addControl('case-controls', 'q', 'Assumed collection belief (q)', '0–1 illustrative parameter (not an empirical win forecast).');
+addControl('case-controls', 'q', 'Assumed collection belief (q)', '0–1 illustrative parameter.');
 addControl('case-controls', 'exposure', 'Default exposure without response ($)', 'Used in respondent posture.');
 addControl('case-controls', 'limited', 'Cash for limited-scope review ($)');
 addControl('case-controls', 'full', 'Cash for full representation ($)');
@@ -135,11 +151,9 @@ addControl('advanced-controls', 'r', 'Contest strength (r)', 'Zero restores base
 addControl('advanced-controls', 'verify', 'Verification friction weight (κ)');
 addControl('advanced-controls', 'reliability', 'Assumed tool reliability');
 
-// 03. Bilateral Adoption controls
 addControl('opponent-controls', 'ao', 'Opponent usable AI (A_O)');
 addControl('opponent-controls', 'ho', 'Opponent baseline skill (H_O)');
 
-// 04. Settlement Range Simulator controls
 for (const [key, label] of [
   ['sj','Modeled claim stakes J ($)'],
   ['qp','Claimant belief (q_P)'],
@@ -150,7 +164,6 @@ for (const [key, label] of [
   ['sd','Defense separate settlement cost ($)']
 ]) addControl('settle-controls', key, label);
 
-// 06. System Costs & Extensions controls
 for (const [key, label] of [['court','Court administrative cost ($)'], ['error','Expected error cost ($)'], ['benefit','Public deterrence benefit ($)']]) addControl('cost-controls', key, label);
 addControl('scale-controls', 'cases', 'Cases sharing fixed setup');
 addControl('scale-controls', 'fixed', 'Fixed AI integration cost ($)');
@@ -159,6 +172,375 @@ addControl('game-controls', 'escalation', 'Resource cost of escalating');
 addControl('behavior-controls', 'bias', 'Added optimism (σ)');
 addControl('behavior-controls', 'shortfall', 'Share of personal time overlooked');
 addControl('behavior-controls', 'risk', 'Risk-aversion weight (λ)');
+
+/* ==========================================================================
+   INITIALIZE 3D VOLUMETRIC VIEWER & 120-CASE CORPUS CONTROLS
+   ========================================================================== */
+function fullHyperState() {
+  return {
+    ...state,
+    ...extraState,
+    // Keep j / full / exposure un-clamped when high-tier cases (>100k) are loaded
+    j: activeCase && state.j === Math.min(100000, activeCase.stakes) ? activeCase.stakes : state.j,
+    full: activeCase && state.full === Math.min(25000, activeCase.lawyer) ? activeCase.lawyer : state.full
+  };
+}
+
+const xSel = byId('vol-x-axis'), ySel = byId('vol-y-axis'), zSel = byId('vol-z-axis');
+for (const sel of [xSel, ySel, zSel]) {
+  for (const ax of Object.values(VOLUME_AXES)) {
+    const opt = element('option', ax.label);
+    opt.value = ax.id;
+    sel.append(opt);
+  }
+}
+xSel.value = 'a';
+ySel.value = 'b';
+zSel.value = 'j';
+
+const colorSel = byId('vol-color-mode');
+for (const cm of Object.values(COLOR_MODES)) {
+  const opt = element('option', cm.label);
+  opt.value = cm.id;
+  colorSel.append(opt);
+}
+colorSel.value = 'regime';
+
+let activeTier = 'all';
+function populateCaseDropdown() {
+  const list = getCasesByTier(activeTier);
+  const sel = byId('vol-case-select');
+  sel.replaceChildren();
+  for (const c of list) {
+    const opt = element('option', `${c.code} · [${CASE_TIERS[c.tier].short.split('·')[1].trim()}] ${c.title} — ${money(c.stakes)}`);
+    opt.value = String(c.id);
+    sel.append(opt);
+  }
+  if (list.some(c => c.id === activeCase.id)) {
+    sel.value = String(activeCase.id);
+  } else if (list.length) {
+    sel.value = String(list[0].id);
+  }
+}
+
+function renderFeaturedChips() {
+  const wrap = byId('vol-featured-chips');
+  wrap.replaceChildren();
+  for (const id of FEATURED_CASE_IDS) {
+    const c = getCaseById(id);
+    const btn = element('button', `${c.code} ${c.title.split('(')[0].trim().slice(0, 24)}`, 'chip-btn');
+    btn.type = 'button';
+    btn.classList.toggle('active', c.id === activeCase.id);
+    btn.addEventListener('click', () => loadCorpusCase(c));
+    wrap.append(btn);
+  }
+}
+
+function renderDossier(c) {
+  const tierInfo = CASE_TIERS[c.tier] || CASE_TIERS.small_claims;
+  byId('dos-code').textContent = c.code;
+  byId('dos-tier').textContent = tierInfo.short.toUpperCase();
+  byId('dos-tier').style.borderColor = tierInfo.color;
+  byId('dos-tier').style.color = tierInfo.color;
+  byId('dos-docket').textContent = `${c.docket} · ${c.side === 'claim' ? 'CLAIMANT' : 'RESPONDENT'}`;
+  byId('dos-title').textContent = c.title;
+  byId('dos-desc').textContent = c.description;
+  byId('dos-stats').textContent = `Stakes ${money(c.stakes)} · Counsel ${money(c.lawyer)} · 115A ${money(c.limited)} · Base q ${(c.base * 100).toFixed(0)}% · Gate T ${c.threshold.toFixed(2)}`;
+  byId('dos-play-link').href = `./play.html?case=${c.id}`;
+  byId('dos-tree-link').href = `./explorer.html?case=${c.id}`;
+  renderFeaturedChips();
+}
+
+const viewer = createVolumeViewer({
+  glCanvas: byId('vol-gl'),
+  hudCanvas: byId('vol-hud'),
+  sliceCanvas: byId('vol-slice'),
+  cases: CASES_120,
+  onSelectCase(c) {
+    loadCorpusCase(c);
+  },
+  onHoverCase(c) {
+    byId('vol-hover-readout').textContent = c
+      ? `PIN ${c.code} · ${c.title.toUpperCase()} (${money(c.stakes)} STAKES — CLICK TO LOAD)`
+      : 'DRAG TO ORBIT · PINCH / CTRL+SCROLL TO ZOOM · TAP ANY 3D PIN';
+  },
+  onProbeChange(patch) {
+    const sPatch = {};
+    for (const [k, v] of Object.entries(patch)) {
+      if (k === 'discipline') {
+        extraState.discipline = range(v, 0, 1);
+        byId('vol-discipline').value = extraState.discipline.toFixed(2);
+        byId('vol-discipline-out').textContent = Math.round(extraState.discipline * 100) + '%';
+      } else if (k in DEFAULTS) {
+        sPatch[k] = v;
+      }
+    }
+    if (Object.keys(sPatch).length) state = sanitize({...state, ...sPatch});
+    schedule();
+  }
+});
+
+function loadCorpusCase(c) {
+  activeCase = c;
+  extraState.volatility = c.volatility ?? 0.18;
+  extraState.aiFit = c.aiFit ?? 0.85;
+  byId('vol-volatility').value = extraState.volatility.toFixed(2);
+  byId('vol-volatility-out').textContent = extraState.volatility.toFixed(2);
+
+  state = sanitize({
+    ...state,
+    role: c.side,
+    j: Math.min(RANGES.j[1], c.stakes),
+    sj: Math.min(RANGES.sj[1], c.stakes),
+    exposure: Math.min(RANGES.exposure[1], c.stakes),
+    full: Math.min(RANGES.full[1], c.lawyer),
+    limited: Math.min(RANGES.limited[1], c.limited),
+    b: Math.min(RANGES.b[1], c.defaultCash),
+    h: c.skill,
+    ho: c.oppSkill,
+    ao: c.oppAi,
+    t: c.threshold,
+    q: c.base
+  });
+  if ([...byId('vol-case-select').options].some(o => Number(o.value) === c.id)) {
+    byId('vol-case-select').value = String(c.id);
+  }
+  renderDossier(c);
+  schedule();
+}
+
+function renderVolumeTelemetry(stats) {
+  if (!stats) return;
+  const {regimeCounts, totalVoxels, mc} = stats;
+  const bar = byId('vol-regime-bar');
+  const leg = byId('vol-regime-legend');
+  bar.replaceChildren();
+  leg.replaceChildren();
+
+  for (const id of ['outside', 'diy', 'ai', 'limited', 'full']) {
+    const count = regimeCounts[id] || 0;
+    const share = count / Math.max(1, totalVoxels);
+    if (share > 0.002) {
+      const seg = element('div');
+      seg.style.width = (share * 100).toFixed(2) + '%';
+      seg.style.background = ROUTES[id].color;
+      seg.title = `${ROUTES[id].label}: ${(share * 100).toFixed(1)}% of 3D volume`;
+      bar.append(seg);
+    }
+    const item = element('span');
+    const dot = element('i');
+    dot.style.background = ROUTES[id].color;
+    item.append(dot, `${ROUTES[id].short}: ${(share * 100).toFixed(0)}%`);
+    leg.append(item);
+  }
+
+  if (mc) {
+    const rMeta = ROUTES[mc.winner] || ROUTES.outside;
+    const routeEl = byId('mc-route-name');
+    routeEl.textContent = rMeta.label;
+    routeEl.style.color = mc.winner === 'outside' ? '#a1a7b3' : rMeta.color;
+
+    const evEl = byId('mc-heur-ev');
+    evEl.textContent = money(mc.heuristicEv);
+    evEl.style.color = mc.heuristicEv >= 0 ? '#10b981' : '#ff5c38';
+
+    const cells = [
+      ['MC Median (P50)', money(mc.p50)],
+      ['P10 → P90 Band', `${money(mc.p10)} / ${money(mc.p90)}`],
+      ['P(Beat No-Filing)', pct(mc.probBetterThanLumping)],
+      ['Rule 11 Strike Risk', pct(mc.probStrike)],
+      ['Pre-Trial ZOPA Deal', pct(mc.probSettle)],
+      ['Case Volatility (σ)', extraState.volatility.toFixed(2)]
+    ];
+    byId('mc-metrics').replaceChildren(...cells.map(([k, v]) => {
+      const d = element('div', undefined, 'mc-cell');
+      d.append(element('span', k), element('strong', v));
+      return d;
+    }));
+  }
+}
+
+// Wire Volume UI Controls
+byId('vol-tier-pills').querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTier = btn.dataset.tier;
+    byId('vol-tier-pills').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    populateCaseDropdown();
+    const stats = viewer.setConfig({tierFilter: activeTier}, {rebake: false});
+    renderVolumeTelemetry(stats);
+  });
+});
+
+byId('vol-case-select').addEventListener('change', e => {
+  loadCorpusCase(getCaseById(e.target.value));
+});
+
+document.querySelectorAll('[data-cubepreset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cfg = CUBE_PRESETS[btn.dataset.cubepreset];
+    if (!cfg) return;
+    document.querySelectorAll('[data-cubepreset]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    xSel.value = cfg.xAxis;
+    ySel.value = cfg.yAxis;
+    zSel.value = cfg.zAxis;
+    colorSel.value = cfg.colorMode;
+    extraState.autoScaleFees = cfg.autoScaleFees;
+    document.querySelectorAll('[data-cutaxis]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cutaxis === cfg.cutAxis)));
+    const stats = viewer.setConfig({
+      xAxis: cfg.xAxis,
+      yAxis: cfg.yAxis,
+      zAxis: cfg.zAxis,
+      colorMode: cfg.colorMode,
+      cutAxis: cfg.cutAxis,
+      baseState: fullHyperState()
+    }, {rebake: true});
+    renderVolumeTelemetry(stats);
+  });
+});
+
+for (const [sel, key] of [[xSel, 'xAxis'], [ySel, 'yAxis'], [zSel, 'zAxis'], [colorSel, 'colorMode']]) {
+  sel.addEventListener('change', () => {
+    document.querySelectorAll('[data-cubepreset]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    const stats = viewer.setConfig({[key]: sel.value, baseState: fullHyperState()}, {rebake: true});
+    renderVolumeTelemetry(stats);
+  });
+}
+
+function bindCutPair(axis, minId, maxId, outId) {
+  const minEl = byId(minId), maxEl = byId(maxId), outEl = byId(outId);
+  const sync = () => {
+    let lo = Number(minEl.value), hi = Number(maxEl.value);
+    if (lo > hi - 0.06) {
+      if (document.activeElement === minEl) { lo = hi - 0.06; minEl.value = lo.toFixed(2); }
+      else { hi = lo + 0.06; maxEl.value = hi.toFixed(2); }
+    }
+    outEl.textContent = `${Math.round(lo * 100)}% – ${Math.round(hi * 100)}%`;
+    const key = axis === 'x' ? 'cutX' : axis === 'y' ? 'cutY' : 'cutZ';
+    document.querySelectorAll('[data-cutaxis]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cutaxis === axis)));
+    viewer.setConfig({[key]: [lo, hi], cutAxis: axis}, {rebake: false});
+  };
+  minEl.addEventListener('input', sync);
+  maxEl.addEventListener('input', sync);
+}
+bindCutPair('x', 'cut-x-min', 'cut-x-max', 'cut-x-out');
+bindCutPair('y', 'cut-y-min', 'cut-y-max', 'cut-y-out');
+bindCutPair('z', 'cut-z-min', 'cut-z-max', 'cut-z-out');
+
+document.querySelectorAll('[data-cutaxis]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cutaxis]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    viewer.setConfig({cutAxis: btn.dataset.cutaxis}, {rebake: false});
+  });
+});
+
+function setCutInputs(cx, cy, cz) {
+  byId('cut-x-min').value = cx[0]; byId('cut-x-max').value = cx[1];
+  byId('cut-y-min').value = cy[0]; byId('cut-y-max').value = cy[1];
+  byId('cut-z-min').value = cz[0]; byId('cut-z-max').value = cz[1];
+  byId('cut-x-out').textContent = `${Math.round(cx[0]*100)}% – ${Math.round(cx[1]*100)}%`;
+  byId('cut-y-out').textContent = `${Math.round(cy[0]*100)}% – ${Math.round(cy[1]*100)}%`;
+  byId('cut-z-out').textContent = `${Math.round(cz[0]*100)}% – ${Math.round(cz[1]*100)}%`;
+}
+
+byId('vol-reset-cuts').addEventListener('click', () => {
+  setCutInputs([0, 1], [0, 1], [0, 1]);
+  viewer.setConfig({cutX: [0, 1], cutY: [0, 1], cutZ: [0, 1]}, {rebake: false});
+});
+
+byId('vol-slice-half').addEventListener('click', () => {
+  const ax = viewer.getConfig().cutAxis || 'y';
+  const cx = ax === 'x' ? [0.5, 1] : [0, 1];
+  const cy = ax === 'y' ? [0.45, 1] : [0, 1];
+  const cz = ax === 'z' ? [0, 0.52] : [0, 1];
+  setCutInputs(cx, cy, cz);
+  viewer.setConfig({cutX: cx, cutY: cy, cutZ: cz}, {rebake: false});
+});
+
+byId('vol-slice-focal').addEventListener('click', () => {
+  const cfg = viewer.getConfig();
+  const s = fullHyperState();
+  const uy = range(axisToUnit(cfg.yAxis, s[cfg.yAxis] ?? 900), 0.08, 0.92);
+  const uz = range(axisToUnit(cfg.zAxis, s[cfg.zAxis] ?? 4000), 0.08, 0.92);
+  setCutInputs([0, 1], [uy, 1], [0, uz]);
+  viewer.setConfig({cutX: [0, 1], cutY: [uy, 1], cutZ: [0, uz], cutAxis: 'y'}, {rebake: false});
+});
+
+byId('vol-density').addEventListener('input', e => {
+  const d = Number(e.target.value);
+  byId('vol-density-out').textContent = Math.round(d * 100) + '%';
+  viewer.setConfig({density: d}, {rebake: false});
+});
+
+byId('vol-discipline').addEventListener('input', e => {
+  extraState.discipline = Number(e.target.value);
+  byId('vol-discipline-out').textContent = Math.round(extraState.discipline * 100) + '%';
+  state = sanitize({...state, verify: Number(((1 - extraState.discipline) * 1.2).toFixed(2))});
+  schedule();
+});
+
+byId('vol-volatility').addEventListener('input', e => {
+  extraState.volatility = Number(e.target.value);
+  byId('vol-volatility-out').textContent = extraState.volatility.toFixed(2);
+  schedule();
+});
+
+byId('vol-carve-nf').addEventListener('change', e => {
+  const stats = viewer.setConfig({carveNonStarters: e.target.checked}, {rebake: true});
+  renderVolumeTelemetry(stats);
+});
+byId('vol-show-pins').addEventListener('change', e => viewer.setConfig({showPins: e.target.checked}, {rebake: false}));
+byId('vol-show-cloud').addEventListener('change', e => viewer.setConfig({showCloud: e.target.checked}, {rebake: false}));
+
+document.querySelectorAll('[data-volcam]').forEach(btn => {
+  btn.addEventListener('click', () => viewer.setCameraPreset(btn.dataset.volcam));
+});
+byId('vol-spin-btn').addEventListener('click', () => {
+  const next = !viewer.getConfig().autoSpin;
+  byId('vol-spin-btn').setAttribute('aria-pressed', String(next));
+  viewer.setConfig({autoSpin: next}, {rebake: false});
+});
+byId('vol-zoom-in').addEventListener('click', () => viewer.zoomBy(0.86));
+byId('vol-zoom-out').addEventListener('click', () => viewer.zoomBy(1.16));
+byId('vol-reroll-mc').addEventListener('click', () => {
+  const mc = viewer.rerollStochastic();
+  renderVolumeTelemetry({...viewer.setConfig({}, {rebake: false}), mc});
+});
+
+// Click-and-drag 3D orbit on Section 01 Capability Surface (#capability-plot)
+const capCanvas = byId('capability-plot');
+let capDrag = null;
+capCanvas.style.cursor = 'grab';
+capCanvas.addEventListener('pointerdown', e => {
+  capCanvas.setPointerCapture(e.pointerId);
+  const start = capAngles || {yaw: -0.68, pitch: 0.52};
+  capDrag = {x: e.clientX, y: e.clientY, yaw: start.yaw, pitch: start.pitch};
+  capCanvas.style.cursor = 'grabbing';
+});
+capCanvas.addEventListener('pointermove', e => {
+  if (!capDrag) return;
+  capAngles = {
+    yaw: capDrag.yaw + (e.clientX - capDrag.x) * 0.009,
+    pitch: range(capDrag.pitch + (e.clientY - capDrag.y) * 0.008, 0.08, 1.38)
+  };
+  schedule();
+});
+const endCapDrag = () => { capDrag = null; capCanvas.style.cursor = 'grab'; };
+capCanvas.addEventListener('pointerup', endCapDrag);
+capCanvas.addEventListener('pointercancel', endCapDrag);
+
+/* ==========================================================================
+   CORE RENDER CYCLE FOR ALL SECTIONS
+   ========================================================================== */
+function update(patch, replace = false) {
+  state = sanitize(replace ? patch : {...state, ...patch});
+  schedule();
+}
+function schedule() {
+  if (!raf) raf = requestAnimationFrame(() => {
+    raf = 0;
+    render();
+  });
+}
 
 function routeLabel(id) {
   return id === 'outside' && state.role === 'defend' ? 'No response (default)' : ROUTES[id].label;
@@ -194,6 +576,12 @@ function render() {
   for (const [key, inputs] of fields) {
     for (const input of inputs) if (input.value !== String(state[key])) input.value = state[key];
   }
+  const volStats = viewer.setConfig({
+    activeCaseId: activeCase?.id || 26,
+    baseState: fullHyperState()
+  }, {rebake: true});
+  renderVolumeTelemetry(volStats);
+
   const result = evaluate(state);
   renderCapability(result);
   renderDecision(result);
@@ -201,6 +589,7 @@ function render() {
   renderBargaining();
   if (byId('stakeholders').open) renderStakeholders(result);
   if (byId('evidence').open) filingBars(byId('filing-trend'));
+
   for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera], [data-gamma]')) {
     const {preset: scene, adopt, settle: bargain, camera: view, gamma: gVal} = button.dataset;
     let selected;
@@ -208,14 +597,14 @@ function render() {
     else if (adopt) selected = state.a === adoptions[adopt][0] && state.ao === adoptions[adopt][1];
     else if (bargain) selected = Object.entries(bargains[bargain]).every(([key, val]) => state[key] === val);
     else if (gVal !== undefined) selected = Math.abs(state.gamma - Number(gVal)) < 1e-6;
-    else selected = view === camera;
+    else selected = !capAngles && view === camera;
     button.setAttribute('aria-pressed', String(selected));
   }
 }
 
 function renderCapability(result) {
   const {own, other, penalty} = result;
-  capabilityPlot(byId('capability-plot'), state, camera);
+  capabilityPlot(byId('capability-plot'), state, capAngles || camera);
   const optimum = peak(state.h, state.gamma, penalty, state.beta);
   const minAi = firstThreshold(state.h, state.t, state.gamma, penalty, state.alpha, state.beta);
   const equalOpp = readiness(state.ho, state.a, state.gamma, penalty, state.alpha, state.beta);
@@ -340,15 +729,18 @@ function renderStakeholders(result) {
 
 function shareUrl() {
   const url = new URL(location.href);
-  url.search = writeState(state).toString();
+  const p = writeState(state);
+  if (activeCase && activeCase.id !== 26) p.set('case', String(activeCase.id));
+  url.search = p.toString();
   url.hash = '';
   return url.href;
 }
+
 byId('copy').addEventListener('click', async () => {
   const link = shareUrl();
   try {
     await navigator.clipboard.writeText(link);
-    byId('share-status').textContent = 'Link copied';
+    byId('share-status').textContent = 'Copied ✓';
   } catch {
     const output = byId('share-status');
     const input = element('input');
@@ -359,22 +751,35 @@ byId('copy').addEventListener('click', async () => {
     input.select();
   }
 });
+
 byId('reset').addEventListener('click', () => {
+  activeCase = getCaseById(26);
+  extraState = {discipline: 0.80, volatility: 0.17, aiFit: 0.90, autoScaleFees: true};
+  byId('vol-discipline').value = '0.80'; byId('vol-discipline-out').textContent = '80%';
+  byId('vol-volatility').value = '0.17'; byId('vol-volatility-out').textContent = '0.17';
+  setCutInputs([0, 1], [0, 1], [0, 1]);
+  viewer.setConfig({cutX: [0, 1], cutY: [0, 1], cutZ: [0, 1]}, {rebake: false});
+  viewer.setCameraPreset('iso');
+  renderDossier(activeCase);
+  populateCaseDropdown();
   update({}, true);
   byId('sensitivity').checked = false;
   byId('gap-mode').value = 'ratio';
   camera = 'standard';
+  capAngles = null;
   byId('share-status').textContent = '';
   history.replaceState({}, '', location.pathname + location.hash);
 });
+
 byId('download').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({version: VERSION, simulationOnly: true, assumptions: state}, null, 2)], {type: 'application/json'});
+  const blob = new Blob([JSON.stringify({version: VERSION, simulationOnly: true, activeCase: activeCase.code, assumptions: state}, null, 2)], {type: 'application/json'});
   const link = element('a');
   link.href = URL.createObjectURL(blob);
   link.download = 'kaso-law-decision-surface-v' + VERSION + '.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
+
 for (const button of document.querySelectorAll('[data-preset], [data-adopt], [data-settle], [data-camera], [data-gamma]')) {
   button.addEventListener('click', () => {
     const {preset: scene, adopt, settle: bargain, camera: view, gamma: gVal} = button.dataset;
@@ -382,9 +787,10 @@ for (const button of document.querySelectorAll('[data-preset], [data-adopt], [da
     else if (adopt) update({a: adoptions[adopt][0], ao: adoptions[adopt][1]});
     else if (bargain) update(bargains[bargain]);
     else if (gVal !== undefined) update({gamma: Number(gVal)});
-    else {camera = view; schedule();}
+    else {camera = view; capAngles = null; schedule();}
   });
 }
+
 const map = byId('route-map');
 map.addEventListener('click', event => {
   if (!mapBox) return;
@@ -400,6 +806,7 @@ map.addEventListener('keydown', event => {
   event.preventDefault();
   update({a: Math.round((state.a + move[0]) * 100) / 100, b: state.b + move[1]});
 });
+
 function openAnchor() {
   const target = byId(location.hash.slice(1));
   if (target?.tagName === 'DETAILS') target.open = true;
@@ -409,6 +816,20 @@ openAnchor();
 for (const detail of document.querySelectorAll('details')) detail.addEventListener('toggle', schedule);
 byId('sensitivity').addEventListener('change', schedule);
 byId('gap-mode').addEventListener('change', schedule);
-new ResizeObserver(schedule).observe(map);
-new ResizeObserver(schedule).observe(byId('capability-plot'));
-schedule();
+
+const ro = new ResizeObserver(() => {
+  viewer.resize();
+  schedule();
+});
+ro.observe(byId('vol-stage'));
+ro.observe(byId('vol-slice'));
+ro.observe(map);
+ro.observe(capCanvas);
+
+populateCaseDropdown();
+if (params.has('case')) {
+  loadCorpusCase(activeCase);
+} else {
+  renderDossier(activeCase);
+  schedule();
+}

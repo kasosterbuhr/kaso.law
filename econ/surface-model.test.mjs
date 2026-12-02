@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULTS, evaluate, readiness, firstThreshold, peak, contestWeight, settle, escalationGame,
-  readState, writeState
+  readState, writeState, VOLUME_AXES, unitToAxis, axisToUnit, evaluateHyperPoint, simulateMonteCarlo
 } from './surface-model.mjs';
+import {CASES_120, getCaseById} from '../assets/js/case-corpus.mjs';
 
 const run = patch => evaluate({...DEFAULTS, ...patch});
 const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, a + ' ≠ ' + b);
@@ -88,4 +89,28 @@ test('share URLs accept only supported settings and round-trip a scenario', () =
   assert.deepEqual(readState(new URLSearchParams('v=100&a=.1')),DEFAULTS);
   assert.deepEqual(readState(new URLSearchParams('v=1&a=20&b=-4&t=&mode=bad&h=Infinity&unused=2')),
     {...DEFAULTS,a:1,b:0});
+});
+
+test('volumetric axes round-trip and heuristic+stochastic hyperpoint engine works across 120-case pyramid', () => {
+  assert.equal(CASES_120.length, 120);
+  for (const key of Object.keys(VOLUME_AXES)) {
+    for (const u of [0, 0.25, 0.5, 0.82, 1]) {
+      near(axisToUnit(key, unitToAxis(key, u)), u, 1e-6);
+    }
+  }
+  // #001 fenceline offset ($650 stakes vs $1,800 lawyer) is a non-starter without low-cost leverage
+  const fenceline = getCaseById(1);
+  const nonStarterSnap = evaluateHyperPoint({...DEFAULTS, j: fenceline.stakes, full: fenceline.lawyer, limited: fenceline.limited, b: 300, a: 0, h: fenceline.skill, t: fenceline.threshold});
+  assert.equal(nonStarterSnap.winner, 'outside');
+
+  // High-stakes viable claim with cash and verified AI unlocks positive survival probability
+  const viableSnap = evaluateHyperPoint({...DEFAULTS, j: 12000, full: 6000, limited: 1300, b: 2500, a: 0.72, h: 0.45, t: 0.44, discipline: 0.9});
+  assert.notEqual(viableSnap.winner, 'outside');
+  assert.ok(viableSnap.survivalProb > 0.35);
+
+  // Unverified AI increases Rule 11 strike risk relative to verified AI in Monte Carlo simulation
+  const unverifiedMc = simulateMonteCarlo({...DEFAULTS, j: 8000, b: 1200, a: 0.9, h: 0.35, t: 0.35, discipline: 0.05}, {trials: 300, seed: 42});
+  const verifiedMc = simulateMonteCarlo({...DEFAULTS, j: 8000, b: 1200, a: 0.9, h: 0.35, t: 0.35, discipline: 0.95}, {trials: 300, seed: 42});
+  assert.ok(unverifiedMc.probStrike > verifiedMc.probStrike);
+  assert.equal(verifiedMc.samples.length, 64);
 });

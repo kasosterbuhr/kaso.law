@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Capability, Decision &amp; Settlement Surfaces — Simulation Sandbox | kaso.law</title>
-  <meta name="description" content="Interactive comparative-statics calculators accompanying Beyond Access to Justice (Washburn University School of Law, Fall 2026): capability surface C(H, A), decision surface across cash and AI, and Priest–Klein settlement intervals.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>3D Volumetric Decision Surface &amp; Empirical Pyramid | kaso.law</title>
+  <meta name="description" content="Interactive 3D WebGL volumetric litigation hypercube, cross-section volume slicer, heuristic + Monte Carlo stochastic models, and 120-case empirical pyramid accompanying Beyond Access to Justice (Washburn University School of Law, Fall 2026).">
   <meta property="og:site_name" content="kaso.law">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Capability, Decision &amp; Settlement Surfaces — Simulation Sandbox | kaso.law">
-  <meta property="og:description" content="Client-side law-and-economics simulation calculators accompanying Beyond Access to Justice (Fall 2026).">
+  <meta property="og:title" content="3D Volumetric Decision Surface &amp; Empirical Pyramid | kaso.law">
+  <meta property="og:description" content="Client-side WebGL 3D volumetric law-and-economics simulation lab accompanying Beyond Access to Justice (Fall 2026).">
   <meta property="og:url" content="https://kaso.law/econ/surface.html">
   <link rel="canonical" href="https://kaso.law/econ/surface.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./research.css">
   <script src="../assets/js/compliance-ui.js"></script>
 </head>
@@ -36,21 +36,21 @@
     <div class="masthead-utility-inner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <button type="button" class="prototype-menu-pill" data-banner-expand hidden title="Show full academic research prototype and non-representation notice">Academic Prototype · Non-Attorney ▾</button>
-        <span class="masthead-utility-tag">Washburn University School of Law · Fall 2026 Research Companion</span>
+        <span class="masthead-utility-tag">SYS.02 // WASHBURN LAW · FALL 2026 SEMINAR COMPANION</span>
       </div>
       <div class="masthead-utility-links">
-        <a href="/research/"><strong>No PDF, No Cite</strong> Archive (142 PDFs)</a>
-        <span>·</span>
-        <a href="./papers/beyond-access-to-justice.pdf">Seminar Paper (PDF)</a>
-        <span>·</span>
-        <a href="./papers/the-equations.pdf">Equations Supplement (PDF)</a>
+        <a href="/research/"><strong>NO PDF, NO CITE</strong> (142 PDFs)</a>
+        <span>/</span>
+        <a href="./papers/beyond-access-to-justice.pdf">SEMINAR PAPER</a>
+        <span>/</span>
+        <a href="./papers/the-equations.pdf">EQUATIONS</a>
       </div>
     </div>
   </div>
   <div class="masthead-inner">
     <a class="brand" href="/">
       <span class="brand-name">kaso.law</span>
-      <span class="brand-sub">Academic Research Prototype &amp; Law-and-Economics Sandbox</span>
+      <span class="brand-sub">Law-and-Economics Simulation Studio</span>
     </a>
     <nav aria-label="Primary site navigation">
       <a href="/research/">Research</a>
@@ -70,29 +70,36 @@
     <div class="wrap">
       <div class="surface-intro-grid">
         <div>
-          <p class="eyebrow"><a href="./">Beyond Access to Justice</a> · Formal Economic Model Calculators</p>
-          <h1>Capability, Decision &amp; Settlement Surfaces</h1>
-          <p class="hero-subtitle">Interactive comparative statics for task readiness, liquidity gates, bilateral contest weights, and Coasean bargaining.</p>
+          <p class="eyebrow">FIG. 00–06 // <a href="./">BEYOND ACCESS TO JUSTICE</a> · VOLUMETRIC COMPARATIVE STATICS</p>
+          <h1>Litigation Decision Hypercube</h1>
+          <p class="hero-subtitle">Real-time 3D volumetric regime space, internal cross-section slicer, heuristic + Monte Carlo stochastic shocks, and 120 empirical dispute archetypes.</p>
         </div>
-        <div>
-          <p class="lede" style="margin-top:0">
-            All parameters, thresholds, and payoffs below represent hypothetical economic indices from the Fall 2026 seminar paper—never win probabilities, empirical forecasts, or evaluations of any real dispute.
+        <div class="surface-intro-meta">
+          <div class="spec-grid">
+            <div><span>CORPUS</span><strong>120 Archetypes</strong></div>
+            <div><span>VOXEL FIELD</span><strong>26³ Trilinear GPU</strong></div>
+            <div><span>STOCHASTIC</span><strong>400-Trial CSPRNG</strong></div>
+            <div><span>SCOPE</span><strong>Fictional Only</strong></div>
+          </div>
+          <p class="lede">
+            Drag to orbit the 3D volume, slice open any axis to inspect internal tipping ridges, or tap any of the 120 plotted disputes—from a $650 fenceline offset to U.S. Supreme Court certiorari petitions.
           </p>
         </div>
       </div>
       <nav class="section-nav" aria-label="On this page">
-        <a href="#capability">01 · Capability Surface Calculator</a>
-        <a href="#map">02 · Decision Surface Explorer</a>
-        <a href="#opponent">03 · Bilateral Adoption</a>
-        <a href="#settlement">04 · Settlement Range Simulator</a>
-        <a href="#evidence">05 · Empirical Archive &amp; Calibration</a>
-        <a href="#stakeholders">06 · System Costs &amp; Extensions</a>
+        <a href="#volume">00 · 3D Volumetric Hypercube</a>
+        <a href="#capability">01 · Capability Surface C(H, A)</a>
+        <a href="#map">02 · 2D Phase Map (Paper Fig. 2)</a>
+        <a href="#opponent">03 · Bilateral Arms Race</a>
+        <a href="#settlement">04 · Priest–Klein ZOPA</a>
+        <a href="#evidence">05 · Primary PDF Evidence</a>
+        <a href="#stakeholders">06 · System Costs</a>
       </nav>
     </div>
   </section>
 
   <div class="wrap workspace">
-    <noscript><p>Enable JavaScript to adjust interactive simulation sliders. The archived PDF papers, equations, and empirical sources remain accessible below.</p></noscript>
+    <noscript><p>Enable JavaScript to interact with the WebGL 3D volumetric viewer and simulation sliders. Archived PDF papers and empirical tables remain accessible below.</p></noscript>
 
     <div class="sandbox-gate" id="surface-sandbox-gate">
       <label for="surface-sandbox-ack">
@@ -107,6 +114,218 @@
 
     <div id="surface-interactive-shell" class="sandbox-gated is-locked">
 
+      <!-- ================================================================ -->
+      <!-- 00 · HERO 3D VOLUMETRIC HYPERCUBE & 120-CASE EMPIRICAL PYRAMID   -->
+      <!-- ================================================================ -->
+      <section id="volume" class="vol-section" aria-labelledby="volume-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">00 · Interactive WebGL2 Volumetric Lab · Heuristic + Stochastic</p>
+            <h2 id="volume-heading">3D Decision Volume, Interior Cut Planes &amp; 120-Case Pyramid</h2>
+          </div>
+          <div class="small-actions">
+            <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+            <button id="copy" type="button">Copy State Link</button>
+            <button id="reset" type="button">Reset Defaults</button>
+            <output id="share-status" role="status"></output>
+          </div>
+        </div>
+
+        <!-- Canonical 120-Case Empirical Pyramid Deck -->
+        <div class="corpus-deck">
+          <div class="corpus-tier-row" role="group" aria-label="Filter 120-case empirical pyramid by tier" id="vol-tier-pills">
+            <button type="button" data-tier="all" aria-pressed="true">ALL 120 CASES</button>
+            <button type="button" data-tier="nonstarter">T0 · NON-STARTERS (24)</button>
+            <button type="button" data-tier="small_claims">T1 · SMALL CLAIMS / EVICTION (44)</button>
+            <button type="button" data-tier="missing_middle">T2 · MISSING MIDDLE / 115A (30)</button>
+            <button type="button" data-tier="federal_complex">T3 · FEDERAL / COMPLEX (15)</button>
+            <button type="button" data-tier="appellate_scotus">T4 · APPELLATE / SCOTUS (7)</button>
+          </div>
+
+          <div class="corpus-picker-grid">
+            <div class="corpus-select-col">
+              <label for="vol-case-select" class="micro-label">ANCHOR SCENARIO FROM 120-CASE CORPUS (PLOTTED IN 3D SPACE)</label>
+              <select id="vol-case-select"></select>
+              <div class="featured-chips" id="vol-featured-chips" aria-label="Archetypal dispute quick-jumps"></div>
+            </div>
+
+            <div class="corpus-dossier-col" id="vol-case-dossier">
+              <div class="dossier-top">
+                <span class="dossier-code" id="dos-code">#026</span>
+                <span class="dossier-tier" id="dos-tier">TIER 1 · SMALL CLAIMS</span>
+                <span class="dossier-docket" id="dos-docket">State Limited Civil</span>
+              </div>
+              <h3 id="dos-title">$4,000 contractor invoice dispute (Paper Anchor)</h3>
+              <p id="dos-desc">Benchmark scenario from Beyond Access to Justice: an independent tradesperson seeks $4,000 on an unpaid residential invoice where full counsel quotes $2,000.</p>
+              <div class="dossier-links">
+                <span id="dos-stats" class="mono-stat">Stakes $4,000 · Counsel $2,000 · 115A $1,250 · Gate T 0.45</span>
+                <div class="dossier-handoffs">
+                  <a id="dos-play-link" href="./play.html?case=26">Run in Coase Sandbox →</a>
+                  <a id="dos-tree-link" href="./explorer.html?case=26">Inspect Subgame Tree →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curated 3D Cube Presets -->
+        <div class="cube-preset-bar" role="group" aria-label="Curated 3D hypercube configurations">
+          <button type="button" data-cubepreset="access" aria-pressed="true">
+            <span>CFG 01</span><strong>Access Cube</strong><small>AI × Cash × Stakes</small>
+          </button>
+          <button type="button" data-cubepreset="armsrace">
+            <span>CFG 02</span><strong>Bilateral Arms Race</strong><small>Focal AI × Opp AI × Skill</small>
+          </button>
+          <button type="button" data-cubepreset="squeeze">
+            <span>CFG 03</span><strong>Retainer Squeeze</strong><small>Counsel Fee × Cash × Gate T</small>
+          </button>
+          <button type="button" data-cubepreset="hallucination">
+            <span>CFG 04</span><strong>Hallucination Cliff</strong><small>Focal AI × Verify V × Skill</small>
+          </button>
+        </div>
+
+        <!-- Main 3D Instrument Bay -->
+        <div class="vol-workbench">
+          <!-- Left Instrument Column: XYZ Axes, Color Field, Slicer, Stochastic Controls -->
+          <aside class="vol-sidebar" aria-label="3D volumetric axes, slicing planes, and stochastic parameters">
+            <div class="inst-block">
+              <div class="inst-title"><span>01 // BASE AXES &amp; COLOR FIELD</span></div>
+              <div class="axis-select-grid">
+                <label><span>X AXIS (RED)</span><select id="vol-x-axis"></select></label>
+                <label><span>Y AXIS (CYAN)</span><select id="vol-y-axis"></select></label>
+                <label><span>Z AXIS (GOLD)</span><select id="vol-z-axis"></select></label>
+                <label><span>COLOR FIELD</span><select id="vol-color-mode"></select></label>
+              </div>
+            </div>
+
+            <div class="inst-block">
+              <div class="inst-title">
+                <span>02 // VOLUME CUTTING PLANES</span>
+                <button type="button" id="vol-reset-cuts" class="micro-btn">FULL CUBE</button>
+              </div>
+              <p class="inst-hint">Drag either bound to carve open the 3D volume and expose internal regime contours.</p>
+              <div class="cut-axis-tabs" role="group" aria-label="Active tomogram slice axis">
+                <button type="button" data-cutaxis="x">TOMOGRAM: X</button>
+                <button type="button" data-cutaxis="y" aria-pressed="true">TOMOGRAM: Y</button>
+                <button type="button" data-cutaxis="z">TOMOGRAM: Z</button>
+              </div>
+
+              <div class="slicer-row">
+                <div class="slicer-head"><span>X CARVE</span><output id="cut-x-out">0% – 100%</output></div>
+                <div class="dual-range">
+                  <input type="range" id="cut-x-min" min="0" max="0.92" step="0.02" value="0" aria-label="X cut minimum">
+                  <input type="range" id="cut-x-max" min="0.08" max="1" step="0.02" value="1" aria-label="X cut maximum">
+                </div>
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><span>Y CARVE</span><output id="cut-y-out">0% – 100%</output></div>
+                <div class="dual-range">
+                  <input type="range" id="cut-y-min" min="0" max="0.92" step="0.02" value="0" aria-label="Y cut minimum">
+                  <input type="range" id="cut-y-max" min="0.08" max="1" step="0.02" value="1" aria-label="Y cut maximum">
+                </div>
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><span>Z CARVE</span><output id="cut-z-out">0% – 100%</output></div>
+                <div class="dual-range">
+                  <input type="range" id="cut-z-min" min="0" max="0.92" step="0.02" value="0" aria-label="Z cut minimum">
+                  <input type="range" id="cut-z-max" min="0.08" max="1" step="0.02" value="1" aria-label="Z cut maximum">
+                </div>
+              </div>
+              <div class="quick-slice-btns">
+                <button type="button" id="vol-slice-half" class="micro-btn">Cut 50% Cross-Section</button>
+                <button type="button" id="vol-slice-focal" class="micro-btn">Slice at Active Case</button>
+              </div>
+            </div>
+
+            <div class="inst-block">
+              <div class="inst-title"><span>03 // DENSITY &amp; STOCHASTIC SHOCKS</span></div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-density">Volumetric Opacity</label><output id="vol-density-out">62%</output></div>
+                <input type="range" id="vol-density" min="0.08" max="1" step="0.02" value="0.62">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-discipline">Rule 11 Verification (V)</label><output id="vol-discipline-out">80%</output></div>
+                <input type="range" id="vol-discipline" min="0" max="1" step="0.02" value="0.80">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-volatility">Court / Cost Volatility (σ)</label><output id="vol-volatility-out">0.18</output></div>
+                <input type="range" id="vol-volatility" min="0.05" max="0.40" step="0.01" value="0.18">
+              </div>
+
+              <div class="inst-checks">
+                <label><input type="checkbox" id="vol-carve-nf" checked> Make Non-Starters Transparent</label>
+                <label><input type="checkbox" id="vol-show-pins" checked> Plot 120 Case Beacons in 3D</label>
+                <label><input type="checkbox" id="vol-show-cloud" checked> Show 3D Monte Carlo Dispersion</label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Viewport + Tomogram + Stochastic Readout -->
+          <div class="vol-main">
+            <div class="vol-stage-card">
+              <div class="vol-toolbar">
+                <div class="cam-btns" role="group" aria-label="3D camera viewpoints">
+                  <button type="button" data-volcam="iso">ISO</button>
+                  <button type="button" data-volcam="top">TOP</button>
+                  <button type="button" data-volcam="front">FRONT</button>
+                  <button type="button" data-volcam="left">LEFT</button>
+                  <button type="button" data-volcam="apex">APEX</button>
+                  <button type="button" id="vol-spin-btn">SPIN</button>
+                  <button type="button" id="vol-zoom-in" aria-label="Zoom in">+</button>
+                  <button type="button" id="vol-zoom-out" aria-label="Zoom out">−</button>
+                </div>
+                <div class="vol-status-pill" id="vol-hover-readout">DRAG TO ORBIT · PINCH / CTRL+SCROLL TO ZOOM · TAP ANY 3D PIN</div>
+              </div>
+
+              <div class="vol-canvas-stage" id="vol-stage">
+                <canvas id="vol-gl" aria-hidden="true"></canvas>
+                <canvas id="vol-hud" tabindex="0" role="img" aria-label="Interactive 3D WebGL decision hypercube. Drag with mouse or touch to rotate in 3D; tap any case beacon to load its parameters."></canvas>
+              </div>
+
+              <div class="vol-regime-bar-wrap">
+                <div class="vol-regime-bar" id="vol-regime-bar" aria-label="Share of 3D volume occupied by each route"></div>
+                <div class="vol-regime-legend" id="vol-regime-legend"></div>
+              </div>
+            </div>
+
+            <!-- Paired Live 2D Cross-Section Tomogram + Heuristic/Stochastic Telemetry -->
+            <div class="vol-bottom-pair">
+              <div class="tomogram-card">
+                <div class="tomogram-head">
+                  <span>INTERIOR CROSS-SECTION TOMOGRAM</span>
+                  <small>Click slice to reposition 3D probe</small>
+                </div>
+                <canvas id="vol-slice" role="img" aria-label="2D cross-section tomogram extracted at the active cut plane"></canvas>
+              </div>
+
+              <div class="stochastic-card">
+                <div class="tomogram-head">
+                  <span>HEURISTIC + STOCHASTIC READOUT (400 DRAWS)</span>
+                  <button type="button" id="vol-reroll-mc" class="micro-btn">RE-ROLL CSPRNG 🎲</button>
+                </div>
+                <div class="mc-hero-row">
+                  <div>
+                    <span class="micro-label">OPTIMAL FEASIBLE ROUTE</span>
+                    <strong id="mc-route-name" class="mc-route">AI-Assisted Route</strong>
+                  </div>
+                  <div style="text-align:right">
+                    <span class="micro-label">HEURISTIC EV</span>
+                    <strong id="mc-heur-ev" class="mc-ev">$950</strong>
+                  </div>
+                </div>
+                <div class="mc-band-grid" id="mc-metrics"></div>
+                <p class="mc-footnote" id="mc-note">
+                  Combines Osterbuhr (2026) deterministic gates with stochastic evidentiary dispersion (DOJ BJS), pre-trial ZOPA settlement draws (AOUSC/NCSC), and unverified AI citation-strike hazards (Magesh et al. 2025).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 01 · CAPABILITY SURFACE CALCULATOR (ALSO 3D DRAGGABLE)           -->
+      <!-- ================================================================ -->
       <section id="capability" aria-labelledby="capability-heading">
         <div class="section-head">
           <div>
@@ -126,8 +345,8 @@
         <div class="lab-layout">
           <aside class="controls panel" aria-label="Capability surface parameters">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
-              <strong style="font-size:0.84rem">Capability Parameters</strong>
-              <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
+              <strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em">Capability Parameters</strong>
+              <span class="sim-badge">SIMULATION ONLY</span>
             </div>
             <div id="cap-controls"></div>
           </aside>
@@ -135,8 +354,8 @@
             <div class="panel plot-card">
               <div class="plot-head">
                 <div>
-                  <h3>Projected 3D Capability Surface &amp; Threshold Plane (<code>T</code>)</h3>
-                  <p>Illustrative normalized index — not a win probability or case evaluation.</p>
+                  <h3>3D Orbitable Capability Surface &amp; Threshold Plane (<code>T</code>)</h3>
+                  <p>Drag directly on the surface to rotate in 3D, or snap to preset axes. Illustrative normalized index only.</p>
                 </div>
                 <div class="scenario-bar" style="margin:0">
                   <button type="button" data-camera="standard">Isometric</button>
@@ -145,7 +364,7 @@
                 </div>
               </div>
               <div class="metrics" id="cap-metrics"></div>
-              <canvas id="capability-plot" role="img" aria-label="Projected capability surface over skill H and usable AI A with threshold plane T" aria-describedby="capability-note"></canvas>
+              <canvas id="capability-plot" role="img" aria-label="Interactive 3D capability surface over skill H and usable AI A with threshold plane T" aria-describedby="capability-note"></canvas>
               <p id="capability-note"></p>
               <details><summary>Inspect sampled readiness matrix across usable AI</summary><div class="details-inner table-scroll" id="capability-table"></div></details>
             </div>
@@ -153,25 +372,24 @@
         </div>
       </section>
 
+      <!-- ================================================================ -->
+      <!-- 02 · 2D PHASE MAP (PAPER FIGURE 2 REPRODUCIBILITY)               -->
+      <!-- ================================================================ -->
       <section id="map" aria-labelledby="map-heading">
         <div class="section-head">
           <div>
-            <p class="eyebrow">02 · Decision Surface Explorer</p>
+            <p class="eyebrow">02 · Paper Figure 2 Slice · Exact 2D Phase Map</p>
             <h2 id="map-heading">Feasible Route Map Across Cash Budget (<code>B</code>) &amp; Usable AI (<code>A</code>)</h2>
           </div>
-          <div class="small-actions">
-            <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
-            <button id="copy" type="button">Copy parameter link</button>
-            <button id="reset" type="button">Reset defaults</button>
-            <output id="share-status" role="status"></output>
-          </div>
+          <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
         </div>
         <div class="scenario-bar" aria-label="Locked fictional research scenarios">
-          <button type="button" data-preset="invoice">Fictional Case Study: $4,000 Contractor Invoice Dispute</button>
-          <button type="button" data-preset="before">Pre-AI Baseline: $4,000 Invoice (A = 0)</button>
-          <button type="button" data-preset="partition">Search-Cost Illustration: Property Partition Inquiry</button>
-          <button type="button" data-preset="defend">Threshold Illustration: Procedural Filing Gate</button>
-          <button type="button" data-preset="review">Limited-Scope Review ($1,250 · Kan. R. 115A)</button>
+          <button type="button" data-preset="invoice">Paper Baseline: $4,000 Contractor Invoice</button>
+          <button type="button" data-preset="before">Pre-AI Baseline (A = 0)</button>
+          <button type="button" data-preset="fenceline">Non-Starter: #001 Fenceline Offset ($650)</button>
+          <button type="button" data-preset="partition">Missing Middle: Property Partition ($6,000)</button>
+          <button type="button" data-preset="defend">Respondent Gate: Debt / Eviction Defense</button>
+          <button type="button" data-preset="review">Rule 115A Audit ($1,250)</button>
           <button type="button" data-preset="verification">Rule 11 Citation-Verification Friction</button>
         </div>
         <div class="readout panel">
@@ -195,7 +413,7 @@
             <figure class="panel plot-card">
               <div class="plot-head">
                 <div>
-                  <h3>Decision Surface: No Filing · Unaided DIY · AI-Assisted · Limited-Scope · Full Counsel</h3>
+                  <h3>2D Orthogonal Phase Map: NF · DIY · AI · Rule 115A · Full Counsel</h3>
                   <p>Click any coordinate or use arrow keys to inspect modeled route rankings across <code>B</code> and <code>A</code>.</p>
                 </div>
                 <label class="check"><input id="sensitivity" type="checkbox"> Hatch ±0.03 boundary sensitivity</label>
@@ -222,6 +440,9 @@
         </div>
       </section>
 
+      <!-- ================================================================ -->
+      <!-- 03 · BILATERAL ADOPTION & REPEAT-PLAYER ASYMMETRY                -->
+      <!-- ================================================================ -->
       <section id="opponent" aria-labelledby="opponent-heading">
         <div class="section-head">
           <div>
@@ -268,6 +489,9 @@
         </figure>
       </section>
 
+      <!-- ================================================================ -->
+      <!-- 04 · SETTLEMENT RANGE SIMULATOR                                  -->
+      <!-- ================================================================ -->
       <section id="settlement" aria-labelledby="settlement-heading">
         <div class="section-head">
           <div>
@@ -308,7 +532,7 @@
       </summary>
       <div id="evidence-body" class="details-inner">
         <p class="section-copy">
-          Every empirical claim below is substantiated by an archived primary PDF hosted in <a href="/research/"><code>/research/</code></a>. Existing empirical literature measures filing volumes, representation asymmetries, task-level productivity, and citation error rates—it does <strong>not</strong> estimate structural contest elasticities on live dockets.
+          Every empirical claim below is substantiated by an archived primary PDF hosted in <a href="/research/"><code>/research/</code></a>. Heuristic bounds come from <a href="./papers/beyond-access-to-justice.pdf">Osterbuhr (2026) [PDF]</a>; stochastic volatility and dispersion bands draw from archived federal and state statistical series.
         </p>
 
         <div class="evidence-top-grid">
@@ -322,14 +546,15 @@
           </figure>
 
           <aside class="calibration-audit" aria-label="Calibration Scope and Missing Empirical Data Roadmap">
-            <span class="eyebrow">Methodological Transparency · Open Data Agenda</span>
-            <h3>What Is Stylized Today vs. Next-Stage Calibration</h3>
+            <span class="eyebrow">Heuristic Skeleton + Stochastic Calibration</span>
+            <h3>How Public Court Data Enters the 3D Volume</h3>
             <p>
-              The interactive calculators above are a <strong>stylized theoretical sandbox</strong> (<a href="./papers/beyond-access-to-justice.pdf">Osterbuhr 2026 [PDF]</a>), contextualized by locally archived government statistical tables under our <em>No PDF, No Cite</em> rule:
+              Each voxel in the 3D hypercube combines the paper’s closed-form capability and fee-gate equations with empirical dispersion parameters anchored to locally archived government tables:
             </p>
             <ul>
-              <li><strong>Archived Primary Statistical PDFs:</strong> AOUSC <a href="../research/empirical-data/USCourts_Table_C13_Pro_Se_Civil_Filings_FY2025.pdf">Table C-13 (FY2025) [PDF]</a> &amp; <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">Table C-4 (FY2025) [PDF]</a>, Federal Reserve <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">SHED Household Liquidity Report (May 2026) [PDF]</a>, and DOJ BJS <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">State Civil Trial Outcomes [PDF]</a>.</li>
-              <li><strong>Next-Stage Research Agenda:</strong> County-level civil eviction/debt representation tables, hourly rate distributions, and stage-specific motion survival curves (Rule 12(b)(6) vs. Rule 56).</li>
+              <li><strong>Liquidity &amp; Retainer Lockouts:</strong> <a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Federal Reserve SHED Table 26 (May 2026) [PDF]</a> &amp; <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">NCSC Landscape Table 11 [PDF]</a>.</li>
+              <li><strong>Merits Variance &amp; Pre-Trial Exit:</strong> <a href="../research/empirical-data/BJS_Civil_Bench_and_Jury_Trials_State_Courts_cbjtsc05.pdf">DOJ BJS State Civil Trials Table 5 [PDF]</a> &amp; <a href="../research/empirical-data/USCourts_Table_C4_Civil_Cases_Terminated_FY2025.pdf">AOUSC Table C-4 (FY2025) [PDF]</a>.</li>
+              <li><strong>Rule 11 Citation-Strike Hazard:</strong> <a href="../research/scholarship/Legal_RAG_Hallucinations.pdf">Magesh et al. (2025) [PDF]</a> &amp; <a href="../research/scholarship/Hallucinations_JLA.pdf">Dahl et al. (2024) [PDF]</a>.</li>
             </ul>
           </aside>
         </div>
@@ -373,42 +598,11 @@
 
           <article class="data-card">
             <div>
-              <span class="filetype">FEDERAL CIVIL ENTRY · ARCHIVED PDF</span>
-              <h3>~11% → 16.8% (+158% Docket Activity)</h3>
-              <p>Self-represented share of non-prisoner federal civil filings rose from its ~11% pre-FY2023 baseline to 16.8% in FY2025, while early 180-day docket entries per court from <em>pro se</em> suits rose 158%.</p>
-            </div>
-            <a href="../research/scholarship/Pro_Se_Automation.pdf">Shah &amp; Levy (2026) · Archived PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
-              <span class="filetype">2.8M FEDERAL FILINGS · ARCHIVED PDF</span>
-              <h3>11.33% → 16.94% <em>Pro Se</em> Plaintiff Share</h3>
-              <p>Across roughly 2.8 million federal civil cases (FY2008–FY2025), the <em>pro se</em> plaintiff share increased sharply following November 30, 2022, concentrated in civil-rights, employment, and consumer dockets.</p>
-            </div>
-            <a href="../research/scholarship/2605.29493v1.pdf">Cohen-Sasson (2026) · Archived PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
               <span class="filetype">STATE TRIAL DOCKETS · ARCHIVED PDF</span>
               <h3>76% With ≥1 Unrepresented Party</h3>
               <p>Across 925,344 non-domestic state civil cases in the National Center for State Courts study, at least one party proceeded without counsel in 76% of cases.</p>
             </div>
             <a href="../research/scholarship/Civil%20Justice%20Initiative_%20The%20Landscape%20of%20Civil%20Litigation%20in%20St.pdf">Hannaford-Agor et al. / NCSC (2015) · PDF ↗</a>
-          </article>
-
-          <article class="data-card">
-            <div>
-              <span class="filetype">RANDOMIZED LEGAL AI · ARCHIVED PDFS</span>
-              <h3>50%–130% Task Productivity Gains</h3>
-              <p>Controlled experiments with law students and practitioners show speed and quality gains—especially compressing baseline skill gaps—when reasoning and RAG tools are paired with human review.</p>
-            </div>
-            <div>
-              <a href="../research/scholarship/AI-Powered%20Lawyering_%20AI%20Reasoning%20Models%20Retrieval%20Augmented%20Ge.pdf">Schwarcz et al. (2026) · PDF ↗</a> ·
-              <a href="../research/scholarship/ARTICLE_%20Lawyering%20in%20the%20Age%20of%20Artificial%20Intelligence_109%20Minn.%20L.%20Rev.%20147.Pdf">Choi et al. (2024) · PDF ↗</a> ·
-              <a href="../research/scholarship/SSRN-id4573321.pdf">Dell’Acqua et al. (2023) · PDF ↗</a>
-            </div>
           </article>
 
           <article class="data-card">
@@ -483,7 +677,7 @@
 <footer class="wrap footer">
   <div style="max-width:68ch">
     <div><strong>kaso.law</strong> · Kas Osterbuhr (J.D. Candidate, Washburn University School of Law — not admitted to practice law)</div>
-    <div style="margin-top:4px;font-size:.78rem"><strong>Zero Data Collection / Sandbox Privacy Note:</strong> 100% stateless client-side research sandbox. No personal legal facts, case files, tracking cookies, or visitor inputs are solicited, transmitted, or stored. <a href="/privacy">Privacy &amp; Scope Policy</a>.</div>
+    <div style="margin-top:4px;font-size:.78rem"><strong>Zero Data Collection / Sandbox Privacy Note:</strong> 100% client-side research sandbox. No personal legal facts, case files, tracking beacons, or simulation inputs are transmitted or stored. <a href="/privacy">Privacy &amp; Scope Policy</a>.</div>
   </div>
   <div><a href="./papers/beyond-access-to-justice.pdf">Read Paper (PDF)</a> · <a href="./play.html">Coase Sandbox</a> · <a href="/">Home</a></div>
 </footer>

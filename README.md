@@ -30,17 +30,22 @@
 ├── _config.yml                # Jekyll configuration & optional /brief provider defaults
 ├── _layouts/default.html      # Sticky Academic Prototype Banner, lowercase kaso.law header & footer
 ├── assets/
-│   ├── css/main.css           # Scholarly design system, banner, simulation badges & sandbox gates
+│   ├── css/main.css           # Euromode Swiss-editorial + obsidian instrument design system
+│   ├── data/cases-120.json    # Canonical 120-case empirical legal pyramid (#001 non-starters → #120 SCOTUS)
+│   ├── js/case-corpus.mjs     # ES module & window.KASO_CASES loader for the 120-case corpus
+│   ├── js/compliance-ui.js    # Shared dismissible banner + one-time sandbox acknowledgment controller
 │   ├── downloads/             # Law-school FIRAC BriefTemplate.txt
 │   ├── library/               # Agnostic case-briefing & classroom study prompts (prompt-library.json)
 │   └── courses/               # Seminar reading packets for /classroom
 ├── econ/                      # Law-and-Economics Working Papers & Stateless Simulation Sandbox
 │   ├── index.html             # Research overview & model hub (/econ/)
-│   ├── surface.html           # Capability Surface, Decision Surface & Settlement Simulator (/econ/surface.html)
-│   ├── surface-model.mjs      # Pure mathematical functions (C(H,A), route EVs, settlement range)
-│   ├── surface-model.test.mjs # Node unit test suite for formal equations
-│   ├── play.html              # Coase Bargaining Sandbox — 100 fictional scenarios (/econ/play.html)
+│   ├── surface.html           # 3D Volumetric Hypercube, Capability Surface & Settlement Simulator (/econ/surface.html)
+│   ├── volume-3d.mjs          # Hardware-accelerated WebGL2 sampler3D raymarcher + 2D tomographic slicer
+│   ├── surface-model.mjs      # Heuristic + 400-trial Monte Carlo volumetric math & formal equations
+│   ├── surface-model.test.mjs # Node unit test suite for formal & volumetric equations
+│   ├── play.html              # Coase Bargaining Sandbox — 120-case empirical pyramid (/econ/play.html)
 │   ├── explorer.html          # Subgame Bargaining & Social-Welfare Tree (/econ/explorer.html)
+│   ├── coase-bridge.js        # Stateless URL-query handoff across surface.html, play.html & explorer.html
 │   └── papers/                # Anchor working papers (beyond-access-to-justice.pdf, the-equations.pdf)
 ├── research/                  # Primary Authority & Empirical Scholarship Archive (142 PDFs)
 │   ├── index.html             # Filterable catalog of judicial opinions, rules & datasets (/research/)

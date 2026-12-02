@@ -15,40 +15,37 @@
 <link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="../assets/js/compliance-ui.js"></script>
+<script src="../assets/js/case-corpus.js"></script>
 <style>
 :root{
-  --navy:#0e1726;
-  --navy2:#152238;
-  --panel:#16243a;
-  --panel2:#1b2c46;
-  --well:#101c2e;
-  --mint:#5ad8be;
-  --mint-soft:rgba(90,216,190,.14);
-  --gold:#f3c677;
-  --white:#f4f6fa;
-  --sub:#b3c1d3;
-  --muted:#8fa2b8;
-  --line:#2d4059;
-  --line-strong:#46607f;
-  --red:#f28b94;
-  --red-bg:rgba(122,33,46,.34);
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --navy:#0c0e13;
+  --navy2:#11151e;
+  --panel:#131720;
+  --panel2:#181d29;
+  --well:#0d1017;
+  --mint:#10b981;
+  --mint-soft:rgba(16,185,129,.14);
+  --gold:#ff6648;
+  --white:#f2f0ea;
+  --sub:#c2c6d1;
+  --muted:#8e95a5;
+  --line:#282e3d;
+  --line-strong:#464f66;
+  --red:#ff5238;
+  --red-bg:rgba(160,30,18,.32);
+  --serif:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
 body{
   margin:0;
-  background:radial-gradient(ellipse at 80% 0%,#1d334e 0%,#0e1726 62%);
+  background:#0c0e13;
   color:var(--white);
   font-family:var(--sans);
-  font-optical-sizing:auto;
-  font-kerning:normal;
-  font-feature-settings:"kern" 1,"liga" 1;
-  letter-spacing:0;
   line-height:1.48;
   min-height:100vh;
 }
@@ -855,11 +852,12 @@ html.sandbox-acknowledged .sandbox-gated.is-locked{opacity:1;filter:none;pointer
       <strong>Coase Bargaining Sandbox</strong>
       <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
       <button type="button" class="prototype-menu-pill" data-banner-expand hidden title="Show full academic research prototype notice">Academic Prototype ▾</button>
-      <span>100 Fictional Scenarios · Simulated SHED Liquidity Gates · Illustrative Outcome Draws</span>
+      <span>120 Empirical-Pyramid Archetypes · Simulated SHED Gates · CSPRNG Draws</span>
     </div>
     <nav class="globalnav" aria-label="Coase Sandbox views">
       <button id="navHome" class="navlink active" type="button">Scenario Index</button>
       <button id="navPlay" class="navlink" type="button">Active Simulation</button>
+      <a id="navSurface" class="navlink" href="./surface.html" style="text-decoration:none">3D Hypercube ↗</a>
       <button id="navExplore" class="navlink" type="button">Decision Tree ↗</button>
       <button id="navPresent" class="navlink" type="button">Seminar QR</button>
     </nav>
@@ -904,7 +902,7 @@ html.sandbox-acknowledged .sandbox-gated.is-locked{opacity:1;filter:none;pointer
         </div>
         <h1>Coase Bargaining Sandbox</h1>
         <p class="landing-sub">
-          Half of U.S. adults hold under <strong>$2,000</strong> in liquid savings (<a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED 2026 [PDF]</a>), pricing modeled households out of private civil retainers before a single motion is filed. In these 100 locked, fictional research scenarios, inspect how verification friction, limited-scope review, and settlement bargaining interact with empirical court disposition baselines.
+          Half of U.S. adults hold under <strong>$2,000</strong> in liquid savings (<a href="../research/empirical-data/Fed_SHED_2025_Economic_Well_Being_US_Households.pdf">Fed SHED 2026 [PDF]</a>), pricing modeled households out of private civil retainers before a single motion is filed. Across this <strong>120-case empirical pyramid</strong>—spanning pre-filing non-starters (<code>#001</code> fenceline survey offset) through U.S. Supreme Court certiorari (<code>#120</code>)—inspect how verification friction, limited-scope review, and settlement bargaining interact with empirical court disposition baselines.
         </p>
 
         <div class="landing-cta-row">
@@ -914,25 +912,30 @@ html.sandbox-acknowledged .sandbox-gated.is-locked{opacity:1;filter:none;pointer
 
         <div class="browser-box" aria-label="Preset Fictional Scenario Browser">
           <div class="browser-head">
-            <h2>Browse 100 Fictional Research Scenarios</h2>
-            <span class="little" id="browserCount">Showing 100 fictional scenarios</span>
+            <h2>Browse the 120-Case Empirical Pyramid</h2>
+            <span class="little" id="browserCount">Showing 120 scenarios</span>
           </div>
+          <div class="cat-pills" id="tierPills" role="group" aria-label="Filter scenarios by empirical pyramid tier" style="margin-bottom:6px"></div>
           <div class="cat-pills" id="catPills" role="group" aria-label="Filter scenarios by legal category"></div>
           <div class="picker-row">
             <select id="casePicker" class="case-select" aria-label="Choose a preset fictional dispute scenario"></select>
-            <button type="button" id="shufflePreview" class="outline" title="Pick a random fictional scenario in this category">Shuffle</button>
+            <button type="button" id="shufflePreview" class="outline" title="Pick a random fictional scenario in this filter">Shuffle</button>
           </div>
           <div class="preview-card" id="previewCard">
             <div class="preview-top">
-              <strong id="prevTitle">Security deposit withheld</strong>
-              <span id="prevMeta">Housing · CLAIMANT · Complexity 1/5</span>
+              <strong id="prevTitle">Investigating a fenceline offset</strong>
+              <span id="prevMeta">Property · CLAIMANT · Complexity 2/5</span>
             </div>
-            <p class="preview-desc" id="prevDesc">A landlord retains a tenant's security deposit for disputed cleaning and damage charges.</p>
+            <p class="preview-desc" id="prevDesc"></p>
             <div class="preview-metrics">
-              <div class="p-stat"><small>Modeled Stakes</small><strong id="prevStakes">$2,400</strong></div>
-              <div class="p-stat"><small>Upfront Retainer</small><strong id="prevLawyer">$1,500</strong></div>
-              <div class="p-stat"><small>BJS Trial Base</small><strong id="prevBase">63%</strong></div>
+              <div class="p-stat"><small>Modeled Stakes</small><strong id="prevStakes">$650</strong></div>
+              <div class="p-stat"><small>Upfront Retainer</small><strong id="prevLawyer">$1,800</strong></div>
+              <div class="p-stat"><small>BJS Trial Base</small><strong id="prevBase">60%</strong></div>
               <div class="p-stat"><small>Priced Out Rate</small><strong id="prevLockout">50% of U.S.</strong></div>
+            </div>
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:.72rem">
+              <span id="prevTierTag" style="color:var(--gold)">TIER 0 · NON-STARTER</span>
+              <a id="prevSurfaceLink" href="./surface.html?case=1">Inspect #001 in 3D Volumetric Hypercube ↗</a>
             </div>
           </div>
         </div>
@@ -1195,7 +1198,8 @@ html.sandbox-acknowledged .sandbox-gated.is-locked{opacity:1;filter:none;pointer
 </main>
 <script>
 'use strict';
-const CASES=[{"id":1,"category":"Housing","title":"Security deposit withheld","description":"A residential landlord retains a tenant's deposit for disputed cleaning and damage charges.","side":"claim","stakes":2400,"lawyer":1500,"base":0.64,"complexity":1,"offer":0.49,"flag":"","aiFit":1.0,"aiTask":"organizing notices, leases and rent ledgers"},{"id":2,"category":"Housing","title":"Emergency eviction hearing","description":"A residential landlord alleges unpaid rent; the tenant disputes the ledger and faces an imminent eviction hearing.","side":"defend","stakes":4600,"lawyer":3400,"base":0.46,"complexity":3,"offer":0.56,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":3,"category":"Housing","title":"Uninhabitable apartment","description":"Persistent water intrusion has damaged household belongings and made parts of a leased apartment unusable.","side":"claim","stakes":6100,"lawyer":3800,"base":0.6,"complexity":3,"offer":0.44,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":4,"category":"Housing","title":"Rent overcharge","description":"A tenant discovers the landlord collected fees that the signed lease does not authorize.","side":"claim","stakes":1900,"lawyer":1200,"base":0.67,"complexity":1,"offer":0.55,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":5,"category":"Housing","title":"Lease termination penalty","description":"A landlord seeks an early-termination charge that the departing tenant contends is unenforceable.","side":"defend","stakes":4300,"lawyer":2700,"base":0.55,"complexity":2,"offer":0.47,"flag":"","aiFit":1.0,"aiTask":"organizing notices, leases and rent ledgers"},{"id":6,"category":"Housing","title":"Roommate utility dispute","description":"A former roommate refuses to reimburse their agreed share of utilities.","side":"claim","stakes":1100,"lawyer":950,"base":0.68,"complexity":1,"offer":0.45,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":7,"category":"Housing","title":"Denied repair reimbursement","description":"A tenant paid for an urgent repair after multiple written notices and seeks reimbursement.","side":"claim","stakes":2800,"lawyer":1900,"base":0.62,"complexity":2,"offer":0.5,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":8,"category":"Housing","title":"HOA fine challenge","description":"A homeowners association assesses disputed fines against an owner and threatens collections.","side":"defend","stakes":3500,"lawyer":2600,"base":0.51,"complexity":2,"offer":0.5,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"},{"id":9,"category":"Property","title":"Fence encroachment","description":"A survey suggests a neighbor built part of a fence across an adjacent boundary.","side":"claim","stakes":8500,"lawyer":6300,"base":0.54,"complexity":4,"offer":0.37,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":10,"category":"Property","title":"Tree damage claim","description":"A neighbor demands compensation after a storm damaged a shared boundary tree.","side":"defend","stakes":7200,"lawyer":5400,"base":0.5,"complexity":3,"offer":0.48,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":11,"category":"Property","title":"Driveway easement","description":"A new owner obstructs a shared driveway used for years, and the neighboring claimant seeks access.","side":"claim","stakes":12500,"lawyer":9800,"base":0.49,"complexity":5,"offer":0.36,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":12,"category":"Property","title":"Vehicle title dispute","description":"A private seller failed to deliver clear title to a used vehicle.","side":"claim","stakes":7400,"lawyer":4900,"base":0.66,"complexity":2,"offer":0.52,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":13,"category":"Property","title":"Abandoned equipment","description":"A contractor claims equipment stored on a landowner's parcel belongs to the contractor.","side":"defend","stakes":5900,"lawyer":4100,"base":0.53,"complexity":3,"offer":0.43,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":14,"category":"Property","title":"Contractor property damage","description":"A renovation crew damaged flooring while performing unrelated work.","side":"claim","stakes":3800,"lawyer":2800,"base":0.61,"complexity":2,"offer":0.49,"flag":"","aiFit":0.83,"aiTask":"organizing deeds, surveys and notices"},{"id":15,"category":"Property","title":"Storage unit auction","description":"A storage company sold stored goods despite the renter's claim that payments were current.","side":"claim","stakes":9500,"lawyer":6400,"base":0.52,"complexity":4,"offer":0.42,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":16,"category":"Property","title":"Shared well access","description":"A neighboring landowner disputes a written agreement for shared well access.","side":"claim","stakes":15500,"lawyer":12000,"base":0.5,"complexity":5,"offer":0.32,"flag":"","aiFit":0.76,"aiTask":"organizing deeds, surveys and notices"},{"id":17,"category":"Consumer","title":"Faulty refrigerator","description":"A retailer refuses a refund for a refrigerator that repeatedly fails under warranty.","side":"claim","stakes":2700,"lawyer":1800,"base":0.66,"complexity":1,"offer":0.53,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":18,"category":"Consumer","title":"Phone trade-in credit","description":"A mobile carrier fails to issue promised trade-in credits under a promotion.","side":"claim","stakes":1300,"lawyer":1100,"base":0.65,"complexity":2,"offer":0.51,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":19,"category":"Consumer","title":"Unexpected auto repair bill","description":"An auto shop demands payment for repair services the vehicle owner contends were unauthorized.","side":"defend","stakes":3200,"lawyer":2300,"base":0.59,"complexity":2,"offer":0.49,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":20,"category":"Consumer","title":"Gym cancellation charges","description":"A gym continues monthly billing after receiving a member's written cancellation request.","side":"claim","stakes":850,"lawyer":850,"base":0.7,"complexity":1,"offer":0.58,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":21,"category":"Consumer","title":"Used car misrepresentation","description":"A dealer allegedly concealed a significant mechanical defect before sale.","side":"claim","stakes":11800,"lawyer":8100,"base":0.46,"complexity":4,"offer":0.39,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":22,"category":"Consumer","title":"Travel refund","description":"An airline or booking vendor declines a refund under disputed contract terms.","side":"claim","stakes":1900,"lawyer":1500,"base":0.57,"complexity":2,"offer":0.47,"flag":"","aiFit":1.0,"aiTask":"organizing receipts, records and dispute letters"},{"id":23,"category":"Consumer","title":"Medical billing dispute","description":"A medical provider seeks payment for charges that conflict with the patient's itemized records.","side":"defend","stakes":5600,"lawyer":4200,"base":0.54,"complexity":3,"offer":0.51,"flag":"","aiFit":1.0,"aiTask":"organizing receipts, records and dispute letters"},{"id":24,"category":"Consumer","title":"Identity theft collections","description":"A debt collector seeks an account balance the consumer contends arises from identity theft.","side":"defend","stakes":7900,"lawyer":5400,"base":0.59,"complexity":4,"offer":0.43,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":25,"category":"Contract","title":"Freelance invoice unpaid","description":"A client has not paid for completed design work accepted in writing.","side":"claim","stakes":4800,"lawyer":3300,"base":0.65,"complexity":2,"offer":0.54,"flag":"","aiFit":0.89,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":26,"category":"Contract","title":"Canceled catering event","description":"A customer seeks return of a deposit under a disputed cancellation provision.","side":"defend","stakes":3600,"lawyer":2600,"base":0.53,"complexity":2,"offer":0.53,"flag":"","aiFit":0.82,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":27,"category":"Contract","title":"Website development dispute","description":"A small-business buyer paid for an online store build that was never delivered as specified.","side":"claim","stakes":9800,"lawyer":7100,"base":0.55,"complexity":4,"offer":0.42,"flag":"","aiFit":0.82,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":28,"category":"Contract","title":"Noncompete demand","description":"A former employer threatens to enforce a disputed restrictive covenant.","side":"defend","stakes":13000,"lawyer":11000,"base":0.48,"complexity":5,"offer":0.38,"flag":"","aiFit":0.82,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":29,"category":"Contract","title":"Vendor delivery failure","description":"A vendor failed to deliver merchandise for a seasonal business event.","side":"claim","stakes":6800,"lawyer":5100,"base":0.61,"complexity":3,"offer":0.47,"flag":"","aiFit":0.82,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":30,"category":"Contract","title":"Consulting scope change","description":"A business client alleges an independent consultant exceeded an agreed project budget.","side":"defend","stakes":5400,"lawyer":4100,"base":0.52,"complexity":3,"offer":0.47,"flag":"","aiFit":0.82,"aiTask":"reviewing clauses, correspondence and timelines"},{"id":31,"category":"Employment","title":"Unpaid overtime","description":"A former employer disputes an hourly worker's contemporaneous overtime records.","side":"claim","stakes":7200,"lawyer":5600,"base":0.57,"complexity":3,"offer":0.44,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":32,"category":"Employment","title":"Final paycheck","description":"An employer withholds a final paycheck citing alleged equipment losses.","side":"claim","stakes":2100,"lawyer":1900,"base":0.65,"complexity":2,"offer":0.52,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":33,"category":"Employment","title":"Disputed commission","description":"A sales employer refuses to pay a commission after a completed transaction.","side":"claim","stakes":10500,"lawyer":7900,"base":0.54,"complexity":4,"offer":0.43,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":34,"category":"Employment","title":"Unemployment benefits appeal","description":"The agency denied benefits based on contested evidence of misconduct.","side":"claim","stakes":4400,"lawyer":3000,"base":0.56,"complexity":3,"offer":0.5,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":35,"category":"Family","title":"Protective order defense","description":"An out-of-state respondent disputes the factual basis for a requested civil protective order.","side":"defend","stakes":7500,"lawyer":7500,"base":0.51,"complexity":4,"offer":0.4,"flag":"","aiFit":0.26,"aiTask":"organizing financial records and procedural checklists"},{"id":36,"category":"Family","title":"Parenting time modification","description":"A co-parent seeks a parenting-schedule change that the respondent opposes; the dispute requires a hearing.","side":"defend","stakes":9400,"lawyer":8700,"base":0.49,"complexity":5,"offer":0.38,"flag":"","aiFit":0.42,"aiTask":"organizing financial records and procedural checklists"},{"id":37,"category":"Family","title":"Contested guardianship filing","description":"A petitioner seeks a temporary guardianship order based on family safety concerns.","side":"claim","stakes":6000,"lawyer":6200,"base":0.55,"complexity":4,"offer":0.44,"flag":"","aiFit":0.26,"aiTask":"organizing financial records and procedural checklists"},{"id":38,"category":"Family","title":"Spousal support arrears","description":"A former spouse claims support arrears; the respondent holds bank records of the disputed payments.","side":"defend","stakes":8900,"lawyer":6900,"base":0.6,"complexity":3,"offer":0.49,"flag":"","aiFit":0.42,"aiTask":"organizing financial records and procedural checklists"},{"id":39,"category":"Family","title":"Property division enforcement","description":"A divorce decree requires an equalization payment that the claimant contends remains outstanding.","side":"claim","stakes":14000,"lawyer":10500,"base":0.58,"complexity":4,"offer":0.43,"flag":"","aiFit":0.42,"aiTask":"organizing financial records and procedural checklists"},{"id":40,"category":"Family","title":"Name change petition","description":"A petitioner faces a contested name-change proceeding with procedural objections.","side":"claim","stakes":2400,"lawyer":2100,"base":0.72,"complexity":2,"offer":0.55,"flag":"","aiFit":0.42,"aiTask":"organizing financial records and procedural checklists"},{"id":41,"category":"Administrative","title":"Professional licensing fine","description":"A licensing board proposes a civil fine based on a disputed inspection report.","side":"defend","stakes":5700,"lawyer":4700,"base":0.5,"complexity":4,"offer":0.48,"flag":"","aiFit":0.78,"aiTask":"tracking deadlines, agency records and forms"},{"id":42,"category":"Administrative","title":"Permit denial appeal","description":"A municipality denies a small-business permit, and the applicant challenges the stated basis.","side":"claim","stakes":7800,"lawyer":6100,"base":0.52,"complexity":4,"offer":0.41,"flag":"","aiFit":0.78,"aiTask":"tracking deadlines, agency records and forms"},{"id":43,"category":"Administrative","title":"Benefits overpayment notice","description":"An agency demands repayment after calculating an alleged benefits overpayment.","side":"defend","stakes":3900,"lawyer":3000,"base":0.56,"complexity":3,"offer":0.53,"flag":"","aiFit":0.85,"aiTask":"tracking deadlines, agency records and forms"},{"id":44,"category":"Administrative","title":"Property tax assessment","description":"A homeowner appeals a property tax valuation contended to exceed comparable assessments.","side":"claim","stakes":5200,"lawyer":3600,"base":0.58,"complexity":2,"offer":0.54,"flag":"","aiFit":0.78,"aiTask":"tracking deadlines, agency records and forms"},{"id":45,"category":"Administrative","title":"Public records fee dispute","description":"A public records office imposes substantial search charges that the requester contends are unlawful.","side":"claim","stakes":1200,"lawyer":1500,"base":0.64,"complexity":2,"offer":0.49,"flag":"","aiFit":0.85,"aiTask":"tracking deadlines, agency records and forms"},{"id":46,"category":"Traffic / misdemeanor","title":"Traffic citation hearing","description":"A motorist contests a traffic citation using dashcam footage and witness testimony.","side":"defend","stakes":650,"lawyer":950,"base":0.58,"complexity":1,"offer":0.62,"flag":"","aiFit":0.4,"aiTask":"tracking notices, hearings and administrative forms"},{"id":47,"category":"Traffic / misdemeanor","title":"Misdemeanor ordinance charge","description":"A respondent disputes a municipal misdemeanor allegation carrying potential consequences beyond a fine.","side":"defend","stakes":2400,"lawyer":3500,"base":0.47,"complexity":4,"offer":0.38,"flag":"criminal","aiFit":0.08,"aiTask":"tracking notices, hearings and administrative forms"},{"id":48,"category":"Traffic / misdemeanor","title":"License suspension appeal","description":"A motorist seeks administrative review of a driver-license suspension.","side":"claim","stakes":3200,"lawyer":3500,"base":0.54,"complexity":4,"offer":0.44,"flag":"","aiFit":0.4,"aiTask":"tracking notices, hearings and administrative forms"},{"id":49,"category":"Traffic / misdemeanor","title":"Disputed municipal citation","description":"A municipality alleges a property owner violated a local property-maintenance ordinance.","side":"defend","stakes":1500,"lawyer":1800,"base":0.57,"complexity":2,"offer":0.53,"flag":"","aiFit":0.4,"aiTask":"tracking notices, hearings and administrative forms"},{"id":50,"category":"Tort","title":"Parking lot collision","description":"An insurer denies liability for damage to a claimant's parked vehicle despite photographs.","side":"claim","stakes":5300,"lawyer":4200,"base":0.58,"complexity":3,"offer":0.51,"flag":"","aiFit":0.3,"aiTask":"building incident timelines and exhibit inventories"},{"id":51,"category":"Aviation","title":"General aviation runway incursion","description":"A training aircraft and a ground vehicle collide during taxi; the aircraft owner seeks repair and lost-use costs.","side":"claim","stakes":92000,"lawyer":24500,"base":0.55,"complexity":5,"offer":0.46,"flag":"","aiFit":0.34,"aiTask":"organizing maintenance records and event timelines"},{"id":52,"category":"Aviation","title":"Wrongful-death crash claim","description":"A family alleges maintenance negligence contributed to a fatal private-aircraft accident. Monetary damages are only part of the loss.","side":"claim","stakes":1800000,"lawyer":85000,"base":0.43,"complexity":5,"offer":0.4,"flag":"high","aiFit":0.22,"aiTask":"organizing maintenance records and event timelines"},{"id":53,"category":"Aviation","title":"Aircraft prebuy inspection dispute","description":"A buyer acquired a used aircraft following an inspection that allegedly missed corrosion behind a structural repair.","side":"claim","stakes":145000,"lawyer":42000,"base":0.5,"complexity":5,"offer":0.43,"flag":"","aiFit":0.34,"aiTask":"organizing maintenance records and event timelines"},{"id":54,"category":"Aviation","title":"Flight instructor liability","description":"A student pilot alleges a flight instructor failed to provide adequate instruction before a ground accident.","side":"defend","stakes":125000,"lawyer":28000,"base":0.56,"complexity":5,"offer":0.47,"flag":"","aiFit":0.34,"aiTask":"organizing maintenance records and event timelines"},{"id":55,"category":"Aviation","title":"Hangar lease termination","description":"An airport authority terminates a tenant's hangar lease despite a disputed renewal clause.","side":"defend","stakes":21500,"lawyer":9800,"base":0.55,"complexity":3,"offer":0.52,"flag":"","aiFit":0.41,"aiTask":"organizing maintenance records and event timelines"},{"id":56,"category":"Aviation","title":"Aircraft engine overhaul warranty","description":"An engine overhaul fails early; the shop disputes whether operation or workmanship caused the failure.","side":"claim","stakes":68000,"lawyer":20000,"base":0.57,"complexity":5,"offer":0.48,"flag":"","aiFit":0.34,"aiTask":"organizing maintenance records and event timelines"},{"id":57,"category":"Aviation","title":"FAA certificate action","description":"An airman contests an FAA certificate-enforcement action. The model treats projected earnings losses as a monetary proxy.","side":"defend","stakes":78000,"lawyer":28000,"base":0.47,"complexity":5,"offer":0.41,"flag":"high","aiFit":0.34,"aiTask":"organizing maintenance records and event timelines"},{"id":58,"category":"Aviation","title":"Drone property-damage collision","description":"A commercial drone damages a rooftop installation, and fault is contested.","side":"defend","stakes":16000,"lawyer":7600,"base":0.57,"complexity":3,"offer":0.5,"flag":"","aiFit":0.22,"aiTask":"organizing maintenance records and event timelines"},{"id":59,"category":"Tort","title":"Pedestrian injury at crosswalk","description":"A pedestrian seeks damages after a driver allegedly failed to yield; fault and injury severity are disputed.","side":"claim","stakes":84000,"lawyer":26000,"base":0.55,"complexity":4,"offer":0.45,"flag":"","aiFit":0.3,"aiTask":"building incident timelines and exhibit inventories"},{"id":60,"category":"Tort","title":"Wrongful death at a worksite","description":"Survivors allege a subcontractor disregarded equipment-safety procedures. Nonfinancial losses cannot be reduced to this model.","side":"claim","stakes":2600000,"lawyer":95000,"base":0.47,"complexity":5,"offer":0.38,"flag":"high","aiFit":0.3,"aiTask":"building incident timelines and exhibit inventories"},{"id":61,"category":"Tort","title":"Medical malpractice diagnosis delay","description":"A patient alleges an avoidable delay in diagnosis caused additional medical treatment and economic losses.","side":"claim","stakes":440000,"lawyer":70000,"base":0.38,"complexity":5,"offer":0.39,"flag":"high","aiFit":0.3,"aiTask":"building incident timelines and exhibit inventories"},{"id":62,"category":"Tort","title":"Dog bite premises dispute","description":"A homeowner is sued following a dog bite; the parties dispute notice, causation, and comparative responsibility.","side":"defend","stakes":18500,"lawyer":11000,"base":0.55,"complexity":3,"offer":0.52,"flag":"","aiFit":0.42,"aiTask":"building incident timelines and exhibit inventories"},{"id":63,"category":"Tort","title":"Product liability battery fire","description":"A household battery pack ignites, damaging the home; maker and retailer dispute the defect theory.","side":"claim","stakes":78000,"lawyer":27000,"base":0.47,"complexity":5,"offer":0.43,"flag":"","aiFit":0.42,"aiTask":"building incident timelines and exhibit inventories"},{"id":64,"category":"Tort","title":"Defamation by online review","description":"A business sues over a negative online review; the reviewer contends the statements were opinion or substantially true.","side":"defend","stakes":38000,"lawyer":18000,"base":0.55,"complexity":5,"offer":0.37,"flag":"","aiFit":0.42,"aiTask":"building incident timelines and exhibit inventories"},{"id":65,"category":"Tort","title":"Privacy invasion by hidden camera","description":"A resident alleges an unauthorized camera recorded private areas of a rental property.","side":"claim","stakes":32000,"lawyer":15000,"base":0.51,"complexity":4,"offer":0.44,"flag":"high","aiFit":0.34,"aiTask":"building incident timelines and exhibit inventories"},{"id":66,"category":"Tort","title":"Slip and fall at grocery store","description":"An insurer denies a claim after a fall; the dispute concerns hazard notice and comparative fault.","side":"claim","stakes":23000,"lawyer":11000,"base":0.54,"complexity":3,"offer":0.52,"flag":"","aiFit":0.42,"aiTask":"building incident timelines and exhibit inventories"},{"id":67,"category":"Employment","title":"Discrimination in promotion","description":"An employee challenges a promotion decision allegedly based on unlawful bias, and the employer cites performance reviews.","side":"claim","stakes":72000,"lawyer":25000,"base":0.47,"complexity":5,"offer":0.43,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":68,"category":"Employment","title":"Retaliation for safety complaint","description":"A worker alleges termination after reporting hazardous conditions; the employer cites attendance records.","side":"claim","stakes":54000,"lawyer":21000,"base":0.52,"complexity":4,"offer":0.47,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":69,"category":"Employment","title":"Independent contractor classification","description":"A platform worker seeks misclassification-related compensation for unpaid benefits and expenses.","side":"claim","stakes":14500,"lawyer":8500,"base":0.53,"complexity":4,"offer":0.48,"flag":"","aiFit":0.89,"aiTask":"summarizing pay records, policies and timelines"},{"id":70,"category":"Employment","title":"Trade secret cease-and-desist","description":"A former worker is accused of taking confidential documents and must decide whether to contest the demand.","side":"defend","stakes":48000,"lawyer":22000,"base":0.51,"complexity":5,"offer":0.41,"flag":"","aiFit":0.82,"aiTask":"summarizing pay records, policies and timelines"},{"id":71,"category":"Family","title":"Civil protection order application","description":"A petitioner seeks a civil protection order after an escalating dispute; safety needs cannot be captured by monetary expected value.","side":"claim","stakes":6500,"lawyer":7500,"base":0.53,"complexity":5,"offer":0.4,"flag":"high","aiFit":0.34,"aiTask":"organizing financial records and procedural checklists"},{"id":72,"category":"Family","title":"Emergency protection order response","description":"A respondent receives an out-of-state protective-order petition and disputes its allegations; counsel quotes $7,500.","side":"defend","stakes":9000,"lawyer":7500,"base":0.49,"complexity":5,"offer":0.41,"flag":"high","aiFit":0.34,"aiTask":"organizing financial records and procedural checklists"},{"id":73,"category":"Family","title":"Elder financial exploitation petition","description":"A family member seeks protective orders over disputed transfers from an elderly relative.","side":"claim","stakes":46000,"lawyer":22000,"base":0.5,"complexity":5,"offer":0.42,"flag":"high","aiFit":0.34,"aiTask":"organizing financial records and procedural checklists"},{"id":74,"category":"Family","title":"Child support recalculation","description":"A respondent disputes the opposing party’s reported income in a proposed child-support adjustment.","side":"defend","stakes":15500,"lawyer":9000,"base":0.56,"complexity":4,"offer":0.49,"flag":"high","aiFit":0.34,"aiTask":"organizing financial records and procedural checklists"},{"id":75,"category":"Probate","title":"Contested will execution","description":"A relative contests a will alleging lack of capacity; the estate proponent defends its authenticity and execution.","side":"defend","stakes":180000,"lawyer":36000,"base":0.51,"complexity":5,"offer":0.45,"flag":"","aiFit":0.67,"aiTask":"creating inventories, timelines and filing checklists"},{"id":76,"category":"Probate","title":"Executor accounting dispute","description":"A beneficiary seeks estate financial records and reimbursement for allegedly improper expenses.","side":"claim","stakes":29000,"lawyer":11500,"base":0.59,"complexity":4,"offer":0.49,"flag":"","aiFit":0.67,"aiTask":"creating inventories, timelines and filing checklists"},{"id":77,"category":"Probate","title":"Partition of inherited house","description":"Co-owners disagree over a buyout and occupancy expenses for inherited real property.","side":"claim","stakes":145000,"lawyer":31000,"base":0.56,"complexity":5,"offer":0.43,"flag":"","aiFit":0.67,"aiTask":"creating inventories, timelines and filing checklists"},{"id":78,"category":"Probate","title":"Trustee removal petition","description":"Beneficiaries allege conflicts of interest and request removal of the trustee.","side":"claim","stakes":94000,"lawyer":27000,"base":0.49,"complexity":5,"offer":0.39,"flag":"","aiFit":0.67,"aiTask":"creating inventories, timelines and filing checklists"},{"id":79,"category":"Environmental","title":"Groundwater contamination claim","description":"A landowner alleges industrial discharge impaired a private well; both parties contest causation and remediation cost.","side":"claim","stakes":180000,"lawyer":44000,"base":0.44,"complexity":5,"offer":0.41,"flag":"","aiFit":0.52,"aiTask":"organizing agency filings and technical records"},{"id":80,"category":"Environmental","title":"Oil well plugging enforcement","description":"A former operator contests a regulatory order and proposed plugging-cost assessment.","side":"defend","stakes":67000,"lawyer":26000,"base":0.5,"complexity":5,"offer":0.43,"flag":"","aiFit":0.52,"aiTask":"organizing agency filings and technical records"},{"id":81,"category":"Environmental","title":"Wetlands permit appeal","description":"A property owner challenges an agency denial of a proposed development permit.","side":"claim","stakes":120000,"lawyer":33000,"base":0.48,"complexity":5,"offer":0.4,"flag":"","aiFit":0.52,"aiTask":"organizing agency filings and technical records"},{"id":82,"category":"Environmental","title":"Odor and noise nuisance","description":"Residents allege a neighboring operation substantially interferes with home use.","side":"claim","stakes":21000,"lawyer":12500,"base":0.54,"complexity":4,"offer":0.46,"flag":"","aiFit":0.52,"aiTask":"organizing agency filings and technical records"},{"id":83,"category":"Environmental","title":"Solar farm easement dispute","description":"A neighboring owner disputes the scope of an easement needed for an energy project.","side":"defend","stakes":83000,"lawyer":27000,"base":0.51,"complexity":5,"offer":0.43,"flag":"","aiFit":0.52,"aiTask":"organizing agency filings and technical records"},{"id":84,"category":"Business","title":"Shareholder inspection demand","description":"A closely held company refuses a minority owner’s request to inspect corporate records.","side":"claim","stakes":33000,"lawyer":14500,"base":0.59,"complexity":4,"offer":0.51,"flag":"","aiFit":0.68,"aiTask":"summarizing agreements and business records"},{"id":85,"category":"Business","title":"Nonpayment under supply agreement","description":"A wholesale buyer fails to pay for several shipments and blames inconsistent product specifications.","side":"claim","stakes":195000,"lawyer":39000,"base":0.55,"complexity":4,"offer":0.48,"flag":"","aiFit":0.68,"aiTask":"summarizing agreements and business records"},{"id":86,"category":"Business","title":"Partnership dissolution valuation","description":"Business partners dispute goodwill and buyout terms under an operating agreement.","side":"claim","stakes":275000,"lawyer":49000,"base":0.48,"complexity":5,"offer":0.43,"flag":"","aiFit":0.68,"aiTask":"summarizing agreements and business records"},{"id":87,"category":"Business","title":"Insurance coverage reservation","description":"An insurer reserves rights and the policyholder disputes a policy exclusion relating to a property loss.","side":"claim","stakes":98000,"lawyer":29500,"base":0.53,"complexity":5,"offer":0.45,"flag":"","aiFit":0.68,"aiTask":"summarizing agreements and business records"},{"id":88,"category":"Business","title":"Commercial lease guarantee","description":"An individual guarantor is sued after a commercial tenant closes and the landlord relets late.","side":"defend","stakes":115000,"lawyer":24000,"base":0.52,"complexity":4,"offer":0.48,"flag":"","aiFit":0.75,"aiTask":"summarizing agreements and business records"},{"id":89,"category":"Technology","title":"AI-generated copyright dispute","description":"A creator alleges unauthorized reproduction in a commercial campaign; a small business disputes protectability and copying.","side":"defend","stakes":85000,"lawyer":31000,"base":0.48,"complexity":5,"offer":0.4,"flag":"","aiFit":0.77,"aiTask":"organizing logs, records and correspondence"},{"id":90,"category":"Technology","title":"Ransomware vendor negligence","description":"A client seeks damages after a managed-service-provider security lapse and a contested cyber incident.","side":"defend","stakes":235000,"lawyer":56000,"base":0.45,"complexity":5,"offer":0.42,"flag":"","aiFit":0.77,"aiTask":"organizing logs, records and correspondence"},{"id":91,"category":"Technology","title":"Data breach notification claim","description":"A customer alleges a company failed to safeguard account data; causation and measurable loss are disputed.","side":"claim","stakes":24000,"lawyer":13000,"base":0.49,"complexity":4,"offer":0.46,"flag":"","aiFit":0.77,"aiTask":"organizing logs, records and correspondence"},{"id":92,"category":"Technology","title":"Software license audit demand","description":"A software vendor seeks back fees following an audit, and the licensee disputes the contract interpretation.","side":"defend","stakes":68000,"lawyer":23000,"base":0.52,"complexity":5,"offer":0.46,"flag":"","aiFit":0.77,"aiTask":"organizing logs, records and correspondence"},{"id":93,"category":"Technology","title":"AI résumé screening bias","description":"An applicant claims an automated hiring screen produced discriminatory exclusion; evidence access is limited.","side":"claim","stakes":42000,"lawyer":20000,"base":0.43,"complexity":5,"offer":0.41,"flag":"","aiFit":0.77,"aiTask":"organizing logs, records and correspondence"},{"id":94,"category":"Administrative","title":"Disability benefits reconsideration","description":"An agency denies a disability application, and the claimant seeks review of medical records and eligibility findings.","side":"claim","stakes":24000,"lawyer":11000,"base":0.53,"complexity":5,"offer":0.44,"flag":"high","aiFit":0.34,"aiTask":"tracking deadlines, agency records and forms"},{"id":95,"category":"Administrative","title":"School disciplinary appeal","description":"A student challenges a disciplinary finding with significant educational consequences beyond monetary damages.","side":"claim","stakes":18000,"lawyer":12500,"base":0.49,"complexity":4,"offer":0.42,"flag":"high","aiFit":0.34,"aiTask":"tracking deadlines, agency records and forms"},{"id":96,"category":"Criminal / traffic","title":"DUI misdemeanor charge","description":"A defendant faces a misdemeanor DUI charge and disputes the stop and test evidence; liberty and license stakes are excluded.","side":"defend","stakes":9800,"lawyer":9000,"base":0.46,"complexity":5,"offer":0.39,"flag":"criminal","aiFit":0.08,"aiTask":"finding procedural information, not advising on defense or pleas"},{"id":97,"category":"Criminal / traffic","title":"Criminal trespass charge","description":"A respondent faces a misdemeanor trespass allegation arising from an ambiguous property boundary.","side":"defend","stakes":5500,"lawyer":5200,"base":0.53,"complexity":4,"offer":0.45,"flag":"criminal","aiFit":0.08,"aiTask":"finding procedural information, not advising on defense or pleas"},{"id":98,"category":"Criminal / traffic","title":"Shoplifting misdemeanor charge","description":"A retailer alleges shoplifting; the accused disputes intent and identification. Conviction carries nonmonetary consequences.","side":"defend","stakes":4700,"lawyer":5500,"base":0.51,"complexity":4,"offer":0.45,"flag":"criminal","aiFit":0.08,"aiTask":"finding procedural information, not advising on defense or pleas"},{"id":99,"category":"Consumer","title":"Vehicle lemon-law claim","description":"A consumer buyer seeks rescission after repeated repairs and unsuccessful warranty fixes on a new vehicle.","side":"claim","stakes":42000,"lawyer":14500,"base":0.56,"complexity":4,"offer":0.49,"flag":"","aiFit":0.98,"aiTask":"organizing receipts, records and dispute letters"},{"id":100,"category":"Housing","title":"Mobile home park fee dispute","description":"A resident association disputes new charges imposed without the notice required by lease terms.","side":"claim","stakes":4300,"lawyer":3500,"base":0.6,"complexity":3,"offer":0.5,"flag":"","aiFit":0.96,"aiTask":"organizing notices, leases and rent ledgers"}];
+const CASES=window.KASO_CASES||[];
+const TIERS=window.KASO_CASE_TIERS||{};
 const $=id=>document.getElementById(id);
 const money=n=>`${n<0?'−':''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
 const pct=n=>`${Math.round(100*n)}%`;
@@ -1245,7 +1249,9 @@ function sharePricedOut(retainerPlusFiling){
 function drawEmpiricalOpponent(s){
   const u=getRandom();
   let lawyerProb;
-  if(s.flag==='criminal'||s.category==='Criminal / traffic'||s.category==='Traffic / misdemeanor'){
+  if(s.category==='Appellate / Constitutional'||s.tier==='appellate_scotus'){
+    lawyerProb = s.side==='defend' ? 0.99 : 0.72;
+  } else if(s.flag==='criminal'||s.category==='Criminal / traffic'||s.category==='Traffic / misdemeanor'){
     lawyerProb = s.side==='defend' ? 0.94 : 0.82;
   } else if(s.stakes < 5000){
     lawyerProb = s.side==='defend' ? 0.76 : 0.13; // NCSC Table 11 small claims
@@ -1268,6 +1274,7 @@ function drawEmpiricalOpponent(s){
       Overall plaintiff win = 56.4% (65.7% bench, 53.2% jury). */
 function bjsPlaintiffWinRate(s){
   const t=s.title.toLowerCase();
+  if(s.category==='Appellate / Constitutional') return 0.280; // Appellate reversal / certiorari grant baseline
   if(t.includes('malpractice')) return 0.227;          // BJS Table 5: medical malpractice 22.7%
   if(t.includes('product liability')||t.includes('battery fire')) return 0.196; // BJS Table 5: product liability 19.6%
   if(t.includes('slip and fall')||t.includes('premises')) return 0.384;         // BJS Table 5: premises liability 38.4%
@@ -1291,7 +1298,7 @@ function empiricalBaseMerit(s){
   return clamp(0.50*sideAdjustedBjs + 0.50*s.base, 0.14, 0.84);
 }
 
-let state=null, choice=0, animating=false, activeCat='All';
+let state=null, choice=0, animating=false, activeCat='All', activeTier='all';
 const labels={
   solo:'DIY Pro Se (Manual)',
   ai:'DIY Pro Se + AI',
@@ -1316,11 +1323,33 @@ function filingFeeFor(s){
 
 /* Interactive Scenario Browser on Landing */
 function initBrowser(){
-  const cats=['All',...new Set(CASES.map(c=>c.category))];
+  const tierDefs=[
+    {id:'all', label:`All (${CASES.length})`},
+    {id:'nonstarter', label:`T0 Non-Starters (${CASES.filter(c=>c.tier==='nonstarter').length})`},
+    {id:'small_claims', label:`T1 Small Claims (${CASES.filter(c=>c.tier==='small_claims').length})`},
+    {id:'missing_middle', label:`T2 Missing Middle (${CASES.filter(c=>c.tier==='missing_middle').length})`},
+    {id:'federal_complex', label:`T3 Federal/Complex (${CASES.filter(c=>c.tier==='federal_complex').length})`},
+    {id:'appellate_scotus', label:`T4 Appellate/SCOTUS (${CASES.filter(c=>c.tier==='appellate_scotus').length})`}
+  ];
+  const tPills=$('tierPills');
+  if(tPills){
+    tPills.replaceChildren();
+    tierDefs.forEach(td=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='cat-pill'+(td.id===activeTier?' active':'');
+      b.textContent=td.label;
+      b.addEventListener('click',()=>{activeTier=td.id;initBrowser();});
+      tPills.appendChild(b);
+    });
+  }
+  const tierList=activeTier==='all'?CASES:CASES.filter(c=>c.tier===activeTier);
+  const cats=['All',...new Set(tierList.map(c=>c.category))];
+  if(!cats.includes(activeCat))activeCat='All';
   const pills=$('catPills');
   pills.replaceChildren();
   cats.forEach(cat=>{
-    const count=cat==='All'?CASES.length:CASES.filter(c=>c.category===cat).length;
+    const count=cat==='All'?tierList.length:tierList.filter(c=>c.category===cat).length;
     const btn=document.createElement('button');
     btn.type='button';
     btn.className='cat-pill'+(cat===activeCat?' active':'');
@@ -1328,7 +1357,7 @@ function initBrowser(){
     btn.addEventListener('click',()=>{activeCat=cat;initBrowser();});
     pills.appendChild(btn);
   });
-  const list=activeCat==='All'?CASES:CASES.filter(c=>c.category===activeCat);
+  const list=activeCat==='All'?tierList:tierList.filter(c=>c.category===activeCat);
   $('browserCount').textContent=`Showing ${list.length} of ${CASES.length} scenarios`;
   const sel=$('casePicker');
   const prevVal=Number(sel.value)||1;
@@ -1336,7 +1365,7 @@ function initBrowser(){
   list.forEach(c=>{
     const opt=document.createElement('option');
     opt.value=String(c.id);
-    opt.textContent=`#${String(c.id).padStart(3,'0')} · [${c.category}] ${c.title} — ${money(c.stakes)} stakes`;
+    opt.textContent=`${c.code||'#'+String(c.id).padStart(3,'0')} · [${c.docket||c.category}] ${c.title} — ${money(c.stakes)} stakes`;
     sel.appendChild(opt);
   });
   if(list.some(c=>c.id===prevVal))sel.value=String(prevVal);
@@ -1346,15 +1375,23 @@ function initBrowser(){
 function updatePreview(){
   const id=Number($('casePicker').value)||1;
   const s=CASES.find(c=>c.id===id)||CASES[0];
+  if(!s)return;
+  const code=s.code||`#${String(s.id).padStart(3,'0')}`;
   const req=s.lawyer+filingFeeFor(s);
-  $('prevTitle').textContent=s.title;
-  $('prevMeta').textContent=`${s.category} · ${s.side==='claim'?'CLAIMANT':'RESPONDENT'} · Complexity ${s.complexity}/5`;
+  $('prevTitle').textContent=`${code} · ${s.title}`;
+  $('prevMeta').textContent=`${s.docket||s.category} · ${s.side==='claim'?'CLAIMANT':'RESPONDENT'} · Complexity ${s.complexity}/5`;
   $('prevDesc').textContent=s.description;
   $('prevStakes').textContent=money(s.stakes);
   $('prevLawyer').textContent=money(s.lawyer);
   $('prevBase').textContent=pct(empiricalBaseMerit(s));
   $('prevLockout').textContent=pct(sharePricedOut(req))+' of U.S.';
-  $('startSelected').textContent=`Run Scenario #${String(s.id).padStart(3,'0')} →`;
+  $('startSelected').textContent=`Run Scenario ${code} →`;
+  const tm=TIERS[s.tier];
+  if($('prevTierTag'))$('prevTierTag').textContent=tm?`${tm.short} · ${tm.share}`.toUpperCase():String(s.tier||'').toUpperCase();
+  if($('prevSurfaceLink')){
+    $('prevSurfaceLink').href=`./surface.html?case=${s.id}`;
+    $('prevSurfaceLink').textContent=`Inspect ${code} in 3D Volumetric Hypercube ↗`;
+  }
 }
 
 function newCase(forcedCase){
@@ -1380,7 +1417,8 @@ function newCase(forcedCase){
   };
   choice=0;
 
-  $('category').textContent=s.category+'  ·  '+(s.side==='claim'?'CLAIMANT':'RESPONDENT');
+  if($('navSurface'))$('navSurface').href=`./surface.html?case=${s.id}`;
+  $('category').textContent=(s.code?s.code+'  ·  ':'')+(s.docket||s.category)+'  ·  '+(s.side==='claim'?'CLAIMANT':'RESPONDENT');
   $('caseTitle').textContent=s.title;
   $('caseDesc').textContent=s.description;
   $('stakes').textContent=money(s.stakes);
@@ -1396,7 +1434,7 @@ function newCase(forcedCase){
   }[state.opponent])+'.';
   $('caseAiFit').textContent=`AI task fit: ${fitBand(s.aiFit)} (${s.aiTask}).`;
 
-  const caution=['Family','Traffic / misdemeanor','Criminal / traffic','Aviation','Tort'].includes(s.category)||!!s.flag;
+  const caution=['Family','Traffic / misdemeanor','Criminal / traffic','Aviation','Tort','Appellate / Constitutional'].includes(s.category)||!!s.flag;
   $('caseCaution').classList.toggle('hidden',!caution);
   if(caution){
     $('caseCaution').textContent=s.flag==='criminal'||s.category==='Traffic / misdemeanor'||s.category==='Criminal / traffic'
@@ -2229,8 +2267,14 @@ $('presentHome').addEventListener('click',()=>show('landing'));
 
 initBrowser();
 const bootArgs=new URLSearchParams(location.search);
-if(bootArgs.has('play'))newCase(parseInt(bootArgs.get('case'),10));
-else if(bootArgs.has('case'))newCase(parseInt(bootArgs.get('case'),10));
+if(bootArgs.has('play')||bootArgs.has('case')){
+  const bootId=parseInt(bootArgs.get('case'),10);
+  if(Number.isInteger(bootId)&&bootId>=1&&bootId<=CASES.length){
+    $('casePicker').value=String(bootId);
+    updatePreview();
+  }
+  newCase(bootId);
+}
 else if(bootArgs.has('present'))show('presenter');
 </script>
 </body>
