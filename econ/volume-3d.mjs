@@ -39,7 +39,8 @@ uniform float uSliceGlow;
 uniform int uActiveCutAxis; // 0=X, 1=Y, 2=Z, -1=none
 
 vec2 intersectBox(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax) {
-  vec3 invR = 1.0 / (abs(rd) < vec3(1e-6) ? sign(rd + 1e-6) * 1e-6 : rd);
+  vec3 safeRd = mix(rd, vec3(1e-6), lessThan(abs(rd), vec3(1e-6)));
+  vec3 invR = 1.0 / safeRd;
   vec3 tbot = invR * (bmin - ro);
   vec3 ttop = invR * (bmax - ro);
   vec3 tmin = min(ttop, tbot);
@@ -93,7 +94,7 @@ void main() {
   if (onCutFace && uSliceGlow > 0.01) {
     vec4 cutVox = texture(uVolume, uvwEntry);
     vec4 s0 = texture(uScalar, uvwEntry);
-    float eps = 1.0 / 28.0;
+    float eps = 1.0 / 36.0;
     float gx = texture(uScalar, clamp(uvwEntry + vec3(eps,0,0), 0.0, 1.0)).x - texture(uScalar, clamp(uvwEntry - vec3(eps,0,0), 0.0, 1.0)).x;
     float gy = texture(uScalar, clamp(uvwEntry + vec3(0,eps,0), 0.0, 1.0)).x - texture(uScalar, clamp(uvwEntry - vec3(0,eps,0), 0.0, 1.0)).x;
     float gz = texture(uScalar, clamp(uvwEntry + vec3(0,0,eps), 0.0, 1.0)).x - texture(uScalar, clamp(uvwEntry - vec3(0,0,eps), 0.0, 1.0)).x;
@@ -111,11 +112,12 @@ void main() {
     accumAlpha += faceAlpha;
   }
 
-  const int STEPS = 68;
+  const int STEPS = 92;
   float span = max(0.001, tEnd - tStart);
   float dt = span / float(STEPS);
   float jitter = ign(gl_FragCoord.xy) * dt;
-  float densityScale = uDensity * 3.1;
+  float densityScale = uDensity * 3.35;
+  float eps3 = 1.0 / 34.0;
 
   for (int i = 0; i < STEPS; i++) {
     if (accumAlpha > 0.965) break;
@@ -126,10 +128,17 @@ void main() {
     if (any(lessThan(uvw, uCutMin)) || any(greaterThan(uvw, uCutMax))) continue;
 
     vec4 samp = texture(uVolume, uvw);
-    float a = 1.0 - exp(-samp.a * densityScale * dt * 3.2);
-    // Subtle top-front studio rim shading
-    float shade = 0.82 + 0.28 * uvw.z + 0.10 * uvw.x;
-    vec3 col = samp.rgb * shade;
+    // Detect internal regime boundary transitions so interior shells glow subtly in translucent glass
+    float rC = texture(uScalar, uvw).x;
+    float rX = texture(uScalar, clamp(uvw + vec3(eps3, 0.0, 0.0), 0.0, 1.0)).x;
+    float rY = texture(uScalar, clamp(uvw + vec3(0.0, eps3, 0.0), 0.0, 1.0)).x;
+    float rZ = texture(uScalar, clamp(uvw + vec3(0.0, 0.0, eps3), 0.0, 1.0)).x;
+    float shellEdge = clamp(length(vec3(rX - rC, rY - rC, rZ - rC)) * 3.2, 0.0, 0.45);
+
+    float localDensity = samp.a + shellEdge * 0.28;
+    float a = 1.0 - exp(-localDensity * densityScale * dt * 3.4);
+    float shade = 0.84 + 0.24 * uvw.z + 0.08 * uvw.x;
+    vec3 col = mix(samp.rgb * shade, vec3(0.98, 0.97, 0.94), shellEdge * 0.34);
 
     accumColor += (1.0 - accumAlpha) * col * a;
     accumAlpha += (1.0 - accumAlpha) * a;
@@ -288,7 +297,7 @@ export function createVolumeViewer({
   onProbeChange,
   onHoverCase
 }) {
-  const N = 26; // 26^3 = 17,576 voxels -> <10ms bake on phones, trilinear smooth in GPU
+  const N = 36; // 36^3 = 46,656 trilinear voxels -> smooth translucent iso-shells
   const volBytes = new Uint8Array(N * N * N * 4);
   const scalarBytes = new Uint8Array(N * N * N * 4);
   const regimeCounts = {outside: 0, diy: 0, ai: 0, limited: 0, full: 0, tie: 0};
@@ -301,8 +310,8 @@ export function createVolumeViewer({
     density: 0.62,
     sliceGlow: 0.82,
     carveNonStarters: true,
-    showPins: true,
-    showCloud: true,
+    showPins: false,
+    showCloud: false,
     tierFilter: 'all',
     cutAxis: 'y',
     cutX: [0, 1],
@@ -443,29 +452,38 @@ export function createVolumeViewer({
 
           let rgb, alpha;
           if (mode === 'regime') {
-            rgb = (ROUTES[res.winner] || ROUTES.outside).hex;
-            alpha = res.winner === 'outside'
-              ? (carveNF ? 0.045 : 0.28)
-              : (0.48 + 0.36 * Math.abs(res.evNormalized));
+            const base = (ROUTES[res.winner] || ROUTES.outside).hex;
+            if (res.winner === 'outside') {
+              rgb = [0.22, 0.25, 0.32];
+              alpha = carveNF ? (0.015 + 0.025 * res.survivalProb) : 0.14;
+            } else {
+              const glow = range((res.evNormalized + 0.15) * 0.55 + res.survivalProb * 0.35, 0, 1);
+              rgb = [
+                base[0] * (0.72 + 0.32 * glow) + 0.10 * glow,
+                base[1] * (0.72 + 0.32 * glow) + 0.12 * glow,
+                base[2] * (0.72 + 0.32 * glow) + 0.10 * glow
+              ];
+              alpha = 0.14 + 0.34 * Math.abs(res.evNormalized) + 0.28 * res.survivalProb;
+            }
           } else if (mode === 'ev') {
             rgb = divergeRamp(res.evNormalized);
             alpha = res.winner === 'outside' && carveNF
-              ? 0.06
-              : (0.28 + 0.62 * Math.abs(res.evNormalized));
+              ? 0.03
+              : (0.14 + 0.66 * Math.abs(res.evNormalized));
           } else if (mode === 'survival') {
             rgb = thermalRamp(res.survivalProb);
             alpha = res.winner === 'outside' && carveNF
-              ? 0.05
-              : (0.20 + 0.72 * res.survivalProb);
+              ? 0.025
+              : (0.12 + 0.72 * res.survivalProb);
           } else if (mode === 'readiness') {
             rgb = thermalRamp(res.ownReady);
             const aboveGate = res.ownReady >= (overrides.t ?? s.t ?? 0.45);
-            alpha = aboveGate ? (0.42 + 0.48 * res.ownReady) : (carveNF ? 0.08 : 0.24);
+            alpha = aboveGate ? (0.28 + 0.54 * res.ownReady) : (carveNF ? 0.04 : 0.18);
           } else {
             // zopa
             const zNorm = Math.tanh(res.zopa / Math.max(450, (overrides.j ?? s.j ?? 4000) * 0.35));
             rgb = divergeRamp(zNorm);
-            alpha = 0.30 + 0.58 * Math.abs(zNorm);
+            alpha = 0.18 + 0.62 * Math.abs(zNorm);
           }
 
           volBytes[ptr]     = Math.round(range(rgb[0], 0, 1) * 255);
@@ -545,8 +563,9 @@ export function createVolumeViewer({
     const {w, h, dpr, pw, ph} = hudDim;
     const eye = cameraEye(cam);
     const target = [cam.panX, cam.panY, 0];
-    // Prevent gimbal singularity near pitch = +-90 deg
-    const up = Math.abs(cam.pitch) > 1.42 ? [Math.sin(cam.yaw), -Math.cos(cam.yaw), 0] : [0, 0, 1];
+    // Prevent gimbal singularity near pitch = +-90 deg while keeping screen-up continuous
+    const sgn = cam.pitch >= 0 ? 1 : -1;
+    const up = Math.abs(cam.pitch) > 1.45 ? [-sgn * Math.sin(cam.yaw), sgn * Math.cos(cam.yaw), 0] : [0, 0, 1];
     const view = mat4LookAt(eye, target, up);
     const proj = mat4Perspective(36 * Math.PI / 180, w / h, 0.15, 14.0);
     const vp = mat4Mul(proj, view);
@@ -594,31 +613,36 @@ export function createVolumeViewer({
   }
 
   function drawFallbackIsometric(ctx, vp, w, h) {
-    const step = 3;
-    const pts = [];
-    for (let iz = 0; iz < N; iz += step) {
-      const uz = iz / (N - 1);
-      if (uz < config.cutZ[0] || uz > config.cutZ[1]) continue;
-      for (let iy = 0; iy < N; iy += step) {
-        const uy = iy / (N - 1);
-        if (uy < config.cutY[0] || uy > config.cutY[1]) continue;
-        for (let ix = 0; ix < N; ix += step) {
-          const ux = ix / (N - 1);
-          if (ux < config.cutX[0] || ux > config.cutX[1]) continue;
+    // Software fallback if WebGL2 unavailable: smooth translucent Z-planes (never circle grids)
+    const sliceSteps = 10;
+    const grid = 14;
+    const zMin = config.cutZ[0], zMax = config.cutZ[1];
+    for (let sIdx = 0; sIdx < sliceSteps; sIdx++) {
+      const uz = zMin + (zMax - zMin) * ((sIdx + 0.5) / sliceSteps);
+      const iz = Math.min(N - 1, Math.max(0, Math.round(uz * (N - 1))));
+      for (let iyStep = 0; iyStep < grid; iyStep++) {
+        const uy0 = config.cutY[0] + (config.cutY[1] - config.cutY[0]) * (iyStep / grid);
+        const uy1 = config.cutY[0] + (config.cutY[1] - config.cutY[0]) * ((iyStep + 1) / grid);
+        const iy = Math.min(N - 1, Math.max(0, Math.round(((uy0 + uy1) * 0.5) * (N - 1))));
+        for (let ixStep = 0; ixStep < grid; ixStep++) {
+          const ux0 = config.cutX[0] + (config.cutX[1] - config.cutX[0]) * (ixStep / grid);
+          const ux1 = config.cutX[0] + (config.cutX[1] - config.cutX[0]) * ((ixStep + 1) / grid);
+          const ix = Math.min(N - 1, Math.max(0, Math.round(((ux0 + ux1) * 0.5) * (N - 1))));
           const idx = ((iz * N + iy) * N + ix) * 4;
-          const a = volBytes[idx + 3] / 255;
-          if (a < 0.08) continue;
-          const p = projectWorld(vp, ux - 0.5, uy - 0.5, uz - 0.5, w, h);
-          if (p) pts.push({p, r: volBytes[idx], g: volBytes[idx+1], b: volBytes[idx+2], a});
+          const a = (volBytes[idx + 3] / 255) * config.density * 0.42;
+          if (a < 0.03) continue;
+          const p0 = projectWorld(vp, ux0 - 0.5, uy0 - 0.5, uz - 0.5, w, h);
+          const p1 = projectWorld(vp, ux1 - 0.5, uy0 - 0.5, uz - 0.5, w, h);
+          const p2 = projectWorld(vp, ux1 - 0.5, uy1 - 0.5, uz - 0.5, w, h);
+          const p3 = projectWorld(vp, ux0 - 0.5, uy1 - 0.5, uz - 0.5, w, h);
+          if (!p0 || !p1 || !p2 || !p3) continue;
+          ctx.fillStyle = `rgba(${volBytes[idx]},${volBytes[idx + 1]},${volBytes[idx + 2]},${Math.min(0.65, a)})`;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+          ctx.closePath();
+          ctx.fill();
         }
       }
-    }
-    pts.sort((a, b) => b.p.depth - a.p.depth);
-    for (const item of pts) {
-      ctx.fillStyle = `rgba(${item.r},${item.g},${item.b},${Math.min(0.75, item.a * config.density)})`;
-      ctx.beginPath();
-      ctx.arc(item.p.x, item.p.y, Math.max(3, 14 / item.p.w), 0, Math.PI * 2);
-      ctx.fill();
     }
   }
 
@@ -687,7 +711,7 @@ export function createVolumeViewer({
       {from: [-0.5,-0.5,-0.5], to: [-0.5,-0.5,0.5], labelPos: [-0.56,-0.56,0.57], color: '#eab308', code: 'Z', meta: zMeta}
     ];
 
-    ctx.font = '600 11px "JetBrains Mono", "IBM Plex Mono", monospace';
+    ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
     for (const ax of axesSpec) {
       const p0 = projectWorld(vp, ...ax.from, w, h);
       const p1 = projectWorld(vp, ...ax.to, w, h);
@@ -704,7 +728,7 @@ export function createVolumeViewer({
           const tp = projectWorld(vp, tx, ty, tz, w, h);
           if (tp && (u === 0 || u === 1)) {
             ctx.fillStyle = 'rgba(242,240,234,0.68)';
-            ctx.font = '500 9.5px "JetBrains Mono", "IBM Plex Mono", monospace';
+            ctx.font = '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
             ctx.textAlign = 'center';
             ctx.fillText(ax.meta.fmt(unitToAxis(ax.meta.id, u)), tp.x, tp.y + (ax.code === 'Z' && u === 1 ? -8 : 13));
           }
@@ -713,7 +737,7 @@ export function createVolumeViewer({
       const lp = projectWorld(vp, ...ax.labelPos, w, h);
       if (lp) {
         const tag = `${ax.code} · ${ax.meta.short}`;
-        ctx.font = '700 10.5px "Space Grotesk", "Source Sans 3", sans-serif';
+        ctx.font = '700 10.5px "IBM Plex Sans", system-ui, sans-serif';
         const tw = ctx.measureText(tag).width + 12;
         const bx = range(lp.x - tw / 2, 6, w - tw - 6);
         const by = range(lp.y - 9, 6, h - 22);
@@ -798,7 +822,7 @@ export function createVolumeViewer({
 
       if (isSelected || isHover) {
         const label = `${pin.c.code} ${pin.c.title}`;
-        ctx.font = '600 10.5px "Space Grotesk", sans-serif';
+        ctx.font = '600 10.5px "IBM Plex Sans", sans-serif';
         const tw = Math.min(260, ctx.measureText(label).width + 14);
         const lx = range(pin.p.x - tw / 2, 6, w - tw - 6);
         const ly = pin.p.y - 26 < 8 ? pin.p.y + 10 : pin.p.y - 25;
@@ -943,7 +967,7 @@ export function createVolumeViewer({
     // Axis ticks & header caption
     const uMeta = VOLUME_AXES[uAx], vMeta = VOLUME_AXES[vAx], fMeta = VOLUME_AXES[fixedAx];
     ctx.fillStyle = '#d6d3c9';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`TOMOGRAM @ ${fMeta.short} = ${fMeta.fmt(fixedVal)}`, padL, 13);
 
@@ -1025,10 +1049,13 @@ export function createVolumeViewer({
       const dx = cur.x - prev.x;
       const dy = cur.y - prev.y;
       if (e.shiftKey) {
-        cam.panX = range(cam.panX - dx * 0.0022, -0.6, 0.6);
-        cam.panY = range(cam.panY + dy * 0.0022, -0.6, 0.6);
+        const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
+        const sinP = Math.sin(cam.pitch);
+        const panScale = 0.0018 * cam.dist;
+        cam.panX = range(cam.panX + (-dx * cosY - dy * sinY * sinP) * panScale, -0.6, 0.6);
+        cam.panY = range(cam.panY + (-dx * sinY + dy * cosY * sinP) * panScale, -0.6, 0.6);
       } else {
-        cam.yaw += dx * 0.0085;
+        cam.yaw -= dx * 0.0085;
         cam.pitch = range(cam.pitch + dy * 0.0075, -1.48, 1.48);
       }
       requestRender();

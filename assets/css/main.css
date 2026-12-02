@@ -1,7 +1,7 @@
 /* ==========================================================================
    kaso.law — "EUROMODE" SWISS ARCHITECTURAL & EMPIRICAL DESIGN SYSTEM
    Aesthetic: Zurich / Basel Editorial Grid + Leica/CERN Anodized Instruments
-   Typography: Space Grotesk (Display & UI), Source Serif 4 (Prose), JetBrains Mono
+   Typography: IBM Plex Sans (Display & UI), IBM Plex Serif (Prose), IBM Plex Mono
    Zero rounded SaaS card clichés · Exposed 1px structural rules · Tabular numerals
    ========================================================================== */
 
@@ -37,10 +37,26 @@
   --text-muted: #555963;
   --border-color: #c8c4b8;
   --accent-green: #0d7a5f;
-  --font-main: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-main: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.math-var, var.m {
+  font-family: "KaTeX_Math", "STIX Two Math", "Cambria Math", "IBM Plex Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+var.m sub, var.m sup {
+  font-style: normal;
+  font-size: 0.74em;
+  line-height: 0;
+}
+
+.katex {
+  font-size: 1.03em;
 }
 
 *, *::before, *::after {

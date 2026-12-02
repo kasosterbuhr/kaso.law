@@ -82,11 +82,26 @@ function registerField(key, inputs) {
   fields.set(key, existing.concat(inputs));
 }
 
+function fmtMathHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\b(H_O|A_O|q_P|q_D|K_P|K_D|C_C|C_O|A\*)\b/g, m => {
+      if (m === 'A*') return '<var class="m">A<sup>*</sup></var>';
+      const [base, sub] = m.split('_');
+      return `<var class="m">${base}<sub>${sub}</sub></var>`;
+    })
+    .replace(/\(([HABJTqκσλrαβγ])\)/g, '(<var class="m">$1</var>)')
+    .replace(/([HABJTαβγ])\s*=\s*/g, '<var class="m">$1</var> = ');
+}
+
 function addControl(host, key, label, hint, options) {
   const hostEl = byId(host);
   if (!hostEl) return;
   const wrap = element('div', undefined, 'control');
-  const caption = element('label', label);
+  const caption = document.createElement('label');
+  caption.innerHTML = fmtMathHtml(label);
   const uid = host + '-input-' + key;
   caption.htmlFor = uid;
   wrap.append(caption);
@@ -128,24 +143,25 @@ function addControl(host, key, label, hint, options) {
   registerField(key, inputs);
 }
 
-// Populate controls for Sections 01–06
+// Populate controls for Sections 01–06 (surface-morphing parameters first!)
+addControl('cap-controls', 'gamma', 'Skill × AI interaction (γ)', '−0.20 substitution · 0 neutral · +0.20 complementarity');
+addControl('cap-controls', 'beta', 'AI substitution lift (β)', 'Default 0.25');
+addControl('cap-controls', 'alpha', 'Skill weight (α)', 'Default 0.55');
+addControl('cap-controls', 't', 'Readiness threshold (T)', 'Default 0.45');
 addControl('cap-controls', 'h', 'Baseline skill (H)', '0–1 index (claimant default 0.40)');
 addControl('cap-controls', 'a', 'Usable AI (A)', '0–1 index (default 0.50)');
-addControl('cap-controls', 'alpha', 'Skill weight (α)', 'Default 0.55');
-addControl('cap-controls', 'beta', 'AI substitution lift (β)', 'Default 0.25');
-addControl('cap-controls', 'gamma', 'Skill × AI interaction (γ)', '−0.20 substitution · 0 neutral · +0.20 complementarity');
-addControl('cap-controls', 't', 'Readiness threshold (T)', 'Default 0.45');
 
-addControl('core-controls', 'a', 'Usable AI (A)', '0–1 index for modeled task');
-addControl('core-controls', 'b', 'Available liquid cash B ($)');
+addControl('core-controls', 'j', 'Modeled stakes (J) $');
+addControl('core-controls', 'full', 'Full counsel retainer ($)');
+addControl('core-controls', 'limited', 'Rule 115A review fee ($)');
+addControl('core-controls', 't', 'Readiness threshold (T)');
 addControl('core-controls', 'h', 'Baseline skill (H)', '0–1 index for modeled task');
+addControl('core-controls', 'a', 'Usable AI (A)', '0–1 index for modeled task');
+addControl('core-controls', 'b', 'Available liquid cash (B) $');
 addControl('core-controls', 'role', 'Modeled posture', null, [['claim','Prospective claimant'],['defend','Involuntary respondent / defendant']]);
-addControl('case-controls', 't', 'Readiness threshold (T)');
-addControl('case-controls', 'j', 'Modeled stakes J ($)');
+
 addControl('case-controls', 'q', 'Assumed collection belief (q)', '0–1 illustrative parameter.');
 addControl('case-controls', 'exposure', 'Default exposure without response ($)', 'Used in respondent posture.');
-addControl('case-controls', 'limited', 'Cash for limited-scope review ($)');
-addControl('case-controls', 'full', 'Cash for full representation ($)');
 addControl('advanced-controls', 'mode', 'How readiness enters modeled value', null, [['paper','Paper: readiness opens routes'],['ratio','Experiment: relative readiness ratio'],['difference','Experiment: readiness point difference']]);
 addControl('advanced-controls', 'r', 'Contest strength (r)', 'Zero restores baseline q.');
 addControl('advanced-controls', 'verify', 'Verification friction weight (κ)');
@@ -155,11 +171,11 @@ addControl('opponent-controls', 'ao', 'Opponent usable AI (A_O)');
 addControl('opponent-controls', 'ho', 'Opponent baseline skill (H_O)');
 
 for (const [key, label] of [
-  ['sj','Modeled claim stakes J ($)'],
+  ['sj','Modeled claim stakes (J) $'],
   ['qp','Claimant belief (q_P)'],
   ['qd','Defense belief (q_D)'],
-  ['kp','Claimant remaining trial cost K_P ($)'],
-  ['kd','Defense remaining trial cost K_D ($)'],
+  ['kp','Claimant remaining trial cost (K_P) $'],
+  ['kd','Defense remaining trial cost (K_D) $'],
   ['sp','Claimant separate settlement cost ($)'],
   ['sd','Defense separate settlement cost ($)']
 ]) addControl('settle-controls', key, label);
@@ -180,6 +196,9 @@ function fullHyperState() {
   return {
     ...state,
     ...extraState,
+    // Keep opponent AI responsive inside the 3D volumetric field even on default page load
+    mode: state.mode === 'paper' ? 'ratio' : state.mode,
+    r: state.r > 0 ? state.r : 0.45,
     // Keep j / full / exposure un-clamped when high-tier cases (>100k) are loaded
     j: activeCase && state.j === Math.min(100000, activeCase.stakes) ? activeCase.stakes : state.j,
     full: activeCase && state.full === Math.min(25000, activeCase.lawyer) ? activeCase.lawyer : state.full
@@ -491,6 +510,23 @@ byId('vol-carve-nf').addEventListener('change', e => {
 byId('vol-show-pins').addEventListener('change', e => viewer.setConfig({showPins: e.target.checked}, {rebake: false}));
 byId('vol-show-cloud').addEventListener('change', e => viewer.setConfig({showCloud: e.target.checked}, {rebake: false}));
 
+// Live Section 00 parameter shocks that visibly morph the 3D field in real time
+byId('vol-param-ao').addEventListener('input', e => {
+  const ao = Number(e.target.value);
+  update({
+    ao,
+    mode: state.mode === 'paper' ? 'ratio' : state.mode,
+    r: state.r > 0 ? state.r : 0.45
+  });
+});
+byId('vol-param-full').addEventListener('input', e => {
+  extraState.autoScaleFees = false;
+  update({full: Number(e.target.value)});
+});
+byId('vol-param-h').addEventListener('input', e => update({h: Number(e.target.value)}));
+byId('vol-param-t').addEventListener('input', e => update({t: Number(e.target.value)}));
+byId('vol-param-gamma').addEventListener('input', e => update({gamma: Number(e.target.value)}));
+
 document.querySelectorAll('[data-volcam]').forEach(btn => {
   btn.addEventListener('click', () => viewer.setCameraPreset(btn.dataset.volcam));
 });
@@ -567,15 +603,33 @@ function makeTable(host, title, headers, rows) {
 function metricList(id, values) {
   byId(id).replaceChildren(...values.map(([label, value]) => {
     const wrapper = element('div', undefined, 'metric');
-    wrapper.append(element('span', label), element('strong', value));
+    const lbl = document.createElement('span');
+    lbl.innerHTML = fmtMathHtml(label);
+    wrapper.append(lbl, element('strong', value));
     return wrapper;
   }));
+}
+
+function syncVolumeQuickSliders() {
+  const ao = byId('vol-param-ao'), fullEl = byId('vol-param-full'), hEl = byId('vol-param-h'), tEl = byId('vol-param-t'), gEl = byId('vol-param-gamma');
+  if (!ao) return;
+  ao.value = String(state.ao);
+  byId('vol-param-ao-out').textContent = Math.round(state.ao * 100) + '%';
+  fullEl.value = String(Math.min(15000, Math.max(500, state.full)));
+  byId('vol-param-full-out').textContent = money(state.full);
+  hEl.value = String(state.h);
+  byId('vol-param-h-out').textContent = state.h.toFixed(2);
+  tEl.value = String(Math.min(0.80, Math.max(0.15, state.t)));
+  byId('vol-param-t-out').textContent = state.t.toFixed(2);
+  gEl.value = String(Math.min(0.25, Math.max(-0.25, state.gamma)));
+  byId('vol-param-gamma-out').textContent = (state.gamma > 0 ? '+' : '') + state.gamma.toFixed(2);
 }
 
 function render() {
   for (const [key, inputs] of fields) {
     for (const input of inputs) if (input.value !== String(state[key])) input.value = state[key];
   }
+  syncVolumeQuickSliders();
   const volStats = viewer.setConfig({
     activeCaseId: activeCase?.id || 26,
     baseState: fullHyperState()

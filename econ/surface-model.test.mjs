@@ -113,4 +113,9 @@ test('volumetric axes round-trip and heuristic+stochastic hyperpoint engine work
   const verifiedMc = simulateMonteCarlo({...DEFAULTS, j: 8000, b: 1200, a: 0.9, h: 0.35, t: 0.35, discipline: 0.95}, {trials: 300, seed: 42});
   assert.ok(unverifiedMc.probStrike > verifiedMc.probStrike);
   assert.equal(verifiedMc.samples.length, 64);
+
+  // Increasing volatility widens dispersion and lowers high-surplus survival certainty
+  const lowVol = evaluateHyperPoint({...DEFAULTS, j: 12000, b: 2500, a: 0.72, h: 0.45, t: 0.44, discipline: 0.9, volatility: 0.06});
+  const highVol = evaluateHyperPoint({...DEFAULTS, j: 12000, b: 2500, a: 0.72, h: 0.45, t: 0.44, discipline: 0.9, volatility: 0.38});
+  assert.ok(lowVol.survivalProb > highVol.survivalProb);
 });

@@ -2,8 +2,8 @@ import {DEFAULTS, ROUTES, evaluate, range, readiness, peak, contestWeight} from 
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const moneyTick = n => (n < 0 ? '−' : '') + '$' + compact.format(Math.abs(n));
-const MONO = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace';
-const SANS = '"Space Grotesk", "Source Sans 3", system-ui, sans-serif';
+const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+const SANS = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
 export function fit(canvas) {
   const {width, height} = canvas.getBoundingClientRect();

@@ -15,9 +15,13 @@
   <link rel="icon" type="image/png" href="/assets/images/favicon-256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="./research.css">
   <script src="../assets/js/compliance-ui.js"></script>
+  <script defer src="../assets/js/global-search.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,6 +65,7 @@
       <a href="/prompts">Study Prompts</a>
       <a href="/classroom">Syllabus</a>
       <a href="/about">About &amp; Method</a>
+      <span data-global-search-slot></span>
     </nav>
   </div>
 </header>
@@ -77,12 +82,12 @@
         <div class="surface-intro-meta">
           <div class="spec-grid">
             <div><span>CORPUS</span><strong>120 Archetypes</strong></div>
-            <div><span>VOXEL FIELD</span><strong>26³ Trilinear GPU</strong></div>
+            <div><span>VOXEL FIELD</span><strong>36³ Trilinear GPU</strong></div>
             <div><span>STOCHASTIC</span><strong>400-Trial CSPRNG</strong></div>
             <div><span>SCOPE</span><strong>Fictional Only</strong></div>
           </div>
           <p class="lede">
-            Drag to orbit the 3D volume, slice open any axis to inspect internal tipping ridges, or tap any of the 120 plotted disputes—from a $650 fenceline offset to U.S. Supreme Court certiorari petitions.
+            Drag to orbit the translucent 3D regime field, move parameter sliders to morph its boundaries live, or slice open internal cross-sections across 120 disputes—from a $650 fenceline offset to U.S. Supreme Court certiorari petitions.
           </p>
         </div>
       </div>
@@ -199,11 +204,35 @@
             </div>
 
             <div class="inst-block">
+              <div class="inst-title"><span>02 // LIVE FIELD SHOCKS (MORPH 3D)</span></div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-param-ao">Opponent AI (<var class="m">A<sub>O</sub></var>)</label><output id="vol-param-ao-out">0%</output></div>
+                <input type="range" id="vol-param-ao" min="0" max="1" step="0.02" value="0">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-param-full">Attorney Retainer (<var class="m">K<sub>full</sub></var>)</label><output id="vol-param-full-out">$2,000</output></div>
+                <input type="range" id="vol-param-full" min="500" max="15000" step="250" value="2000">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-param-h">Human Skill (<var class="m">H</var>)</label><output id="vol-param-h-out">0.40</output></div>
+                <input type="range" id="vol-param-h" min="0" max="1" step="0.02" value="0.40">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-param-t">Procedural Gate (<var class="m">T</var>)</label><output id="vol-param-t-out">0.45</output></div>
+                <input type="range" id="vol-param-t" min="0.15" max="0.80" step="0.01" value="0.45">
+              </div>
+              <div class="slicer-row">
+                <div class="slicer-head"><label for="vol-param-gamma">Complementarity (<var class="m">γ</var>)</label><output id="vol-param-gamma-out">+0.20</output></div>
+                <input type="range" id="vol-param-gamma" min="-0.25" max="0.25" step="0.01" value="0.20">
+              </div>
+            </div>
+
+            <div class="inst-block">
               <div class="inst-title">
-                <span>02 // VOLUME CUTTING PLANES</span>
+                <span>03 // VOLUME CUTTING PLANES</span>
                 <button type="button" id="vol-reset-cuts" class="micro-btn">FULL CUBE</button>
               </div>
-              <p class="inst-hint">Drag either bound to carve open the 3D volume and expose internal regime contours.</p>
+              <p class="inst-hint">Drag either bound to carve open the translucent 3D block and expose internal regime contours.</p>
               <div class="cut-axis-tabs" role="group" aria-label="Active tomogram slice axis">
                 <button type="button" data-cutaxis="x">TOMOGRAM: X</button>
                 <button type="button" data-cutaxis="y" aria-pressed="true">TOMOGRAM: Y</button>
@@ -238,24 +267,24 @@
             </div>
 
             <div class="inst-block">
-              <div class="inst-title"><span>03 // DENSITY &amp; STOCHASTIC SHOCKS</span></div>
+              <div class="inst-title"><span>04 // TRANSLUCENCY &amp; STOCHASTIC SHOCKS</span></div>
               <div class="slicer-row">
                 <div class="slicer-head"><label for="vol-density">Volumetric Opacity</label><output id="vol-density-out">62%</output></div>
                 <input type="range" id="vol-density" min="0.08" max="1" step="0.02" value="0.62">
               </div>
               <div class="slicer-row">
-                <div class="slicer-head"><label for="vol-discipline">Rule 11 Verification (V)</label><output id="vol-discipline-out">80%</output></div>
+                <div class="slicer-head"><label for="vol-discipline">Rule 11 Verification (<var class="m">V</var>)</label><output id="vol-discipline-out">80%</output></div>
                 <input type="range" id="vol-discipline" min="0" max="1" step="0.02" value="0.80">
               </div>
               <div class="slicer-row">
-                <div class="slicer-head"><label for="vol-volatility">Court / Cost Volatility (σ)</label><output id="vol-volatility-out">0.18</output></div>
+                <div class="slicer-head"><label for="vol-volatility">Court / Cost Volatility (<var class="m">σ</var>)</label><output id="vol-volatility-out">0.18</output></div>
                 <input type="range" id="vol-volatility" min="0.05" max="0.40" step="0.01" value="0.18">
               </div>
 
               <div class="inst-checks">
                 <label><input type="checkbox" id="vol-carve-nf" checked> Make Non-Starters Transparent</label>
-                <label><input type="checkbox" id="vol-show-pins" checked> Plot 120 Case Beacons in 3D</label>
-                <label><input type="checkbox" id="vol-show-cloud" checked> Show 3D Monte Carlo Dispersion</label>
+                <label><input type="checkbox" id="vol-show-pins"> Overlay 120 Case Markers</label>
+                <label><input type="checkbox" id="vol-show-cloud"> Overlay Monte Carlo Sample Dots</label>
               </div>
             </div>
           </aside>
@@ -330,17 +359,17 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">01 · Capability Surface Calculator</p>
-            <h2 id="capability-heading">Task Readiness Index: <code>C(H, A) = αH + [β + γH](2A − A²)</code></h2>
+            <h2 id="capability-heading">Task Readiness Index: \(C(H, A) = \alpha H + [\beta + \gamma H](2A - A^2)\)</h2>
           </div>
           <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
         </div>
         <p class="section-copy">
-          <strong>Illustrative normalized index — not a win probability or case evaluation.</strong> Here <code>H ∈ [0, 1]</code> denotes baseline procedural skill, <code>A ∈ [0, 1]</code> denotes usable AI assistance, <code>α</code> weights baseline skill (default <code>0.55</code>), <code>β</code> captures skill-independent AI substitution (default <code>0.25</code>), <code>γ</code> governs skill–AI complementarity vs. compression (default <code>+0.20</code>), and <code>T</code> marks the procedural readiness threshold (default <code>0.45</code>).
+          <strong>Illustrative normalized index — not a win probability or case evaluation.</strong> Here \(H \in [0, 1]\) denotes baseline procedural skill, \(A \in [0, 1]\) denotes usable AI assistance, \(\alpha\) weights baseline skill (default \(0.55\)), \(\beta\) captures skill-independent AI substitution (default \(0.25\)), \(\gamma\) governs skill–AI complementarity vs. compression (default \(+0.20\)), and \(T\) marks the procedural readiness threshold (default \(0.45\)).
         </p>
         <div class="scenario-bar" aria-label="Complementarity gamma presets">
-          <button type="button" data-gamma="-0.2">γ = −0.20 (Substitution / Skill Compression)</button>
-          <button type="button" data-gamma="0">γ = 0.00 (Skill-Neutral Shift)</button>
-          <button type="button" data-gamma="0.2">γ = +0.20 (Complementarity · Paper Default)</button>
+          <button type="button" data-gamma="-0.2">\(\gamma = -0.20\) (Substitution / Skill Compression)</button>
+          <button type="button" data-gamma="0">\(\gamma = 0.00\) (Skill-Neutral Shift)</button>
+          <button type="button" data-gamma="0.2">\(\gamma = +0.20\) (Complementarity · Paper Default)</button>
         </div>
         <div class="lab-layout">
           <aside class="controls panel" aria-label="Capability surface parameters">
@@ -496,12 +525,12 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">04 · Settlement Range Simulator</p>
-            <h2 id="settlement-heading">Bargaining Overlap: <code>Range = K_P + K_D − (q_P − q_D)J</code></h2>
+            <h2 id="settlement-heading">Bargaining Overlap: \(\text{Range} = K_P + K_D - (q_P - q_D)J\)</h2>
           </div>
           <span class="sim-badge">SIMULATION / FICTIONAL DATA ONLY</span>
         </div>
         <p class="section-copy">
-          Following <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960) [PDF]</a>, <a href="../research/scholarship/w0741.pdf">Shavell (1982) [PDF]</a>, and <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984) [PDF]</a>, a positive settlement interval exists when the defense reservation ceiling (<code>q_D J + K_D</code>) exceeds the claimant reservation floor (<code>q_P J − K_P</code>). Asymmetric trial-cost reductions narrow the bargaining interval, and AI-reinforced optimism (<code>q_P &gt; q_D</code>) can collapse it entirely.
+          Following <a href="../research/scholarship/Coase%20(1960).pdf">Coase (1960) [PDF]</a>, <a href="../research/scholarship/w0741.pdf">Shavell (1982) [PDF]</a>, and <a href="../research/scholarship/R3032.pdf">Priest &amp; Klein (1984) [PDF]</a>, a positive settlement interval exists when the defense reservation ceiling (\(q_D J + K_D\)) exceeds the claimant reservation floor (\(q_P J - K_P\)). Asymmetric trial-cost reductions narrow the bargaining interval, and AI-reinforced optimism (\(q_P &gt; q_D\)) can collapse it entirely.
         </p>
         <div class="scenario-bar" aria-label="Settlement presets">
           <button type="button" data-settle="base">Paper Table 4 Baseline (+$1,400 Range)</button>
@@ -650,7 +679,7 @@
         </div>
         <hr>
         <h3>Optimism, Time Neglect &amp; Risk-Aversion Experiments</h3>
-        <p class="fine">Optional behavioral sliders add ungrounded optimism <code>σA(1 − H)</code>, discount overlooked personal hours, and subtract mean-variance risk penalty <code>½λp(1 − p)J² / $10,000</code>.</p>
+        <p class="fine">Optional behavioral sliders add ungrounded optimism \(\sigma A(1 - H)\), discount overlooked personal hours, and subtract mean-variance risk penalty \(\tfrac{1}{2}\lambda p(1 - p)J^2 / \$10{,}000\).</p>
         <div id="behavior-controls"></div>
         <p id="behavior-note" class="fine"></p>
         <hr>
@@ -682,5 +711,19 @@
   <div><a href="./papers/beyond-access-to-justice.pdf">Read Paper (PDF)</a> · <a href="./play.html">Coase Sandbox</a> · <a href="/">Home</a></div>
 </footer>
 <script type="module" src="./surface.mjs"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.renderMathInElement === 'function') {
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
 </body>
 </html>

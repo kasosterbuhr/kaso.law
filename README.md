@@ -68,9 +68,15 @@
 
 ---
 
-## Verification & Testing
+## Verification, Index Rebuild & Testing
 
-Run the formal model unit tests with Node.js (v18+):
+Rebuild the global search database whenever PDFs, site pages, or corpus scenarios are added or edited:
+
+```bash
+node scripts/build-search-index.mjs
+```
+
+Run the formal & volumetric model unit tests with Node.js (v18+):
 
 ```bash
 node --test econ/surface-model.test.mjs

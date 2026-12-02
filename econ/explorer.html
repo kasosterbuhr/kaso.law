@@ -16,9 +16,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../assets/js/compliance-ui.js"></script>
 <script src="../assets/js/case-corpus.js"></script>
+<script defer src="../assets/js/global-search.js"></script>
 <style>
   :root {
     --bg-main: #0c0e13;
@@ -45,19 +49,19 @@
   body {
     background-color: var(--bg-main);
     color: #f2f0ea;
-    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.46;
   }
   h1, h2, h3 {
-    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
     letter-spacing: -0.025em !important;
   }
   .ocr-font {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     letter-spacing: 0;
   }
   .math-symbol {
-    font-family: "Times New Roman", Times, Georgia, serif;
+    font-family: "KaTeX_Math", "STIX Two Math", "Cambria Math", "IBM Plex Serif", Georgia, serif;
     font-style: italic;
     font-size: 1.06em;
   }
@@ -324,6 +328,7 @@
           <a href="/prompts" class="hover:text-sky-300 hidden sm:inline">Study Prompts</a>
           <a href="/classroom" class="hover:text-sky-300 hidden md:inline">Syllabus</a>
           <a href="/about" class="hover:text-sky-300 hidden md:inline">About &amp; Method</a>
+          <span data-global-search-slot></span>
         </div>
         <span class="ocr-font text-[10px] text-amber-300 hidden sm:inline">SIMULATION / FICTIONAL DATA ONLY</span>
       </div>
@@ -2209,5 +2214,19 @@ loadScenario(0);
 </script>
 <script src="./coase-bridge.js"></script>
 <script src="./tipping-points.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.renderMathInElement === 'function') {
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
 </body>
 </html>
