@@ -886,6 +886,359 @@ table.academic-table tr:last-child td {
 }
 
 /* ==========================================================================
+   ABA Federal Recognition Explainer
+   ========================================================================== */
+
+.aba-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 0.75fr);
+  gap: 30px;
+  align-items: end;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.aba-hero h1 {
+  max-width: 17ch;
+}
+
+.aba-status-card {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 5px solid var(--accent);
+  padding: 20px 22px;
+  font-family: var(--sans);
+}
+
+.aba-status-card .aba-status-label {
+  display: block;
+  font-family: var(--mono);
+  color: #ff7259;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.aba-status-card strong {
+  display: block;
+  color: #fff;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.aba-status-card p {
+  color: #d7d4ca;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+
+.aba-status-card a {
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+}
+
+.aba-bottom-line {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 18px;
+  margin: 26px 0 34px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  font-family: var(--sans);
+}
+
+.aba-bottom-line > span {
+  background: var(--accent);
+  color: #fff;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.aba-bottom-line p {
+  margin: 0;
+  padding: 14px 18px 14px 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.aba-three-system-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  margin: 20px 0 36px;
+}
+
+.aba-three-system-grid article {
+  background: var(--surface);
+  padding: 22px;
+}
+
+.aba-system-number {
+  display: block;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.aba-three-system-grid h3 {
+  margin: 5px 0 8px;
+}
+
+.aba-three-system-grid p {
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  line-height: 1.53;
+}
+
+.aba-impact-table td:first-child {
+  width: 20%;
+  font-weight: 700;
+}
+
+.aba-impact-table td:nth-child(2) {
+  width: 48%;
+}
+
+.aba-impact-table td:nth-child(3) {
+  width: 32%;
+  color: var(--muted);
+}
+
+.aba-prose {
+  max-width: 82ch;
+}
+
+.aba-school-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  margin: 20px 0;
+}
+
+.aba-school-card {
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.aba-school-card > span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.aba-school-card h3 {
+  margin: 8px 0 3px;
+}
+
+.aba-school-card p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.aba-note {
+  max-width: 88ch;
+  padding: 15px 18px;
+  border-left: 4px solid var(--amber);
+  background: var(--amber-soft);
+  font-family: var(--sans);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.aba-pathway {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  margin: 20px 0 0;
+}
+
+.aba-pathway > div {
+  background: var(--obsidian-panel);
+  color: #fff;
+  padding: 18px;
+}
+
+.aba-pathway span {
+  display: block;
+  font-family: var(--mono);
+  color: #ff7259;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.aba-pathway strong,
+.aba-pathway small {
+  display: block;
+  font-family: var(--sans);
+}
+
+.aba-pathway strong {
+  font-size: 0.98rem;
+}
+
+.aba-pathway small {
+  color: #aeb4c1;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  margin-top: 5px;
+}
+
+.aba-reassurance {
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  background: var(--forest-soft);
+  padding: 20px 24px;
+}
+
+.aba-reassurance h3 {
+  margin: 0 0 7px;
+  color: var(--forest);
+}
+
+.aba-reassurance p {
+  max-width: 90ch;
+  font-family: var(--sans);
+  font-size: 0.96rem;
+}
+
+.aba-risk-grid .scholarly-card {
+  min-height: 300px;
+}
+
+.aba-two-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  margin: 20px 0;
+}
+
+.aba-two-sides article {
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.aba-two-sides span {
+  display: block;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.aba-two-sides p {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.aba-faq {
+  border-top: 1.5px solid var(--ink);
+  margin: 18px 0 38px;
+}
+
+.aba-faq details {
+  border-bottom: 1px solid var(--ink);
+  background: var(--surface);
+}
+
+.aba-faq summary {
+  cursor: pointer;
+  padding: 15px 18px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.aba-faq details[open] summary {
+  color: var(--accent);
+}
+
+.aba-faq details p {
+  margin: 0;
+  max-width: 90ch;
+  padding: 0 18px 18px;
+  font-family: var(--sans);
+  font-size: 0.93rem;
+}
+
+.aba-sources {
+  border: 1.5px solid var(--ink);
+  padding: 22px 24px;
+  background: var(--surface);
+}
+
+.aba-sources h2 {
+  margin-top: 0;
+}
+
+.aba-source-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 18px;
+}
+
+.aba-source-list a {
+  display: block;
+  background: #fff;
+  padding: 13px 15px;
+  text-decoration: none;
+}
+
+.aba-source-list strong,
+.aba-source-list span {
+  display: block;
+  font-family: var(--sans);
+}
+
+.aba-source-list strong {
+  font-size: 0.92rem;
+}
+
+.aba-source-list span {
+  color: var(--muted);
+  font-size: 0.77rem;
+  margin-top: 3px;
+}
+
+.aba-updated {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 18px 0 0;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
@@ -985,6 +1338,16 @@ table.academic-table tr:last-child td {
     grid-template-columns: 1fr;
   }
 
+  .aba-hero,
+  .aba-three-system-grid,
+  .aba-pathway {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .aba-hero > div:first-child {
+    grid-column: 1 / -1;
+  }
+
   .pyramid-tier-band {
     grid-template-columns: 1fr 1fr;
   }
@@ -1030,7 +1393,21 @@ table.academic-table tr:last-child td {
   }
 
   .pyramid-tier-band,
-  .footer-col-links {
+  .footer-col-links,
+  .aba-hero,
+  .aba-three-system-grid,
+  .aba-school-grid,
+  .aba-pathway,
+  .aba-two-sides,
+  .aba-source-list {
     grid-template-columns: 1fr;
+  }
+
+  .aba-bottom-line {
+    grid-template-columns: 1fr;
+  }
+
+  .aba-bottom-line p {
+    padding: 0 16px 16px;
   }
 }

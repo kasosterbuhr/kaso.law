@@ -3,7 +3,7 @@
  * scripts/build-search-index.mjs
  * Zero-dependency full-text indexer for kaso.law:
  *   - All HTML & Markdown site routes
- *   - All 142 local PDFs (including PDF 1.5 /ObjStm object streams, /FlateDecode, and /ToUnicode CMaps)
+ *   - All 150 local PDFs (including PDF 1.5 /ObjStm object streams, /FlateDecode, and /ToUnicode CMaps)
  *   - All 120 canonical empirical-pyramid dispute archetypes (assets/data/cases-120.json)
  *
  * Run periodically whenever PDFs, HTML pages, or case scenarios are added/updated:
@@ -335,7 +335,7 @@ const ANCHOR_PAPER_META = {
   }
 };
 
-// 2. Index all 142 PDFs
+// 2. Index all 150 PDFs
 const pdfFiles = walkFiles(ROOT, new Set(['.pdf'])).sort();
 const docs = [];
 let pdfWithBody = 0;
@@ -374,11 +374,12 @@ const PAGE_DEFS = [
   {file: 'prompts.md', url: '/prompts', title: 'Law-School Case Briefing & Classroom Study Prompts', category: 'Law School Lab'},
   {file: 'classroom.md', url: '/classroom', title: 'Seminar Syllabus & Classroom Reading Packets', category: 'Law School Lab'},
   {file: 'account.md', url: '/account', title: 'Local Browser API Key Settings for FIRAC Opinion Lab', category: 'Settings'},
+  {file: 'ABA/index.md', url: '/ABA/', title: 'What the ABA Accreditation Decision Actually Means', category: 'Current Legal Education Analysis'},
   {file: 'econ/index.html', url: '/econ/', title: 'Law & Economics Working Papers & Simulation Hub', category: 'Economics Hub'},
   {file: 'econ/surface.html', url: '/econ/surface.html', title: '3D Volumetric Decision Surface, Capability Surface & Settlement Simulator', category: '3D Simulation Lab'},
   {file: 'econ/play.html', url: '/econ/play.html', title: 'Coase Bargaining & AI Literacy Sandbox (120 Archetypes)', category: 'Coase Sandbox'},
   {file: 'econ/explorer.html', url: '/econ/explorer.html', title: 'Subgame Bargaining & Social-Welfare Tree', category: 'Decision Tree'},
-  {file: 'research/index.html', url: '/research/', title: 'Primary Authority & Empirical Research Archive (142 PDFs)', category: 'Archive Catalog'}
+  {file: 'research/index.html', url: '/research/', title: 'Primary Authority & Empirical Research Archive (150 PDFs)', category: 'Archive Catalog'}
 ];
 
 let pageCount = 0;

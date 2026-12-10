@@ -47,7 +47,7 @@
 │   ├── explorer.html          # Subgame Bargaining & Social-Welfare Tree (/econ/explorer.html)
 │   ├── coase-bridge.js        # Stateless URL-query handoff across surface.html, play.html & explorer.html
 │   └── papers/                # Anchor working papers (beyond-access-to-justice.pdf, the-equations.pdf)
-├── research/                  # Primary Authority & Empirical Scholarship Archive (142 PDFs)
+├── research/                  # Primary Authority & Empirical Scholarship Archive (150 PDFs)
 │   ├── index.html             # Filterable catalog of judicial opinions, rules & datasets (/research/)
 │   ├── catalog.json           # Machine-readable citation & PDF index
 │   ├── empirical-data/        # Federal Reserve SHED, DOJ BJS & AOUSC Judicial Business tables
