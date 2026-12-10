@@ -74,7 +74,7 @@ To eliminate UPL exposure and confidential data hazards on a `.law` domain, `kas
       </tr>
       <tr>
         <td><strong>Primary Authority Corpus</strong></td>
-        <td>142 archived PDFs across 8 topical directories enforcing the repository-wide <em>No PDF, No Cite</em> verification rule</td>
+        <td>150 archived PDFs across 9 topical directories enforcing the repository-wide <em>No PDF, No Cite</em> verification rule</td>
         <td><a href="/research/"><code>/research/</code></a> · <a href="/research/catalog.json"><code>catalog.json</code></a></td>
       </tr>
       <tr>

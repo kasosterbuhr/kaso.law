@@ -53,7 +53,7 @@ Visitors seeking official court forms, procedural self-help information, or lice
 <div class="btn-row">
   <a class="btn" href="/econ/surface.html">Open Capability &amp; Decision Surface</a>
   <a class="btn btn-outline" href="/tech-stack">Read Procedural Rules Case Study</a>
-  <a class="btn btn-outline" href="/research/">Browse All 142 Archived PDFs</a>
+  <a class="btn btn-outline" href="/research/">Browse All 150 Archived PDFs</a>
 </div>
 
 </div>

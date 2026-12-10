@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kaso.law — Global Search Modal across Site Pages, 142 Archived PDFs, and 120 Cases
+   kaso.law — Global Search Modal across Site Pages, 150 Archived PDFs, and 120 Cases
    Exposes window.kasoSearch = { open(query, typeFilter), close() }
    100% client-side static index (/assets/data/search-index.json), zero server telemetry.
    ========================================================================== */
@@ -139,7 +139,7 @@
   function renderResults() {
     if (!resultsEl) return;
     if (!indexData) {
-      resultsEl.innerHTML = '<div class="kaso-search-empty">Loading full-text database across 142 archived PDFs, all pages, and 120 dispute archetypes…</div>';
+      resultsEl.innerHTML = '<div class="kaso-search-empty">Loading full-text database across 150 archived PDFs, all pages, and 120 dispute archetypes…</div>';
       return;
     }
 
@@ -194,17 +194,17 @@
     modal.id = "kaso-global-search-modal";
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-label", "Global search across kaso.law pages, 142 PDFs, and 120 cases");
+    modal.setAttribute("aria-label", "Global search across kaso.law pages, 150 PDFs, and 120 cases");
     modal.innerHTML =
       '<div class="kaso-search-dialog">' +
         '<div class="kaso-search-head">' +
-          '<input type="search" id="kaso-global-search-input" class="kaso-search-input" placeholder="Search 142 PDFs, judicial opinions, FRCP/Kan. rules, statutes, HTML pages, or #001-#120..." autocomplete="off" spellcheck="false">' +
+          '<input type="search" id="kaso-global-search-input" class="kaso-search-input" placeholder="Search 150 PDFs, judicial opinions, FRCP/Kan. rules, statutes, HTML pages, or #001-#120..." autocomplete="off" spellcheck="false">' +
           '<button type="button" class="kaso-search-close" id="kaso-global-search-close">ESC · Close</button>' +
         '</div>' +
         '<div class="kaso-search-tabs">' +
           '<div class="kaso-search-filter-row" role="group" aria-label="Filter global search scope">' +
             '<button type="button" class="kaso-search-tab is-active" data-stype="all">All</button>' +
-            '<button type="button" class="kaso-search-tab" data-stype="pdf">PDFs (142)</button>' +
+            '<button type="button" class="kaso-search-tab" data-stype="pdf">PDFs (150)</button>' +
             '<button type="button" class="kaso-search-tab" data-stype="page">HTML Pages</button>' +
             '<button type="button" class="kaso-search-tab" data-stype="case">120 Cases</button>' +
           '</div>' +
@@ -302,7 +302,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "kaso-search-trigger";
-    btn.setAttribute("aria-label", "Search all pages, 142 PDFs, and 120 cases (Ctrl+K)");
+    btn.setAttribute("aria-label", "Search all pages, 150 PDFs, and 120 cases (Ctrl+K)");
     btn.innerHTML = '<span>⌕ Search</span>' + (compact ? '' : '<span class="kaso-search-kbd">Ctrl+K</span>');
     btn.addEventListener("click", function () { openSearch(); });
     return btn;

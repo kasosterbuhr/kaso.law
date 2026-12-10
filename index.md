@@ -14,7 +14,7 @@ description: Academic law-and-economics simulation sandbox and primary authority
     <a class="btn" href="/econ/surface.html">Launch 3D Decision Hypercube →</a>
     <a class="btn btn-outline" href="/econ/papers/beyond-access-to-justice.pdf">Read <em>Beyond Access to Justice</em> (PDF)</a>
     <a class="btn btn-outline" href="/econ/play.html">Open 120-Case Coase Sandbox</a>
-    <a class="btn btn-outline" href="/research/">Browse Primary Archive (142 PDFs)</a>
+    <a class="btn btn-outline" href="/research/">Browse Primary Archive (150 PDFs)</a>
   </div>
 </section>
 
@@ -147,7 +147,7 @@ Generative AI lowers the private cost of producing legal text, helping explain t
       <span class="card-kicker">4 · Primary Authority Corpus</span>
       <h3><a href="/research/">Topic-Indexed Research Repository</a></h3>
       <p>
-        Inspect 142 archived primary PDFs across eight topical directories: federal and household statistical tables, empirical scholarship, court rules and standing orders, <em>pro se</em> AI rulings, counsel Rule 11 sanctions, protective orders, and limited-scope precedent.
+        Inspect 150 archived primary PDFs across nine topical directories: federal and household statistical tables, empirical scholarship, court rules and standing orders, legal-education accreditation authorities, <em>pro se</em> AI rulings, counsel Rule 11 sanctions, protective orders, and limited-scope precedent.
       </p>
     </div>
     <div><a class="btn btn-sm btn-outline" href="/research/">Browse Archive by Topic →</a></div>
